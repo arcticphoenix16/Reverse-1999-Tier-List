@@ -37,7 +37,7 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
    [S | #e8573f | Clears all current content]
    Team name: Member, Member, Member / Alternative, Member | optional note
    ```
-   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill.
+   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill. In a note, `\n` starts a new line (the editor writes this for you when you press Enter in a note).
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 

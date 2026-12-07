@@ -41,6 +41,20 @@ def fold(s: str) -> str:
     return re.sub(r"[\s.\-_'’]", "", s.casefold())
 
 
+def unescape_note(s: str) -> str:
+    """Notes are one line in tiers.txt; "\\n" stands for a line break and "\\\\" for a backslash."""
+    return re.sub(r"\\(n|\\)", lambda m: "\n" if m.group(1) == "n" else "\\", s)
+
+
+def escape_note(s: str) -> str:
+    lines = [" ".join(line.split()) for line in str(s or "").replace("\r\n", "\n").split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    while lines and not lines[0]:
+        lines.pop(0)
+    return "\\n".join(line.replace("\\", "\\\\") for line in lines)
+
+
 def parse_tiers(text: str):
     meta, tiers = {}, []
     for lineno, raw in enumerate(text.splitlines(), 1):
@@ -72,7 +86,7 @@ def parse_tiers(text: str):
         slots = [s for s in slots if s]
         if not slots:
             raise ValueError(f"tiers.txt line {lineno}: no characters listed")
-        tiers[-1]["teams"].append({"name": name, "note": note.strip(), "slots": slots, "line": lineno})
+        tiers[-1]["teams"].append({"name": name, "note": unescape_note(note.strip()), "slots": slots, "line": lineno})
     return meta, tiers
 
 

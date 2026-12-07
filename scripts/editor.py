@@ -25,7 +25,7 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from build_site import AFFLATUS_ICON_DIR, TEAM_SIZE, make_lookup, parse_tiers, resolve_tiers
+from build_site import AFFLATUS_ICON_DIR, TEAM_SIZE, escape_note, make_lookup, parse_tiers, resolve_tiers
 from common import (
     ART_MANIFEST_JSON, CHARACTERS_JSON, SITE_DIR, TIERS_TXT, load_art_sources,
     load_json, load_overrides,
@@ -151,7 +151,7 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
                 continue
             body = ", ".join(" / ".join(s) for s in slots)
             name = clean(tm.get("name"), ":,/|")
-            note = clean(tm.get("note"))
+            note = escape_note(tm.get("note"))  # keeps line breaks as \n
             # a name-less team whose first member looks like "x: y" would be misread; ids avoid that
             lines.append((f"{name}: " if name else "") + body + (f" | {note}" if note else ""))
     return "\n".join(lines).lstrip("\n") + "\n"
