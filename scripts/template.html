@@ -38,6 +38,7 @@
   .about h2 { font: 700 12px/1.2 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
   .about ul { margin: 0; padding-left: 18px; }
   .about li { margin: 0 0 4px; }
+  .about .patch-note { margin-top: 10px; }
   @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
   .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 18px; }
@@ -146,6 +147,7 @@
         <li><strong>Mostly</strong> on the team's performance in Mane's Bulletin and Focused Flashback.</li>
         <li><strong>A small part</strong> on cost and future expandability.</li>
       </ul>
+      <p class="patch-note">Mane's Bulletin and Focused Flashback "shill" different teams every patch, so these rankings reflect the current rotation and only apply to <strong id="about-patch">this patch</strong>. A team can move a long way between patches.</p>
     </div>
   </section>
 
@@ -177,6 +179,7 @@
 
   const fullTitle = D.title + (D.patch ? `\u00a0- Patch ${D.patch}` : '');  // no-break space keeps the dash with the title on narrow screens
   $('#title').textContent = fullTitle; document.title = fullTitle;
+  if (D.patch) $('#about-patch').textContent = `Patch ${D.patch}`;
   $('#updated').textContent = 'Updated ' + D.updated;
 
   function affIcon(name) {
