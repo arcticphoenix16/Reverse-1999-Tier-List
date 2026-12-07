@@ -9,21 +9,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --line: #3a3128;
-    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #c9a25a;
+    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --card: #2c251d; --line: #3a3128;
+    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #d9b26a;
     --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
     --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
-    --tile: 76px; --tile-h: 76px;
+    --tile: 64px; --tile-h: 64px;
   }
-  body.alt { --tile: 84px; --tile-h: 196px; }
+  body.alt { --tile: 78px; --tile-h: 182px; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 14px/1.5 Inter, system-ui, sans-serif;
     background-image: radial-gradient(ellipse at top, #2a2219 0%, transparent 60%);
     min-height: 100vh;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 48px; }
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
            border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
   h1 { font: 700 40px/1.05 "Cormorant Garamond", Georgia, serif; margin: 0; letter-spacing: .01em; }
@@ -38,50 +39,64 @@
           padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .chip:hover { border-color: var(--accent); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .chip[aria-pressed="true"] .aff-ico { background: #2b241c; }
+  .aff-ico { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .aff-ico img { width: 15px; height: 15px; object-fit: contain; display: block; }
+  .aff-ico.dot { width: 10px; height: 10px; }
   input[type=search] { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
-                       padding: 6px 10px; font: inherit; min-width: 190px; }
+                       padding: 6px 10px; font: inherit; min-width: 210px; }
   input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .clear { background: none; border: 0; color: var(--ink-dim); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
 
   .tiers { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   .tier { display: grid; grid-template-columns: 112px 1fr; border-top: 1px solid var(--line); }
-  .tier:first-child { border-top: 0; }
+  .tier.first { border-top: 0; }
   .label { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
            padding: 10px 8px; color: #1a1410; }
-  .label b { font: 700 30px/1 "Cormorant Garamond", Georgia, serif; }
+  .label b { font: 700 32px/1 "Cormorant Garamond", Georgia, serif; }
   .label small { font-size: 11px; line-height: 1.3; margin-top: 4px; opacity: .85; }
-  .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--panel); min-height: calc(var(--tile-h) + 16px); align-content: flex-start; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; background: var(--panel); align-content: flex-start; }
   .tier:nth-child(even) .row { background: var(--panel-2); }
-  .tier.unranked .label { background: var(--line); color: var(--ink); }
+  .empty { padding: 28px; text-align: center; color: var(--ink-dim); }
+
+  .team { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 10px; max-width: 100%; }
+  .team h2 { font: 600 17px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 7px; letter-spacing: .01em; }
+  .members { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+  .slot { display: flex; gap: 4px; align-items: center; }
+  .slot.alts { border: 1px dashed #6b5b47; border-radius: 7px; padding: 3px; }
+  .slot.alts .or { color: var(--ink-dim); font-size: 11px; }
+  .team .note { margin: 7px 0 0; font-size: 12.5px; color: var(--ink-dim); max-width: 46ch; }
 
   .tile { position: relative; width: var(--tile); height: var(--tile-h); border-radius: 6px; overflow: hidden; cursor: pointer;
-          background: #0d0b09; border: 2px solid transparent; padding: 0; transition: opacity .15s, transform .15s; }
+          background: #0d0b09; border: 2px solid transparent; padding: 0; flex: none; transition: transform .15s, border-color .15s; }
   .tile:hover, .tile:focus-visible { transform: translateY(-2px); outline: none; border-color: var(--accent); }
-  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a33; }
+  .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
   .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
-              font-size: 11px; color: var(--ink-dim); padding: 4px; }
-  .tile .aff { position: absolute; left: 4px; bottom: 4px; width: 10px; height: 10px; border-radius: 50%;
-               box-shadow: 0 0 0 2px rgba(0,0,0,.6); }
-  .tile .note-mark { position: absolute; right: 4px; top: 3px; color: var(--accent); font-size: 13px; text-shadow: 0 0 3px #000; }
-  .tile[data-stars="6"] { border-color: #b8873a66; }
-  .tile.dim { opacity: .14; }
-  body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px; font-size: 11px; text-align: center;
+              font-size: 10.5px; color: var(--ink-dim); padding: 4px; line-height: 1.2; }
+  .tile .aff-ico { position: absolute; left: 3px; bottom: 3px; background: rgba(13,11,9,.78); width: 19px; height: 19px; }
+  .tile .aff-ico.dot { width: 10px; height: 10px; left: 4px; bottom: 4px; box-shadow: 0 0 0 2px rgba(0,0,0,.6); }
+  body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px 22px; font-size: 11px; text-align: center;
                          background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
   body:not(.alt) .tile .name { display: none; }
 
-  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 280px; background: #0d0b09f2; border: 1px solid var(--line);
-         border-radius: 8px; padding: 10px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
+  .pool { margin-top: 22px; }
+  .pool h3 { font: 600 20px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 8px; }
+  .pool .members { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: #0d0b09f2; border: 1px solid var(--line);
+         border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
   #tip.show { opacity: 1; }
-  #tip h3 { margin: 0 0 2px; font: 600 20px/1.1 "Cormorant Garamond", Georgia, serif; }
-  #tip .meta { color: var(--ink-dim); font-size: 12px; }
-  #tip p { margin: 6px 0 0; }
+  #tip h3 { margin: 0 0 3px; font: 600 20px/1.1 "Cormorant Garamond", Georgia, serif; }
+  #tip .meta { color: var(--ink-dim); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  #tip .meta .aff-ico { background: #2b241c; }
 
   footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
   footer a { color: var(--ink-dim); }
   @media (max-width: 640px) {
-    .tier { grid-template-columns: 64px 1fr; }
-    .label b { font-size: 22px; } .label small { display: none; }
-    :root { --tile: 60px; --tile-h: 60px; } body.alt { --tile: 64px; --tile-h: 150px; }
+    .tier { grid-template-columns: 54px 1fr; }
+    .label b { font-size: 24px; } .label small { display: none; }
+    :root { --tile: 54px; --tile-h: 54px; } body.alt { --tile: 64px; --tile-h: 150px; }
     h1 { font-size: 30px; }
   }
 </style>
@@ -99,16 +114,21 @@
 
   <div class="controls">
     <div class="group" id="f-aff"><span>Afflatus</span></div>
-    <div class="group" id="f-dmg"><span>Damage</span></div>
     <div class="group" id="f-star"><span>Rarity</span></div>
-    <input type="search" id="q" placeholder="Search characters" aria-label="Search characters">
+    <input type="search" id="q" placeholder="Search teams or characters" aria-label="Search teams or characters">
     <div class="group" id="f-view" hidden><span>View</span></div>
+    <button type="button" class="clear" id="clear" hidden>Clear filters</button>
   </div>
 
   <div class="tiers" id="tiers"></div>
+  <div class="empty" id="empty" hidden>No teams match these filters.</div>
+  <section class="pool" id="pool" hidden>
+    <h3>Not on a team yet</h3>
+    <div class="members" id="pool-members"></div>
+  </section>
 
   <footer>
-    Reverse: 1999 and all character artwork &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
+    Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
     Art via datamined client assets (<a href="https://github.com/myssal/Reverse-1999-CN-Asset">myssal/Reverse-1999-CN-Asset</a>),
     character data from <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">St-Pavlov-Foundation/re1999-data-global</a>,
     with reference from <a href="https://uttu.merui.net">UTTU</a>.
@@ -130,22 +150,24 @@
   $('#updated').textContent = 'Updated ' + D.updated;
   if (D.intro) { $('#intro').textContent = D.intro; $('#intro').hidden = false; }
 
-  const state = { aff: new Set(), dmg: new Set(), star: new Set(), q: '' };
-  const tiles = [];
+  function affIcon(name) {
+    const src = D.afflatus_icons[name];
+    const s = el('span', 'aff-ico' + (src ? '' : ' dot'));
+    s.title = name;
+    if (src) { const i = el('img'); i.src = src; i.alt = name; s.append(i); }
+    else s.style.background = `var(--${name})`;
+    return s;
+  }
 
-  function tile(id, note) {
+  const tiles = [];
+  function tile(id) {
     const c = D.chars[id];
-    const b = el('button', 'tile');
-    b.type = 'button';
-    b.dataset.stars = c.stars;
-    b.setAttribute('aria-label', c.name + (note ? ': ' + note : ''));
-    const img = el('img'); img.alt = ''; img.loading = 'lazy';
+    const b = el('button', 'tile'); b.type = 'button';
+    b.setAttribute('aria-label', `${c.name}, ${c.stars} star ${c.afflatus}`);
+    const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
     const ph = el('div', 'ph', c.name);
-    b.append(img, ph);
-    const aff = el('span', 'aff'); aff.style.background = `var(--${c.afflatus})`; b.append(aff);
-    if (note) b.append(el('span', 'note-mark', '✦'));
-    b.append(el('span', 'name', c.name));
-    b._c = c; b._note = note; b._img = img; b._ph = ph;
+    b.append(img, ph, affIcon(c.afflatus), el('span', 'name', c.name));
+    b._c = c; b._img = img; b._ph = ph;
     tiles.push(b);
     return b;
   }
@@ -155,25 +177,50 @@
     for (const t of tiles) {
       const src = (alt && t._c.alt) || t._c.tile;
       t._img.hidden = !src; t._ph.hidden = !!src;
-      if (src) t._img.src = src;
+      if (src && t._img.getAttribute('src') !== src) t._img.src = src;
     }
   }
 
+  // Build tiers -> team cards
+  const tierEls = [];
   const root = $('#tiers');
-  const rows = D.tiers.map(t => ({ ...t }));
-  if (D.unranked.length) rows.push({ label: '?', desc: 'Not yet rated', color: '', entries: D.unranked.map(id => ({ id, note: '' })), unranked: true });
-  for (const t of rows) {
-    const tier = el('section', 'tier' + (t.unranked ? ' unranked' : ''));
-    const label = el('div', 'label');
-    if (t.color) label.style.background = t.color;
+  D.tiers.forEach((t) => {
+    const tier = el('section', 'tier');
+    const label = el('div', 'label'); label.style.background = t.color;
     label.append(el('b', null, t.label));
     if (t.desc) label.append(el('small', null, t.desc));
     const row = el('div', 'row');
-    for (const e of t.entries) row.append(tile(e.id, e.note));
+    const teams = t.teams.map((tm) => {
+      const card = el('article', 'team');
+      if (tm.name) card.append(el('h2', null, tm.name));
+      const members = el('div', 'members');
+      const memberTiles = [];
+      for (const slot of tm.slots) {
+        const s = el('div', 'slot' + (slot.length > 1 ? ' alts' : ''));
+        slot.forEach((id, i) => {
+          if (i) s.append(el('span', 'or', '/'));
+          const tl = tile(id); memberTiles.push(tl); s.append(tl);
+        });
+        members.append(s);
+      }
+      card.append(members);
+      if (tm.note) card.append(el('p', 'note', tm.note));
+      row.append(card);
+      return { card, tiles: memberTiles, name: (tm.name || '').toLowerCase() };
+    });
     tier.append(label, row);
     root.append(tier);
+    tierEls.push({ tier, teams });
+  });
+
+  if (D.unranked.length) {
+    $('#pool').hidden = false;
+    const pm = $('#pool-members');
+    D.unranked.forEach((id) => pm.append(tile(id)));
   }
 
+  // Filters
+  const state = { aff: new Set(), star: new Set(), q: '' };
   function chips(container, values, set, render) {
     for (const v of values) {
       const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
@@ -182,11 +229,8 @@
       $(container).append(b);
     }
   }
-  const present = (k) => [...new Set(Object.values(D.chars).map(c => c[k]))];
-  chips('#f-aff', AFF.filter(a => present('afflatus').includes(a)), state.aff, (b, v) => {
-    const d = el('span', 'dot'); d.style.background = `var(--${v})`; b.append(d, v);
-  });
-  chips('#f-dmg', ['Reality', 'Mental'], state.dmg, (b, v) => b.append(v));
+  const presentAff = new Set(Object.values(D.chars).map(c => c.afflatus));
+  chips('#f-aff', AFF.filter(a => presentAff.has(a)), state.aff, (b, v) => b.append(affIcon(v), v));
   chips('#f-star', ['6★', '5★', '≤4★'], state.star, (b, v) => b.append(v));
 
   if (D.has_alt) {
@@ -197,41 +241,72 @@
   }
 
   const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
+  function charMatches(c, q) {
+    return (!state.aff.size || state.aff.has(c.afflatus))
+      && (!state.star.size || state.star.has(starKey(c.stars)))
+      && (!q || c.name.toLowerCase().includes(q));
+  }
   function apply() {
     const q = state.q.trim().toLowerCase();
-    for (const t of tiles) {
-      const c = t._c;
-      const ok = (!state.aff.size || state.aff.has(c.afflatus))
-        && (!state.dmg.size || state.dmg.has(c.damage))
-        && (!state.star.size || state.star.has(starKey(c.stars)))
-        && (!q || c.name.toLowerCase().includes(q));
-      t.classList.toggle('dim', !ok);
+    const active = state.aff.size || state.star.size || q;
+    let anyVisible = false, first = true;
+    for (const { tier, teams } of tierEls) {
+      let tierVisible = false;
+      for (const t of teams) {
+        const nameHit = q && t.name.includes(q);
+        let hit = false;
+        for (const tl of t.tiles) {
+          const m = charMatches(tl._c, nameHit ? '' : q);
+          tl.classList.toggle('hit', !!active && m);
+          hit = hit || m;
+        }
+        const show = !active || hit;
+        t.card.hidden = !show;
+        tierVisible = tierVisible || show;
+      }
+      tier.hidden = !tierVisible;
+      tier.classList.toggle('first', tierVisible && first);
+      if (tierVisible) first = false;
+      anyVisible = anyVisible || tierVisible;
     }
+    for (const tl of $('#pool-members').children) tl.hidden = !!active && !charMatches(tl._c, q);
+    $('#empty').hidden = anyVisible;
+    $('#tiers').hidden = !anyVisible;
+    $('#clear').hidden = !active;
   }
   $('#q').addEventListener('input', (e) => { state.q = e.target.value; apply(); });
+  $('#clear').onclick = () => {
+    state.aff.clear(); state.star.clear(); state.q = ''; $('#q').value = '';
+    document.querySelectorAll('#f-aff .chip, #f-star .chip').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    apply();
+  };
 
+  // Tooltip
   const tip = $('#tip');
   function showTip(t) {
     const c = t._c; tip.replaceChildren();
-    tip.append(el('h3', null, c.name), el('div', 'meta', `${'★'.repeat(c.stars)}  ·  ${c.afflatus}  ·  ${c.damage}`));
-    if (t._note) tip.append(el('p', null, t._note));
+    const meta = el('div', 'meta');
+    meta.append(el('span', null, '★'.repeat(c.stars)), affIcon(c.afflatus), el('span', null, c.afflatus));
+    tip.append(el('h3', null, c.name), meta);
     const r = t.getBoundingClientRect();
     tip.classList.add('show');
     const w = tip.offsetWidth, h = tip.offsetHeight;
-    let x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2));
+    const x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2));
     let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
+  const hide = () => tip.classList.remove('show');
   for (const t of tiles) {
     t.addEventListener('mouseenter', () => showTip(t));
     t.addEventListener('focus', () => showTip(t));
     t.addEventListener('click', () => showTip(t));
-    t.addEventListener('mouseleave', () => tip.classList.remove('show'));
-    t.addEventListener('blur', () => tip.classList.remove('show'));
+    t.addEventListener('mouseleave', hide);
+    t.addEventListener('blur', hide);
   }
-  window.addEventListener('scroll', () => tip.classList.remove('show'), { passive: true });
+  window.addEventListener('scroll', hide, { passive: true });
 
   setArt();
+  apply();
 })();
 </script>
 </body>

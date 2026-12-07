@@ -25,5 +25,17 @@
   "site": {
     "tile": "icon",
     "alt": "portrait"
+  },
+  "afflatus_icons": {
+    "_help": "The in-game afflatus glyphs, cropped out of a UI sprite sheet. boxes are [x, y, width, height] in sheet pixels. Delete docs/assets/afflatus/*.png to re-crop.",
+    "sheet": "{cn}/atlas/sactx-2048x2048-ETC2-sp_common-04e02526.png",
+    "boxes": {
+      "Beast":     [269, 696, 28, 27],
+      "Plant":     [142, 543, 22, 36],
+      "Star":      [387, 782, 43, 50],
+      "Mineral":   [453, 866, 33, 29],
+      "Spirit":    [179, 577, 29, 32],
+      "Intellect": [494, 830, 32, 34]
+    }
   }
 }

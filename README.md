@@ -1,7 +1,8 @@
-# Reverse: 1999 Tier List
+# Reverse: 1999 Team Tier List
 
-A static tier list site plus a small pipeline that pulls character data and the
-specific art you choose, then builds the page into `docs/` for GitHub Pages.
+A static **team** tier list site (each tier holds teams, not single characters)
+plus a small pipeline that pulls character data, the specific art you choose and
+the in-game afflatus icons, then builds the page into `docs/` for GitHub Pages.
 
 Python 3.9+ only. No packages to install.
 
@@ -14,7 +15,12 @@ python scripts/update.py              # fetch data, fetch art, build the site
 
 After the first run, the usual loop is:
 
-1. Edit `tiers.txt`.
+1. Edit `tiers.txt`. One team per line:
+   ```
+   [S | #e8573f | Clears all current content]
+   Team name: Member, Member, Member / Alternative, Member | optional note
+   ```
+   The team name is optional. `A / B` marks a slot either character can fill.
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 
@@ -52,6 +58,10 @@ Per character, in `data/overrides.json`:
 - `manual_art`: drop a file into `art/manual/` (for gaps, e.g. something you saved from UTTU) and map it: `{ "3157": { "icon": "narcissus.png" } }`.
 
 Downloads are cached in `docs/assets/art/`. Re-runs only fetch what's missing. Use `--force` to refresh.
+
+### Afflatus icons
+
+The game has no standalone afflatus icon files. The glyphs live inside a UI sprite sheet. `fetch_art.py` downloads that sheet once and crops the six icons into `docs/assets/afflatus/`, using the `afflatus_icons` boxes in `art_sources.json`. If Pillow is installed, it's used for the crop. Otherwise a built-in pure-Python PNG reader handles it. If the sheet ever changes upstream, update the filename and boxes in `art_sources.json`. Until the icons exist, the site falls back to colored dots.
 
 ## Release status
 

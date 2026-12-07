@@ -1,33 +1,30 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Your tier list. Edit this file, then run:  python scripts/update.py --build-only
+# Your TEAM tier list. Edit this file, then run:  py scripts\update.py --build-only
 #
 #   key: value lines at the top set page info.
 #   [Label | #color | short description]   starts a tier (color/desc optional).
-#   One character per line. Add " | note" to show a note on hover.
-#   Names are case-insensitive; ids (e.g. 3003) also work. Add other spellings
-#   under "aliases" in data/overrides.json.
-#   Released characters you haven't placed show up in a "Not yet rated" row
-#   (turn off with  show_unranked: no).
+#   One team per line:
+#       Team name: Member, Member, Member, Member | optional note
+#   - The "Team name:" part is optional.
+#   - "A / B" in a slot means either A or B (shown as a dashed group).
+#   - Names are case-insensitive; ids (e.g. 3003) also work. Add other
+#     spellings under "aliases" in data/overrides.json.
+#   show_unranked: yes  lists released characters not on any team at the bottom.
 #
-# The placements below are placeholders to show the format. Replace them.
+# The teams below are PLACEHOLDERS that only show the format. Replace them.
 # ─────────────────────────────────────────────────────────────────────────────
 
-title: Reverse: 1999 Tier List
+title: Reverse: 1999 Team Tier List
 subtitle: Global server
-intro: General-purpose rankings across content. Hover or tap a character for notes.
-show_unranked: yes
+intro: Characters are only as strong as the team around them, so this list ranks teams. Hover or tap a character for details.
+show_unranked: no
 
-[S | #e8573f | Top picks]
-Lucy | Example note: shown when you hover the tile.
-Aleph
+[S | #e8573f | Clears all current content]
+Example Team A: Lucy, Aleph, Sotheby / A Knight, Druvis III | Notes about the team go here and show under the members.
+Example Team B: Lilya, Eagle, Sonetto
 
 [A | #ec8a3a]
-Druvis III
-Lilya
+Example Team C: Zima, Yenisei, X | A team can have any number of slots.
 
 [B | #e2b84a]
-Sonetto
-Eagle
-
-[C | #8fbf5a]
-Zima
+Druvis III, Nick Bottom, Sonetto

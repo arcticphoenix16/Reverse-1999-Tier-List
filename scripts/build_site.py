@@ -2,18 +2,18 @@
 
   python scripts/build_site.py
 
-tiers.txt format (see the file itself for a full example):
+Tiers hold TEAMS, not single characters. tiers.txt format:
 
-  title: Reverse: 1999 Tier List
+  title: Reverse: 1999 Team Tier List
   subtitle: Global, Version 3.2
-  show_unranked: yes
 
-  [S+ | #e8573f | Carries any team]
-  Lucy
-  Aleph | optional note shown on hover
+  [S | #e8573f | Clears all endgame content]
+  Team name: Member, Member, Member / Alternative, Member | optional note
+  Member, Member, Member                                    (name is optional)
 
-Names match case-insensitively; character ids work too, and you can add
-spellings under "aliases" in data/overrides.json.
+- Members are separated by commas; "A / B" means A or B fill that slot.
+- Character names match case-insensitively; ids (e.g. 3003) work too, and you
+  can add spellings under "aliases" in data/overrides.json.
 """
 from __future__ import annotations
 
@@ -32,7 +32,9 @@ from common import (
 TEMPLATE = ROOT / "scripts" / "template.html"
 SECTION_RE = re.compile(r"^\[(.+)\]$")
 META_RE = re.compile(r"^([a-z_]+)\s*:\s*(.*)$")
+TEAM_NAME_RE = re.compile(r"^([^,/]+?):\s*(.+)$")
 DEFAULT_COLORS = ["#e8573f", "#ec8a3a", "#e2b84a", "#8fbf5a", "#4fa3a5", "#6f7fc9", "#8a6fb8", "#8b8590"]
+AFFLATUS_ICON_DIR = SITE_DIR / "assets" / "afflatus"
 
 
 def fold(s: str) -> str:
@@ -52,7 +54,7 @@ def parse_tiers(text: str):
                 "label": parts[0],
                 "color": parts[1] if len(parts) > 1 and parts[1] else DEFAULT_COLORS[len(tiers) % len(DEFAULT_COLORS)],
                 "desc": parts[2] if len(parts) > 2 else "",
-                "entries": [],
+                "teams": [],
             })
             continue
         if not tiers:
@@ -61,8 +63,16 @@ def parse_tiers(text: str):
                 die(f"tiers.txt line {lineno}: expected 'key: value' or a [Tier] header, got: {raw!r}")
             meta[m.group(1)] = m.group(2).strip()
             continue
-        name, _, note = line.partition("|")
-        tiers[-1]["entries"].append({"name": name.strip(), "note": note.strip(), "line": lineno})
+        body, _, note = line.partition("|")
+        name = ""
+        m = TEAM_NAME_RE.match(body.strip())
+        if m:
+            name, body = m.group(1).strip(), m.group(2)
+        slots = [[alt.strip() for alt in slot.split("/") if alt.strip()] for slot in body.split(",")]
+        slots = [s for s in slots if s]
+        if not slots:
+            die(f"tiers.txt line {lineno}: no characters listed")
+        tiers[-1]["teams"].append({"name": name, "note": note.strip(), "slots": slots, "line": lineno})
     return meta, tiers
 
 
@@ -85,31 +95,37 @@ def main() -> None:
         if target:
             lookup[fold(alias)] = target
 
+    def resolve(name: str, lineno: int, errors: list):
+        c = lookup.get(fold(name)) or lookup.get(name)
+        if c:
+            return c
+        hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
+        sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
+        errors.append(f"line {lineno}: unknown character '{name}'{sug}")
+        return None
+
     meta, tiers = parse_tiers(TIERS_TXT.read_text(encoding="utf-8"))
-    errors, placed = [], {}
+    errors, placed = [], set()
     for tier in tiers:
-        resolved = []
-        for e in tier["entries"]:
-            c = lookup.get(fold(e["name"])) or lookup.get(e["name"])
-            if not c:
-                hint = difflib.get_close_matches(fold(e["name"]), list(lookup), n=1)
-                sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
-                errors.append(f"line {e['line']}: unknown character '{e['name']}'{sug}")
-                continue
-            if c["id"] in placed:
-                log(f"warning: line {e['line']}: {c['name']} is already in tier {placed[c['id']]}; keeping both")
-            placed[c["id"]] = tier["label"]
-            resolved.append({"id": c["id"], "note": e["note"]})
-        tier["entries"] = resolved
+        for team in tier["teams"]:
+            slots = []
+            for slot in team["slots"]:
+                ids = [c["id"] for c in (resolve(n, team["line"], errors) for n in slot) if c]
+                placed.update(ids)
+                if ids:
+                    slots.append(ids)
+            team["slots"] = slots
+            del team["line"]
     if errors:
         print("tiers.txt has problems:\n  " + "\n  ".join(errors), file=sys.stderr)
         sys.exit(1)
 
     released = [c for c in chars if c["released"]]
-    unranked = [c["id"] for c in sorted(released, key=lambda c: (-c["stars"], c["name"])) if c["id"] not in placed]
-    show_unranked = meta.get("show_unranked", "yes").lower() in ("yes", "true", "1")
+    show_unranked = meta.get("show_unranked", "no").lower() in ("yes", "true", "1")
+    unranked = [c["id"] for c in sorted(released, key=lambda c: (-c["stars"], c["name"]))
+                if c["id"] not in placed] if show_unranked else []
 
-    used = set(placed) | (set(unranked) if show_unranked else set())
+    used = placed | set(unranked)
     payload_chars = {}
     for c in chars:
         if c["id"] not in used:
@@ -121,14 +137,17 @@ def main() -> None:
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
         }
 
+    afflatus_icons = {p.stem: p.relative_to(SITE_DIR).as_posix() for p in sorted(AFFLATUS_ICON_DIR.glob("*.png"))}
+
     payload = {
-        "title": meta.get("title", "Reverse: 1999 Tier List"),
+        "title": meta.get("title", "Reverse: 1999 Team Tier List"),
         "subtitle": meta.get("subtitle", ""),
         "intro": meta.get("intro", ""),
         "updated": meta.get("updated") or dt.date.today().isoformat(),
         "has_alt": bool(site_cfg["alt"]),
-        "tiers": [{k: t[k] for k in ("label", "color", "desc", "entries")} for t in tiers],
-        "unranked": unranked if show_unranked else [],
+        "afflatus_icons": afflatus_icons,
+        "tiers": tiers,
+        "unranked": unranked,
         "chars": payload_chars,
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -140,10 +159,14 @@ def main() -> None:
     (SITE_DIR / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (SITE_DIR / ".nojekyll").touch()
 
-    no_art = [payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"]]
-    log(f"Built docs/index.html: {len(tiers)} tiers, {len(placed)} ranked, {len(unranked)} unranked.")
+    n_teams = sum(len(t["teams"]) for t in tiers)
+    log(f"Built docs/index.html: {len(tiers)} tiers, {n_teams} teams, {len(placed)} characters used"
+        + (f", {len(unranked)} unplaced shown" if show_unranked else "") + ".")
+    no_art = sorted(payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"])
     if no_art:
-        log("No icon yet for: " + ", ".join(no_art) + "  (run scripts/fetch_art.py)")
+        log("No art yet for: " + ", ".join(no_art) + "  (run scripts/fetch_art.py)")
+    if not afflatus_icons:
+        log("No afflatus icons yet; colored dots are used instead (run scripts/fetch_art.py)")
 
 
 if __name__ == "__main__":

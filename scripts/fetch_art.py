@@ -92,6 +92,30 @@ def resolve_one(char: dict, kind: str, cfg: dict, overrides: dict, force: bool, 
     return None, "not found at: " + "  |  ".join(tried)
 
 
+AFFLATUS_DIR = SITE_DIR / "assets" / "afflatus"
+
+
+def fetch_afflatus_icons(cfg: dict, force: bool) -> None:
+    spec = cfg.get("afflatus_icons")
+    if not spec or not spec.get("boxes"):
+        return
+    boxes = spec["boxes"]
+    todo = {k: v for k, v in boxes.items() if force or not (AFFLATUS_DIR / f"{k}.png").exists()}
+    if not todo:
+        return
+    url = fill(spec["sheet"], cfg["bases"])
+    log(f"Cropping {len(todo)} afflatus icons from {url}")
+    sheet = (ROOT / url[len("local:"):]).read_bytes() if url.startswith("local:") else http_get(url)
+    if not sheet:
+        log("  ! sprite sheet not found; the site will fall back to colored dots")
+        return
+    from pngcrop import crop_square_pngs
+    AFFLATUS_DIR.mkdir(parents=True, exist_ok=True)
+    for name, png in crop_square_pngs(sheet, todo).items():
+        (AFFLATUS_DIR / f"{name}.png").write_bytes(png)
+        log(f"  + {name}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", help="comma-separated character names or ids")
@@ -147,6 +171,8 @@ def main() -> None:
 
     if args.dry_run:
         return
+    if not args.only and not args.kinds:
+        fetch_afflatus_icons(cfg, args.force)
     save_json(ART_MANIFEST_JSON, dict(sorted(manifest.items(), key=lambda kv: int(kv[0]))))
     log(f"Done: {fetched} downloaded, {cached} already on disk, {len(missing)} missing.")
     if missing:
