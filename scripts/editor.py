@@ -89,6 +89,11 @@ def header_comments(text: str) -> str:
 
 def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
     by_id = {c["id"]: c for c in chars}
+    # prefer a Latin-script alias (e.g. "Zima") over a non-Latin official name when writing
+    latin_alias = {}
+    for alias, cid in load_overrides().get("aliases", {}).items():
+        if alias.isascii():
+            latin_alias.setdefault(int(cid), alias)
     names = {}
     for c in chars:
         names.setdefault(c["name"].casefold(), []).append(c["id"])
@@ -98,6 +103,8 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
         if not c:
             raise ValueError(f"unknown character id {cid}")
         n = c["name"]
+        if not n.isascii() and c["id"] in latin_alias:
+            return latin_alias[c["id"]]
         # fall back to the id if the name is ambiguous or contains syntax characters
         if len(names[n.casefold()]) > 1 or any(ch in n for ch in ",/|:[]#"):
             return str(c["id"])
