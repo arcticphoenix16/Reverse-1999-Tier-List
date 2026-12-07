@@ -45,6 +45,9 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
     include = {int(i) for i in overrides["include_ids"]}
     names = {int(k): v for k, v in overrides["display_names"].items()}
     cn = {c["id"]: c for c in cn_chars}
+    # CN's character.json lists characters in the order they were added to the game,
+    # which tracks release order. Keep that position so newest can be shown first.
+    cn_order = {c["id"]: i for i, c in enumerate(cn_chars)}
     gl = {c["id"]: c for c in gl_chars}
 
     skins_by_char: dict[int, dict] = {}
@@ -72,6 +75,7 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
             "stars": int(c.get("rare", 0)) + 1,          # rare 5 -> 6 stars
             "afflatus": AFFLATUS.get(c.get("career"), "Special"),
             "damage": DAMAGE.get(c.get("dmgType"), "?"),
+            "order": cn_order.get(cid),                  # position in CN data (higher = newer); None if not on CN
             "default_skin": c.get("skinId"),
             "skins": sorted(skins_by_char.get(cid, {}).values(), key=lambda s: s["id"]),
             "released": released,                        # on CN

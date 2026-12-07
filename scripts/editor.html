@@ -422,7 +422,8 @@
     const q = pf.q.trim().toLowerCase();
     const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
     const ids = Object.keys(CH).map(Number).filter((id) => CH[id].released)
-      .sort((a, b) => CH[b].stars - CH[a].stars || CH[a].name.localeCompare(CH[b].name));
+      // newest first: position in the CN data (tracks release order), then internal id
+      .sort((a, b) => (CH[b].order ?? -1) - (CH[a].order ?? -1) || b - a);
     const pk = $('#picker'); pk.replaceChildren();
     for (const id of ids) {
       const c = CH[id];

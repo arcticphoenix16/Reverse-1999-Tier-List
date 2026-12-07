@@ -74,7 +74,7 @@ def load_state() -> dict:
         "chars": {
             c["id"]: {
                 "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False),
-                "stars": c["stars"], "afflatus": c["afflatus"],
+                "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
                 "released": c["released"],
                 "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
             }
