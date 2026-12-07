@@ -129,7 +129,6 @@
   <button class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
   <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
   <a class="btn" href="/" target="_blank" rel="noopener">View site ↗</a>
-  <button class="btn primary" id="save" title="Save (Ctrl+S)" disabled>Save</button>
 </div>
 <div class="dock" id="dock" hidden><span>Drop into tier</span></div>
 <div class="banner" id="banner" hidden></div>
@@ -183,11 +182,13 @@
   function restore(json) { const p = targetPath(); S = JSON.parse(json); target = pathToTarget(p); setDirty(true); render(); }
   function undo() { if (!past.length) return; future.push(snap()); restore(past.pop()); }
   function redo() { if (!future.length) return; past.push(snap()); restore(future.pop()); }
-  function setDirty(d) {
+  function setStatus(text, cls) { const st = $('#status'); st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = text; }
+  // pending=true: a text field is being edited; it saves when you press Enter or leave the field
+  function setDirty(d, { pending = false } = {}) {
     dirty = d;
-    const st = $('#status'); st.className = 'status' + (d ? ' dirty' : '');
-    st.textContent = d ? 'Unsaved changes' : 'All changes saved';
-    $('#save').disabled = !d; $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+    if (d && pending) setStatus('Editing…', 'dirty');
+    else if (d) save();
+    $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
   }
   function targetPath() {
     if (!target) return null;
@@ -297,8 +298,9 @@
     if (attrs.label) i.setAttribute('aria-label', attrs.label);
     let before = null;
     i.addEventListener('focus', () => { before = snap(); });
-    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true); });
-    i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; setDirty(true); } before = snap(); });
+    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true, { pending: true }); });
+    i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    if (!attrs.multiline) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') i.blur(); });
     return i;
   }
 
@@ -459,19 +461,34 @@
   let toastTimer;
   function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
 
+  // ---------- autosave ----------
+  // Each change saves as soon as it's made. Saves never overlap: a change made
+  // while a save is in flight triggers one more save right after it.
+  let saveTimer = null, saving = false, again = false, retryDelay = 2000;
+  function scheduleSave(delay) { clearTimeout(saveTimer); saveTimer = setTimeout(save, delay); }
   async function save() {
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    $('#save').disabled = true; $('#status').textContent = 'Saving…';
+    clearTimeout(saveTimer);
+    if (saving) { again = true; return; }
+    saving = true; again = false;
+    const sent = snap();
+    setStatus('Saving…', 'dirty');
     try {
       const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers }) });
       const res = await r.json();
-      if (!r.ok || res.error) throw new Error(res.error || r.statusText);
-      setDirty(false);
-      $('#status').textContent = res.ok ? 'Saved · site rebuilt' : 'Saved, but the site build failed';
-      if (!res.ok) { $('#status').className = 'status err'; toast(res.build_log, 8000); }
+      if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
+      if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
+      retryDelay = 2000;
+      if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the site build failed', res.ok ? '' : 'err'); }
+      if (!res.ok) toast(res.build_log, 8000);
     } catch (e) {
-      $('#status').className = 'status err'; $('#status').textContent = 'Save failed'; $('#save').disabled = false;
-      toast('Save failed: ' + e.message, 6000);
+      if (e.permanent) { setStatus('Not saved: ' + e.message, 'err'); toast('Could not save: ' + e.message, 8000); }
+      else {  // server unreachable: keep retrying, backing off up to 30s
+        setStatus('Not saved yet, retrying… (is the editor window still running?)', 'err');
+        scheduleSave(retryDelay); retryDelay = Math.min(retryDelay * 2, 30000);
+      }
+    } finally {
+      saving = false;
+      if (again) save();
     }
   }
 
@@ -486,29 +503,35 @@
       $('#banner').hidden = false;
       $('#banner').textContent = 'Some names in tiers.txt were not recognized and were left out: ' + data.warnings.join('; ') + '. Saving will drop them.';
     }
-    buildFilters(); render(); setDirty(false);
+    buildFilters(); render(); setDirty(false); setStatus('All changes saved');
   }
 
   // ---------- wiring ----------
   for (const inp of document.querySelectorAll('[data-meta]')) {
     let before = null;
     inp.addEventListener('focus', () => { before = snap(); });
-    inp.addEventListener('input', () => { S.meta[inp.dataset.meta] = inp.value; setDirty(true); });
-    inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; setDirty(true); } before = snap(); });
+    inp.addEventListener('input', () => { S.meta[inp.dataset.meta] = inp.value; setDirty(true, { pending: true }); });
+    inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    if (inp.tagName === 'INPUT') inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
   }
   $('#m-roster').addEventListener('change', (e) => commit(() => { S.meta.show_roster = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#m-blackout').addEventListener('change', (e) => commit(() => { S.meta.blackout_cn = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#add-tier').onclick = () => commit(() => S.tiers.push({ label: '?', color: COLORS[S.tiers.length % COLORS.length], desc: '', teams: [] }));
-  $('#save').onclick = save; $('#undo').onclick = undo; $('#redo').onclick = redo;
+  $('#undo').onclick = undo; $('#redo').onclick = redo;
   document.addEventListener('keydown', (e) => {
     const mod = e.ctrlKey || e.metaKey;
     const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
-    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); if (dirty) save(); }
+    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
     else if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     else if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); }
     else if (e.key === 'Escape' && target) { target = null; render(); }
   });
-  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  // Closing the tab with an unsaved change: send it on the way out, and warn only if a save is still pending
+  window.addEventListener('beforeunload', (e) => {
+    if (!dirty) return;
+    try { fetch('/api/save', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers }) }); } catch (err) { /* best effort */ }
+    e.preventDefault(); e.returnValue = '';
+  });
 
   load().catch((e) => { $('#status').className = 'status err'; $('#status').textContent = 'Could not reach the editor server: ' + e.message; });
 })();

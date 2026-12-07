@@ -3,8 +3,9 @@
   py scripts\\editor.py            (Windows)
   python3 scripts/editor.py      (macOS / Linux)
 
-Opens http://127.0.0.1:<port>/editor. Saving rewrites tiers.txt (your comment
-header at the top is kept) and rebuilds docs/index.html. The server only
+Opens http://127.0.0.1:<port>/editor. Every change autosaves: tiers.txt is
+rewritten (your comment header at the top is kept) and docs/index.html rebuilt.
+tiers.txt as it was when the editor started is kept in cache/tiers.backup.txt. The server only
 listens on your own machine; stop it with Ctrl+C. Commit and push afterwards
 to publish.
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import secrets
 import socket
@@ -31,7 +33,22 @@ from common import (
 
 HERE = Path(__file__).resolve().parent
 EDITOR_HTML = HERE / "editor.html"
-TOKEN = secrets.token_urlsafe(24)
+def _token() -> str:
+    # kept across restarts so an open editor tab can keep saving after you restart the server
+    path = Path(__file__).resolve().parent.parent / "cache" / "editor.token"
+    try:
+        t = path.read_text(encoding="utf-8").strip()
+        if len(t) >= 24:
+            return t
+    except OSError:
+        pass
+    t = secrets.token_urlsafe(24)
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(t, encoding="utf-8")
+    return t
+
+
+TOKEN = _token()
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
 META_ORDER = ["title", "subtitle", "intro", "show_roster", "blackout_cn", "updated"]
 
@@ -152,9 +169,6 @@ def save_state(payload: dict) -> dict:
                 errors.append(f"a team in tier {t['label']} has more than {TEAM_SIZE} characters")
     if errors:
         raise ValueError("; ".join(errors))
-    if old:
-        (TIERS_TXT.parent / "cache").mkdir(exist_ok=True)
-        (TIERS_TXT.parent / "cache" / "tiers.backup.txt").write_text(old, encoding="utf-8")
     TIERS_TXT.write_text(text, encoding="utf-8", newline="\n")
     build = subprocess.run([sys.executable, str(HERE / "build_site.py")], capture_output=True, text=True)
     return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip()}
@@ -214,9 +228,20 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"ok": False, "error": str(e)}, HTTPStatus.BAD_REQUEST)
 
 
+# On macOS/Linux, reuse the port right after a restart (old connections linger briefly).
+# Not on Windows, where SO_REUSEADDR would let two editors share one port.
+REUSE = os.name != "nt"
+
+
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = REUSE
+
+
 def free_port(preferred: int) -> int:
     for port in [preferred] + list(range(preferred + 1, preferred + 20)):
         with socket.socket() as s:
+            if REUSE:
+                s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 s.bind(("127.0.0.1", port))
                 return port
@@ -232,7 +257,12 @@ def main() -> None:
     args = ap.parse_args()
 
     load_state()  # fail fast with a clear message
-    server = ThreadingHTTPServer(("127.0.0.1", free_port(args.port)), Handler)
+    # every change autosaves, so keep one copy of tiers.txt as it was before this session
+    if TIERS_TXT.exists():
+        backup = TIERS_TXT.parent / "cache" / "tiers.backup.txt"
+        backup.parent.mkdir(exist_ok=True)
+        backup.write_text(TIERS_TXT.read_text(encoding="utf-8"), encoding="utf-8")
+    server = Server(("127.0.0.1", free_port(args.port)), Handler)
     url = f"http://127.0.0.1:{server.server_address[1]}/editor"
     print(f"Team editor running at {url}\nPress Ctrl+C to stop.", flush=True)
     if not args.no_browser:

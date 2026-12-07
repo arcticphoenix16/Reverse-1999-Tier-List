@@ -28,7 +28,7 @@ This opens a team editor in your browser. From there you can:
 - **Delete** a team with 🗑, or a member with the × that appears on hover.
 - **Undo and redo** with <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>.
 
-**Save** (<kbd>Ctrl+S</kbd>) rewrites `tiers.txt` and rebuilds the site. It keeps your comment header and saves the previous version to `cache/tiers.backup.txt`. **View site** opens the rebuilt page. The editor only runs on your own machine, so commit and push to publish. Stop it with <kbd>Ctrl+C</kbd>.
+**Every change saves as you make it.** There's no Save button. Clicks, drags, deletes, undo and redo save immediately. Text fields save when you press <kbd>Enter</kbd> or click out of the field. Each save rewrites `tiers.txt` (keeping your comment header) and rebuilds the site, and the status at the top shows **All changes saved**. If the editor's command window is closed, the page keeps retrying and catches up once you start it again. `tiers.txt` as it was when the editor started is kept in `cache/tiers.backup.txt`. **View site** opens the rebuilt page. The editor only runs on your own machine, so commit and push to publish. Stop it with <kbd>Ctrl+C</kbd>.
 
 You can still edit `tiers.txt` by hand. It's the single source of truth either way. The usual hand-editing loop is:
 
