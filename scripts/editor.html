@@ -232,7 +232,6 @@
     t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}${!c.cn_only && c.euph ? ` · Euphoria ${c.euph.e} on CN${c.euph.patch ? ' ' + c.euph.patch : ''}, not on Global yet` : ''}`;
     if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
     else t.append(el('div', 'ph', c.name));
-    t.append(affBadge(c.afflatus));
     if (c.cn_only) t.append(el('span', 'cn-tag', c.patch || 'CN'));
     else if (c.euph) t.append(el('span', 'e-tag', `E${c.euph.e}${c.euph.patch ? ' ' + c.euph.patch : ''}`));
     return t;
