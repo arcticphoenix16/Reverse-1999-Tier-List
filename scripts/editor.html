@@ -108,6 +108,8 @@
   .tile .aff.dot { width: 9px; height: 9px; left: 4px; top: 4px; }
   .tile .cn-tag { position: absolute; right: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
   .tile.alt .cn-tag { font-size: 7px; padding: 1px 2px; }
+  .tile .e-tag { position: absolute; right: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #6b3fa0; color: #fff; white-space: nowrap; }
+  .tile.alt .e-tag { font-size: 7px; padding: 1px 2px; }
   .tile.alt .aff { transform: scale(.8); transform-origin: top left; }
   .member { cursor: grab; }
   .member .rm { position: absolute; right: 1px; top: 1px; width: 18px; height: 18px; border-radius: 50%; border: 0; background: rgba(13,11,9,.85);
@@ -227,11 +229,12 @@
   function charTile(id, cls) {
     const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
     const t = el('div', 'tile ' + (cls || ''));
-    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}`;
+    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}${!c.cn_only && c.euph ? ` · Euphoria ${c.euph.e} on CN${c.euph.patch ? ' ' + c.euph.patch : ''}, not on Global yet` : ''}`;
     if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
     else t.append(el('div', 'ph', c.name));
     t.append(affBadge(c.afflatus));
     if (c.cn_only) t.append(el('span', 'cn-tag', c.patch || 'CN'));
+    else if (c.euph) t.append(el('span', 'e-tag', `E${c.euph.e}${c.euph.patch ? ' ' + c.euph.patch : ''}`));
     return t;
   }
 

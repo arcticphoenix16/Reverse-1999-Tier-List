@@ -34,6 +34,10 @@ DATA_FILES = ["character.json", "skin.json"]
 # CN banner table: each banner records its patch (prefabPath "version_4_1/...") and its featured characters,
 # which gives every character's debut patch.
 CN_EXTRA_FILES = ["summon_pool.json"]
+# Euphoria ("destiny") tables, compared between servers to find euphorias Global doesn't have yet.
+DESTINY_FILE = "character_destiny.json"
+EUPHORIA_PATCHES_JSON = DATA_DIR / "euphoria_patches.json"   # facet id -> CN patch (cached, committed)
+CN_REPO = "St-Pavlov-Foundation/re1999-data"
 # The game's English text (Global client). Character names in character.json are keys into it;
 # this is the name shown in game ("37", "J"), which can differ from the nameEng field ("Thirty-seven", "Joe").
 GLOBAL_LANG_URL = (
@@ -49,12 +53,12 @@ DAMAGE = {1: "Reality", 2: "Mental"}
 USER_AGENT = "r1999-tierlist-pipeline/1.0 (+fan project; art (c) Bluepoch)"
 
 
-def http_get(url: str, retries: int = 3, timeout: int = 30) -> bytes | None:
+def http_get(url: str, retries: int = 3, timeout: int = 30, headers: dict | None = None) -> bytes | None:
     """GET a URL. Returns None on 404, raises after repeated other failures."""
     last_err: Exception | None = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:

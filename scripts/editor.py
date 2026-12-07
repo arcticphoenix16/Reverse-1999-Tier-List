@@ -83,6 +83,7 @@ def load_state() -> dict:
         "chars": {
             c["id"]: {
                 "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
+                "euph": max(c.get("new_euphorias") or [], key=lambda e: e["e"], default=None),
                 "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
                 "released": c["released"],
                 "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),

@@ -103,6 +103,11 @@
   .tile .cn-tag { position: absolute; right: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .04em;
                   padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
   .tile .bo { display: none; }
+  /* euphoria on CN that Global doesn't have yet, e.g. "E2 4.1" */
+  .tile .e-tag { position: absolute; right: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .02em;
+                 padding: 2px 3px; border-radius: 3px; background: #6b3fa0; color: #fff; white-space: nowrap; }
+  .tile.alt .e-tag { font-size: 7px; padding: 1px 2px; right: 2px; top: 2px; }
+  body.blackout .tile .e-tag { display: none; }
   body.blackout .tile.cn { background: #000; border-color: #000; }
   body.blackout .tile.cn > :not(.bo) { display: none !important; }
   body.blackout .tile.cn .bo { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
@@ -199,6 +204,7 @@
     const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
     const ph = el('div', 'ph', c.name);
     b.append(img, ph, affIcon(c.afflatus), el('span', 'name', c.name));
+    if (c.euph && !c.cn_only) b.append(el('span', 'e-tag', `E${c.euph.e}${c.euph.patch ? ' ' + c.euph.patch : ''}`));
     if (c.cn_only) { const tag = c.patch || 'CN'; b.classList.add('cn'); b.append(el('span', 'cn-tag', tag), el('span', 'bo', tag)); }
     b._c = c; b._img = img; b._ph = ph;
     tiles.push(b);
@@ -345,6 +351,10 @@
       tip.append(el('h3', null, c.name));
       if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
       tip.append(meta);
+      if (c.euph && !c.cn_only && !blackout) {  // hidden with Black out CN (spoiler)
+        const em = el('div', 'meta', `Euphoria ${c.euph.e} added on CN${c.euph.patch ? ' in ' + c.euph.patch : ''}; not on Global yet`);
+        em.style.marginTop = '3px'; tip.append(em);
+      }
     }
     const r = t.getBoundingClientRect();
     tip.classList.add('show');

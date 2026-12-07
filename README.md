@@ -85,6 +85,9 @@ The game has no standalone afflatus icon files. The glyphs live inside a UI spri
 The site follows the **CN server**. A character is included once the CN data flags it as released. English names are the ones shown in the Global game client, such as "37", "6" and "J", looked up from the client's English text. CN-only characters, who aren't in that text yet, use the CN data's English field. The data's other spellings, like "Thirty-seven", still work in `tiers.txt`. Characters that aren't on Global yet get a red **CN** badge.
 
 - **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. To make blacked-out the default, set `blackout_cn: yes` at the top of `tiers.txt` (or `no` to start with everyone visible).
+- **Patch badges:** CN-only characters show the CN patch they debuted in (e.g. **4.1**), taken from the earliest CN banner featuring them. Characters that never had a banner get the patch of the character released just before them.
+- **Euphoria badges:** characters with a euphoria that's on CN but not Global yet show **E1** or **E2** plus the patch it arrived in (e.g. **E2 4.1**). The update finds these by comparing the CN and Global euphoria tables. The euphoria data has no patch field, so the patch comes from the data repo's update history, and the result is cached in `data/euphoria_patches.json`.
+- **Badges update themselves:** once Global catches up (say, to 4.0), the next update drops every 4.0 badge, because those characters and euphorias are no longer ahead of Global. Euphoria badges are hidden when Black out CN is on.
 - **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.
 - Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
 

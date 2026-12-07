@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 
 from common import (
-    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, CN_EXTRA_FILES, DAMAGE, DATA_FILES, DATA_SOURCES, GLOBAL_LANG_URL,
+    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, CN_EXTRA_FILES, CN_REPO, DAMAGE, DATA_FILES, DATA_SOURCES, DESTINY_FILE,
+    EUPHORIA_PATCHES_JSON, GLOBAL_LANG_URL,
     die, http_get, load_json, load_overrides, log, save_json,
 )
 
@@ -25,7 +27,7 @@ from common import (
 def download_raw() -> None:
     for server, base in DATA_SOURCES.items():
         (CACHE_DIR / server).mkdir(parents=True, exist_ok=True)
-        for name in DATA_FILES + (CN_EXTRA_FILES if server == "cn" else []):
+        for name in DATA_FILES + [DESTINY_FILE] + (CN_EXTRA_FILES if server == "cn" else []):
             url = f"{base}/{name}"
             log(f"  fetching {url}")
             body = http_get(url)
@@ -76,6 +78,66 @@ def debut_patches(pools: list, cn_chars: list) -> dict:
     return out
 
 
+def newest_banner_patch(pools: list) -> str | None:
+    best = None
+    for p in pools or []:
+        m = re.search(r"version_(\d+)_(\d+)", str(p.get("prefabPath") or ""))
+        if m:
+            v = (int(m.group(1)), int(m.group(2)))
+            best = v if best is None or v > best else best
+    return f"{best[0]}.{best[1]}" if best else None
+
+
+def euphoria_patches(new_facets: set, offline: bool) -> dict:
+    """facet id (str) -> CN patch the euphoria arrived in.
+
+    The euphoria tables have no patch field, so this walks the CN data repo's history: find the oldest
+    data update that already has the euphoria, then take the newest banner patch in that same snapshot.
+    Results are cached in data/euphoria_patches.json, so each euphoria is only looked up once.
+    """
+    cache = load_json(EUPHORIA_PATCHES_JSON, {}) or {}
+    todo = sorted(f for f in new_facets if f not in cache)
+    if todo and not offline:
+        api = f"https://api.github.com/repos/{CN_REPO}/commits?path=data/json/{DESTINY_FILE}&per_page=60"
+        headers = {"Accept": "application/vnd.github+json"}
+        if os.environ.get("GITHUB_TOKEN"):
+            headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+        try:
+            commits = [c["sha"] for c in json.loads(http_get(api, headers=headers) or b"[]")]  # newest first
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! could not read the data repo history ({e}); new euphorias shown without a patch")
+            commits = []
+        raw = f"https://raw.githubusercontent.com/{CN_REPO}"
+        facets_at, patch_at = {}, {}
+        for sha in commits:
+            body = http_get(f"{raw}/{sha}/data/json/{DESTINY_FILE}")
+            facets_at[sha] = {f for row in json.loads(body or b"[]") for f in str(row.get("facetsId", "")).split("#") if f}
+        for f in todo:
+            present = [sha for sha in commits if f in facets_at.get(sha, set())]
+            if not present:
+                continue
+            oldest = present[-1]  # commits are newest first; history is contiguous for an added euphoria
+            if oldest not in patch_at:
+                pools = json.loads(http_get(f"{raw}/{oldest}/data/json/summon_pool.json") or b"[]")
+                patch_at[oldest] = newest_banner_patch(pools)
+            if patch_at[oldest]:
+                cache[f] = patch_at[oldest]
+        save_json(EUPHORIA_PATCHES_JSON, dict(sorted(cache.items())))
+    return cache
+
+
+def new_euphorias(cn_destiny: list, gl_destiny: list, offline: bool) -> dict:
+    """character id -> [{"e": 1|2, "patch": "4.1"}] for euphorias on CN that Global doesn't have yet."""
+    facets = lambda rows: {(row["heroId"], f) for row in rows or [] for f in str(row.get("facetsId", "")).split("#") if f}
+    gl = {f for _h, f in facets(gl_destiny)}
+    new = [(h, f) for h, f in sorted(facets(cn_destiny)) if f not in gl]
+    patches = euphoria_patches({f for _h, f in new}, offline) if new else {}
+    out: dict[int, list] = {}
+    for h, f in new:
+        out.setdefault(h, []).append({"e": int(f) % 100, "patch": patches.get(f)})  # 306601 -> E1, 304102 -> E2
+    return out
+
+
 def load_english_names(chars: list) -> dict:
     """id -> name as shown in the English game client, looked up from the language table."""
     path = CACHE_DIR / "global" / "language_en.json"
@@ -97,8 +159,9 @@ def is_online(c: dict | None) -> bool:
 
 
 def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict,
-              en_names: dict | None = None, patches: dict | None = None) -> list:
+              en_names: dict | None = None, patches: dict | None = None, euphorias: dict | None = None) -> list:
     en_names = en_names or {}
+    euphorias = euphorias or {}
     patches = patches or {}
     exclude = {int(i) for i in overrides["exclude_ids"]}
     include = {int(i) for i in overrides["include_ids"]}
@@ -146,6 +209,7 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
             "cn_only": released and not released_global,
             "patch": patches.get(cid, (None, False))[0],          # CN debut patch, e.g. "4.1"
             "patch_inferred": patches.get(cid, (None, False))[1],
+            "new_euphorias": euphorias.get(cid, []),                # euphorias on CN that Global doesn't have yet
         })
     return out
 
@@ -166,8 +230,10 @@ def main() -> None:
     before = {c["id"]: c for c in (load_json(CHARACTERS_JSON, []) or [])}
     en_names = load_english_names(raw["global"]["character.json"])
     patches = debut_patches(load_json(CACHE_DIR / "cn" / "summon_pool.json", []), raw["cn"]["character.json"])
+    euphorias = new_euphorias(load_json(CACHE_DIR / "cn" / DESTINY_FILE, []), load_json(CACHE_DIR / "global" / DESTINY_FILE, []),
+                              args.offline)
     data = normalize(raw["cn"]["character.json"], raw["cn"]["skin.json"],
-                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names, patches)
+                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names, patches, euphorias)
     save_json(CHARACTERS_JSON, data)
 
     released = [c for c in data if c["released"]]
@@ -176,6 +242,9 @@ def main() -> None:
     if cn_only:
         log("CN-only, by debut patch: " + ", ".join(
             f"{c['name']} {c['patch'] or '?'}{' (inferred)' if c.get('patch_inferred') else ''}" for c in cn_only))
+    euph = [f"{c['name']} E{e['e']} {e['patch'] or '?'}" for c in released if not c["cn_only"] for e in c["new_euphorias"]]
+    if euph:
+        log("Euphorias on CN, not on Global yet: " + ", ".join(euph))
     if not en_names:
         log("  (in-game English names unavailable; used the nameEng field)")
     renamed = [f"{before[c['id']]['name']} -> {c['name']}" for c in data
