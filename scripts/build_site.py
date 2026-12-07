@@ -4,7 +4,7 @@
 
 Tiers hold TEAMS, not single characters. tiers.txt format:
 
-  title: Reverse: 1999 Team Tier List
+  title: Reverse: 1999 Tier List
 
   [S | #e8573f | Clears all endgame content]
   Team name: Member, Member, Member / Alternative, Member | optional note
@@ -176,7 +176,7 @@ def main() -> None:
     afflatus_icons = {p.stem: p.relative_to(SITE_DIR).as_posix() for p in sorted(AFFLATUS_ICON_DIR.glob("*.png"))}
 
     payload = {
-        "title": meta.get("title", "Reverse: 1999 Team Tier List"),
+        "title": meta.get("title", "Reverse: 1999 Tier List"),
         "updated": meta.get("updated") or dt.date.today().isoformat(),
         "patch": meta.get("patch", ""),
         "has_alt": bool(site_cfg["alt"]),

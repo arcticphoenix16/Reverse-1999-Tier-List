@@ -29,6 +29,16 @@
            border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
   h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
   .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  /* about / disclaimer panel under the title */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px 28px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+  .about p { margin: 0 0 6px; }
+  .about p:last-child { margin-bottom: 0; }
+  .about strong { color: var(--ink); font-weight: 600; }
+  .about h2 { font: 700 12px/1.2 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
+  .about ul { margin: 0; padding-left: 18px; }
+  .about li { margin: 0 0 4px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
   .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 18px; }
   .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -123,6 +133,21 @@
     </div>
     <div class="updated" id="updated"></div>
   </header>
+
+  <section class="about" aria-label="About this tier list">
+    <div>
+      <h2>About</h2>
+      <p><strong>Every tier here ranks teams, not single characters.</strong> In Reverse: 1999 a character is only as strong as the team around them, so an individual character tier list doesn't make sense for this game.</p>
+      <p>Usually updated twice per patch, as new characters are released.</p>
+    </div>
+    <div>
+      <h2>How teams are judged</h2>
+      <ul>
+        <li><strong>Mostly</strong> on the team's performance in Mane's Bulletin and Focused Flashback.</li>
+        <li><strong>A small part</strong> on cost and future expandability.</li>
+      </ul>
+    </div>
+  </section>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Search (EN / 中文)" aria-label="Search teams or characters">
