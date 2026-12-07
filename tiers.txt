@@ -9,7 +9,7 @@
 #   - "A / B" in a slot means either A or B (shown as a dashed group).
 #   - Names are case-insensitive; ids (e.g. 3003) also work. Add other
 #     spellings under "aliases" in data/overrides.json.
-#   show_unranked: yes  lists released characters not on any team at the bottom.
+#   show_roster: no  hides the "All characters" roster under the tiers.
 #
 # The teams below are PLACEHOLDERS that only show the format. Replace them.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -17,7 +17,7 @@
 title: Reverse: 1999 Team Tier List
 subtitle: Global server
 intro: Characters are only as strong as the team around them, so this list ranks teams. Hover or tap a character for details.
-show_unranked: no
+show_roster: yes
 
 [S | #e8573f | Clears all current content]
 Example Team A: Lucy, Aleph, Sotheby / A Knight, Druvis III | Notes about the team go here and show under the members.

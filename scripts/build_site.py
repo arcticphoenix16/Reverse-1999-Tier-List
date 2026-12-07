@@ -121,11 +121,10 @@ def main() -> None:
         sys.exit(1)
 
     released = [c for c in chars if c["released"]]
-    show_unranked = meta.get("show_unranked", "no").lower() in ("yes", "true", "1")
-    unranked = [c["id"] for c in sorted(released, key=lambda c: (-c["stars"], c["name"]))
-                if c["id"] not in placed] if show_unranked else []
+    show_roster = meta.get("show_roster", "yes").lower() in ("yes", "true", "1")
+    roster = [c["id"] for c in sorted(released, key=lambda c: (-c["stars"], c["name"].casefold()))] if show_roster else []
 
-    used = placed | set(unranked)
+    used = placed | set(roster)
     payload_chars = {}
     for c in chars:
         if c["id"] not in used:
@@ -147,7 +146,7 @@ def main() -> None:
         "has_alt": bool(site_cfg["alt"]),
         "afflatus_icons": afflatus_icons,
         "tiers": tiers,
-        "unranked": unranked,
+        "roster": roster,
         "chars": payload_chars,
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -161,7 +160,7 @@ def main() -> None:
 
     n_teams = sum(len(t["teams"]) for t in tiers)
     log(f"Built docs/index.html: {len(tiers)} tiers, {n_teams} teams, {len(placed)} characters used"
-        + (f", {len(unranked)} unplaced shown" if show_unranked else "") + ".")
+        + (f", {len(roster)} in the roster" if show_roster else "") + ".")
     no_art = sorted(payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"])
     if no_art:
         log("No art yet for: " + ", ".join(no_art) + "  (run scripts/fetch_art.py)")
