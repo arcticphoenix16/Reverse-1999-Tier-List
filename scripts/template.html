@@ -147,7 +147,7 @@
         <li><strong>Mostly</strong> on the team's performance in Mane's Bulletin and Focused Flashback.</li>
         <li><strong>A small part</strong> on cost and future expandability.</li>
       </ul>
-      <p class="patch-note">Mane's Bulletin and Focused Flashback "shill" different teams every patch, so these rankings reflect the current rotation and only apply to <strong id="about-patch">this patch</strong>. A team can move a long way between patches.</p>
+      <p class="patch-note">Mane's Bulletin and Focused Flashback "shill" different teams every patch, and the rankings take these different shill environments into account.</p>
     </div>
   </section>
 
@@ -179,7 +179,6 @@
 
   const fullTitle = D.title + (D.patch ? `\u00a0- Patch ${D.patch}` : '');  // no-break space keeps the dash with the title on narrow screens
   $('#title').textContent = fullTitle; document.title = fullTitle;
-  if (D.patch) $('#about-patch').textContent = `Patch ${D.patch}`;
   $('#updated').textContent = 'Updated ' + D.updated;
 
   function affIcon(name) {
