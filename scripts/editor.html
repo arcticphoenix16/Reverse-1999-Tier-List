@@ -309,6 +309,12 @@
     i.addEventListener('change', () => {
       if (attrs.titleCase) { i.value = titleCase(i.value); obj[key] = i.value; }  // capitalize on save, not while typing
       if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    // Leaving the box also capitalizes names saved before this rule existed, even if you didn't type anything
+    // ('change' only fires when the text changed).
+    if (attrs.titleCase) i.addEventListener('blur', () => {
+      const v = titleCase(i.value);
+      if (v !== i.value) { i.value = v; i.dispatchEvent(new Event('change')); }
+    });
     if (!attrs.multiline) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') i.blur(); });
     return i;
   }
