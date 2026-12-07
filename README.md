@@ -13,7 +13,24 @@ python scripts/update.py              # fetch data, fetch art, build the site
 # open docs/index.html in a browser
 ```
 
-After the first run, the usual loop is:
+## Editing teams
+
+```
+py scripts\editor.py
+```
+
+This opens a team editor in your browser. From there you can:
+
+- **Create** a team with **+ New team**. Click **+** on a team, then click characters in the panel on the right; each click adds a slot. You can also drag characters onto a team.
+- **Add an alternative** for a slot by hovering it and clicking **+or**, or by dropping a character onto an existing member.
+- **Edit** names, notes, tier labels, colors and descriptions in place.
+- **Reorder or move** with the arrows, the **Move to…** menu, or by dragging the ⠿ handle onto another team or tier.
+- **Delete** a team with 🗑, or a member with the × that appears on hover.
+- **Undo and redo** with <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>.
+
+**Save** (<kbd>Ctrl+S</kbd>) rewrites `tiers.txt` and rebuilds the site. It keeps your comment header and saves the previous version to `cache/tiers.backup.txt`. **View site** opens the rebuilt page. The editor only runs on your own machine, so commit and push to publish. Stop it with <kbd>Ctrl+C</kbd>.
+
+You can still edit `tiers.txt` by hand. It's the single source of truth either way. The usual hand-editing loop is:
 
 1. Edit `tiers.txt`. One team per line:
    ```

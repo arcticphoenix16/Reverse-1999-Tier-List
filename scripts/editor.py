@@ -1,0 +1,234 @@
+"""Local team editor: create, edit, reorder and delete teams in your browser.
+
+  py scripts\\editor.py            (Windows)
+  python3 scripts/editor.py      (macOS / Linux)
+
+Opens http://127.0.0.1:<port>/editor. Saving rewrites tiers.txt (your comment
+header at the top is kept) and rebuilds docs/index.html. The server only
+listens on your own machine; stop it with Ctrl+C. Commit and push afterwards
+to publish.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import secrets
+import socket
+import subprocess
+import sys
+import threading
+import webbrowser
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from build_site import AFFLATUS_ICON_DIR, make_lookup, parse_tiers, resolve_tiers
+from common import (
+    ART_MANIFEST_JSON, CHARACTERS_JSON, SITE_DIR, TIERS_TXT, load_art_sources,
+    load_json, load_overrides,
+)
+
+HERE = Path(__file__).resolve().parent
+EDITOR_HTML = HERE / "editor.html"
+TOKEN = secrets.token_urlsafe(24)
+HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+META_ORDER = ["title", "subtitle", "intro", "show_roster", "updated"]
+
+
+# --- reading ------------------------------------------------------------------
+
+def load_state() -> dict:
+    chars = load_json(CHARACTERS_JSON) or []
+    if not chars:
+        raise RuntimeError("data/characters.json missing; run scripts/update.py first")
+    manifest = load_json(ART_MANIFEST_JSON, {}) or {}
+    site = load_art_sources()["site"]
+    text = TIERS_TXT.read_text(encoding="utf-8") if TIERS_TXT.exists() else ""
+    meta, tiers = parse_tiers(text)
+    _placed, errors = resolve_tiers(tiers, make_lookup(chars, load_overrides()))
+    used = {i for t in tiers for tm in t["teams"] for s in tm["slots"] for i in s}
+    return {
+        "meta": meta,
+        "tiers": tiers,
+        "warnings": errors,
+        "chars": {
+            c["id"]: {
+                "name": c["name"], "stars": c["stars"], "afflatus": c["afflatus"],
+                "released": c["released"],
+                "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
+            }
+            for c in chars if c["released"] or c["id"] in used
+        },
+        "afflatus_icons": {p.stem: p.relative_to(SITE_DIR).as_posix() for p in sorted(AFFLATUS_ICON_DIR.glob("*.png"))},
+    }
+
+
+# --- writing ------------------------------------------------------------------
+
+def clean(s, banned: str = "") -> str:
+    s = " ".join(str(s or "").split())  # no newlines, collapse spaces
+    for ch in banned:
+        s = s.replace(ch, " ")
+    return " ".join(s.split())
+
+
+def header_comments(text: str) -> str:
+    out = []
+    for line in text.splitlines():
+        if line.strip().startswith("#") or (not line.strip() and out):
+            out.append(line)
+        elif not line.strip():
+            continue
+        else:
+            break
+    while out and not out[-1].strip():
+        out.pop()
+    return "\n".join(out)
+
+
+def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
+    by_id = {c["id"]: c for c in chars}
+    names = {}
+    for c in chars:
+        names.setdefault(c["name"].casefold(), []).append(c["id"])
+
+    def ref(cid: int) -> str:
+        c = by_id.get(int(cid))
+        if not c:
+            raise ValueError(f"unknown character id {cid}")
+        n = c["name"]
+        # fall back to the id if the name is ambiguous or contains syntax characters
+        if len(names[n.casefold()]) > 1 or any(ch in n for ch in ",/|:[]#"):
+            return str(c["id"])
+        return n
+
+    lines = [header, ""] if header else []
+    keys = [k for k in META_ORDER if k in meta] + [k for k in meta if k not in META_ORDER]
+    for k in keys:
+        if not re.fullmatch(r"[a-z_]+", k):
+            continue
+        v = clean(meta[k])
+        if v:
+            lines.append(f"{k}: {v}")
+    for t in tiers:
+        label = clean(t.get("label"), "|[]") or "?"
+        color = t.get("color", "")
+        color = color if HEX_RE.match(color or "") else ""
+        desc = clean(t.get("desc"), "|[]")
+        head = label + (f" | {color}" if color or desc else "") + (f" | {desc}" if desc else "")
+        lines += ["", f"[{head}]"]
+        for tm in t.get("teams", []):
+            slots = [[ref(i) for i in slot] for slot in tm.get("slots", []) if slot]
+            if not slots:
+                continue
+            body = ", ".join(" / ".join(s) for s in slots)
+            name = clean(tm.get("name"), ":,/|")
+            note = clean(tm.get("note"))
+            # a name-less team whose first member looks like "x: y" would be misread; ids avoid that
+            lines.append((f"{name}: " if name else "") + body + (f" | {note}" if note else ""))
+    return "\n".join(lines).lstrip("\n") + "\n"
+
+
+def save_state(payload: dict) -> dict:
+    chars = load_json(CHARACTERS_JSON) or []
+    old = TIERS_TXT.read_text(encoding="utf-8") if TIERS_TXT.exists() else ""
+    text = serialize(payload.get("meta", {}), payload.get("tiers", []), chars, header_comments(old))
+    # round-trip check before touching the file
+    meta, tiers = parse_tiers(text)
+    _p, errors = resolve_tiers(tiers, make_lookup(chars, load_overrides()))
+    if errors:
+        raise ValueError("; ".join(errors))
+    if old:
+        (TIERS_TXT.parent / "cache").mkdir(exist_ok=True)
+        (TIERS_TXT.parent / "cache" / "tiers.backup.txt").write_text(old, encoding="utf-8")
+    TIERS_TXT.write_text(text, encoding="utf-8", newline="\n")
+    build = subprocess.run([sys.executable, str(HERE / "build_site.py")], capture_output=True, text=True)
+    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip()}
+
+
+# --- server -------------------------------------------------------------------
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, directory=str(SITE_DIR), **kw)
+
+    def log_message(self, fmt, *args):  # keep the console quiet
+        pass
+
+    def _json(self, obj, status=HTTPStatus.OK):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _authorized(self) -> bool:
+        return secrets.compare_digest(self.headers.get("X-Editor-Token", ""), TOKEN)
+
+    def do_GET(self):
+        path = self.path.split("?")[0]
+        if path in ("/editor", "/editor/"):
+            body = EDITOR_HTML.read_text(encoding="utf-8").replace("__TOKEN__", TOKEN).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path == "/api/state":
+            if not self._authorized():
+                return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+            try:
+                return self._json(load_state())
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+        return super().do_GET()
+
+    def do_POST(self):
+        if self.path != "/api/save":
+            return self._json({"error": "not found"}, HTTPStatus.NOT_FOUND)
+        if not self._authorized():
+            return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            return self._json(save_state(payload))
+        except Exception as e:  # noqa: BLE001
+            return self._json({"ok": False, "error": str(e)}, HTTPStatus.BAD_REQUEST)
+
+
+def free_port(preferred: int) -> int:
+    for port in [preferred] + list(range(preferred + 1, preferred + 20)):
+        with socket.socket() as s:
+            try:
+                s.bind(("127.0.0.1", port))
+                return port
+            except OSError:
+                continue
+    return 0
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--port", type=int, default=8199)
+    ap.add_argument("--no-browser", action="store_true")
+    args = ap.parse_args()
+
+    load_state()  # fail fast with a clear message
+    server = ThreadingHTTPServer(("127.0.0.1", free_port(args.port)), Handler)
+    url = f"http://127.0.0.1:{server.server_address[1]}/editor"
+    print(f"Team editor running at {url}\nPress Ctrl+C to stop.", flush=True)
+    if not args.no_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")
+
+
+if __name__ == "__main__":
+    main()

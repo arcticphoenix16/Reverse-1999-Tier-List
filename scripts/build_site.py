@@ -60,7 +60,7 @@ def parse_tiers(text: str):
         if not tiers:
             m = META_RE.match(line)
             if not m:
-                die(f"tiers.txt line {lineno}: expected 'key: value' or a [Tier] header, got: {raw!r}")
+                raise ValueError(f"tiers.txt line {lineno}: expected 'key: value' or a [Tier] header, got: {raw!r}")
             meta[m.group(1)] = m.group(2).strip()
             continue
         body, _, note = line.partition("|")
@@ -71,9 +71,47 @@ def parse_tiers(text: str):
         slots = [[alt.strip() for alt in slot.split("/") if alt.strip()] for slot in body.split(",")]
         slots = [s for s in slots if s]
         if not slots:
-            die(f"tiers.txt line {lineno}: no characters listed")
+            raise ValueError(f"tiers.txt line {lineno}: no characters listed")
         tiers[-1]["teams"].append({"name": name, "note": note.strip(), "slots": slots, "line": lineno})
     return meta, tiers
+
+
+def make_lookup(chars: list, overrides: dict) -> dict:
+    lookup = {}
+    for c in chars:
+        lookup[fold(c["name"])] = c
+        lookup[str(c["id"])] = c
+    for alias, cid in overrides.get("aliases", {}).items():
+        target = next((c for c in chars if c["id"] == int(cid)), None)
+        if target:
+            lookup[fold(alias)] = target
+    return lookup
+
+
+def resolve_tiers(tiers: list, lookup: dict):
+    """Replace member names with character ids. Returns (placed_ids, errors)."""
+    errors, placed = [], set()
+
+    def resolve(name: str, lineno: int):
+        c = lookup.get(fold(name)) or lookup.get(name)
+        if c:
+            return c
+        hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
+        sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
+        errors.append(f"line {lineno}: unknown character '{name}'{sug}")
+        return None
+
+    for tier in tiers:
+        for team in tier["teams"]:
+            slots = []
+            for slot in team["slots"]:
+                ids = [c["id"] for c in (resolve(n, team["line"]) for n in slot) if c]
+                placed.update(ids)
+                if ids:
+                    slots.append(ids)
+            team["slots"] = slots
+            team.pop("line", None)
+    return placed, errors
 
 
 def main() -> None:
@@ -86,36 +124,12 @@ def main() -> None:
     overrides = load_overrides()
     site_cfg = load_art_sources()["site"]
 
-    lookup = {}
-    for c in chars:
-        lookup[fold(c["name"])] = c
-        lookup[str(c["id"])] = c
-    for alias, cid in overrides.get("aliases", {}).items():
-        target = next((c for c in chars if c["id"] == int(cid)), None)
-        if target:
-            lookup[fold(alias)] = target
-
-    def resolve(name: str, lineno: int, errors: list):
-        c = lookup.get(fold(name)) or lookup.get(name)
-        if c:
-            return c
-        hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
-        sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
-        errors.append(f"line {lineno}: unknown character '{name}'{sug}")
-        return None
-
-    meta, tiers = parse_tiers(TIERS_TXT.read_text(encoding="utf-8"))
-    errors, placed = [], set()
-    for tier in tiers:
-        for team in tier["teams"]:
-            slots = []
-            for slot in team["slots"]:
-                ids = [c["id"] for c in (resolve(n, team["line"], errors) for n in slot) if c]
-                placed.update(ids)
-                if ids:
-                    slots.append(ids)
-            team["slots"] = slots
-            del team["line"]
+    lookup = make_lookup(chars, overrides)
+    try:
+        meta, tiers = parse_tiers(TIERS_TXT.read_text(encoding="utf-8"))
+    except ValueError as e:
+        die(str(e))
+    placed, errors = resolve_tiers(tiers, lookup)
     if errors:
         print("tiers.txt has problems:\n  " + "\n  ".join(errors), file=sys.stderr)
         sys.exit(1)

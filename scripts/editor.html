@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team editor · R1999 tier list</title>
+<style>
+  :root {
+    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --card: #2c251d; --line: #3a3128;
+    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #d9b26a; --danger: #e0664f;
+    --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+    --tile: 56px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+         background: #120f0ce8; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar h1 { font: 700 22px/1 Georgia, serif; margin: 0 12px 0 0; }
+  .bar .status { color: var(--ink-dim); font-size: 13px; margin-right: auto; }
+  .bar .status.dirty { color: var(--accent); }
+  .bar .status.err { color: var(--danger); }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 6px 12px; }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.primary { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 600; }
+  .btn.small { padding: 2px 8px; font-size: 12px; border-radius: 6px; }
+  .btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+  a.btn { text-decoration: none; color: var(--ink); }
+  .icon-btn { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--ink-dim); padding: 2px 6px; line-height: 1.2; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--line); color: var(--ink); }
+  .icon-btn:disabled { opacity: .3; cursor: default; }
+  .icon-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
+
+  .layout { display: grid; grid-template-columns: 1fr 360px; gap: 18px; padding: 18px; align-items: start; }
+  .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid #7a4a2a; background: #2a1a12; border-radius: 8px; color: #f0c9a8; }
+  input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  details.settings { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  details.settings summary { cursor: pointer; color: var(--ink-dim); }
+  .settings-grid { display: grid; grid-template-columns: 90px 1fr; gap: 8px 10px; margin-top: 10px; align-items: center; }
+  .settings-grid textarea { min-height: 54px; resize: vertical; }
+
+  .tier { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+  .tier-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .tier-head .swatch { width: 34px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .tier-head .label-in { width: 70px; font: 700 18px Georgia, serif; text-align: center; }
+  .tier-head .desc-in { flex: 1; min-width: 120px; }
+  .tier-body { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; background: var(--panel); border-left: 6px solid var(--tc, #888); }
+  .tier-body.drop-over { outline: 2px dashed var(--accent); outline-offset: -4px; }
+
+  .team { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px 10px; min-width: 240px; max-width: 100%; }
+  .team.target { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a44; }
+  .team.dragging { opacity: .4; }
+  .team-head { display: flex; gap: 4px; align-items: center; margin-bottom: 7px; }
+  .team-head .grip { cursor: grab; color: var(--ink-dim); padding: 0 4px 0 0; user-select: none; }
+  .team-head input { flex: 1; min-width: 100px; font: 600 15px Georgia, serif; }
+  .team-head select { font-size: 12px; padding: 3px 4px; max-width: 92px; }
+  .members { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: calc(var(--tile) + 8px); border-radius: 7px; }
+  .members.drop-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .slot { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 7px; border: 1px solid transparent; position: relative; }
+  .slot.alts { border: 1px dashed #6b5b47; }
+  .slot.target { border: 1px solid var(--accent); box-shadow: 0 0 0 2px #d9b26a44; }
+  .slot.drop-over { border: 1px dashed var(--accent); background: #d9b26a1a; }
+  .slot .or { color: var(--ink-dim); font-size: 11px; }
+  .slot-tools { position: absolute; left: 3px; right: 3px; bottom: 3px; z-index: 2; display: none; justify-content: center; gap: 2px;
+                background: rgba(13,11,9,.88); border-radius: 0 0 5px 5px; padding: 1px 0; }
+  .slot:hover .slot-tools, .slot:focus-within .slot-tools, .slot.target .slot-tools { display: flex; }
+  .slot-tools .icon-btn { font-size: 11px; padding: 0 4px; color: var(--ink); }
+  .slot-tools .icon-btn:disabled { display: none; }
+  .add-tile { width: var(--tile); height: var(--tile); border: 1px dashed #6b5b47; border-radius: 6px; background: none; color: var(--ink-dim); font-size: 22px; }
+  .add-tile:hover, .add-tile.target { border-color: var(--accent); color: var(--accent); }
+  .add-tile.target { border-style: solid; box-shadow: 0 0 0 2px #d9b26a44; }
+  .team textarea { width: 100%; margin-top: 8px; min-height: 34px; resize: vertical; font-size: 12.5px; }
+  .new-team { min-width: 160px; border: 1px dashed #6b5b47; border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
+  .new-team:hover { border-color: var(--accent); color: var(--accent); }
+  .add-tier { width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; background: none; color: var(--ink-dim); }
+  .add-tier:hover { border-color: var(--accent); color: var(--accent); }
+
+  .tile { position: relative; width: var(--tile); height: var(--tile); border-radius: 6px; overflow: hidden; background: #0d0b09;
+          border: 2px solid transparent; flex: none; padding: 0; }
+  .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; color: var(--ink-dim); padding: 3px; line-height: 1.15; }
+  .tile .aff { position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(13,11,9,.8); display: flex; align-items: center; justify-content: center; }
+  .tile .aff img { width: 14px; height: 14px; }
+  .tile .aff.dot { width: 9px; height: 9px; left: 4px; top: 4px; }
+  .member { cursor: grab; }
+  .member .rm { position: absolute; right: 1px; top: 1px; width: 18px; height: 18px; border-radius: 50%; border: 0; background: rgba(13,11,9,.85);
+                color: #fff; font-size: 12px; line-height: 18px; padding: 0; display: none; }
+  .member:hover .rm, .member:focus-within .rm { display: block; }
+  .member .rm:hover { background: var(--danger); }
+
+  aside { position: sticky; top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: calc(100vh - 82px); display: flex; flex-direction: column; }
+  aside h2 { font: 700 18px Georgia, serif; margin: 0 0 6px; }
+  .target-info { font-size: 13px; color: var(--ink-dim); margin-bottom: 8px; min-height: 38px; }
+  .target-info b { color: var(--accent); font-weight: 600; }
+  .filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 2px 9px; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip img { width: 13px; height: 13px; }
+  aside input[type=search] { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; color: var(--ink); }
+  .picker { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, var(--tile)); gap: 6px; padding: 2px; }
+  .pick { cursor: pointer; }
+  .pick:hover { border-color: var(--accent); }
+  .pick .uses { position: absolute; right: 2px; bottom: 2px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--accent); color: #1a1410; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; padding: 0 3px; }
+  .pick-name { display: none; }
+  .hint { font-size: 12px; color: var(--ink-dim); margin-top: 8px; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0d0b09f2; border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; max-width: 80vw; white-space: pre-wrap; font-size: 13px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Team editor</h1>
+  <span class="status" id="status">Loading…</span>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+  <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+  <a class="btn" href="/" target="_blank" rel="noopener">View site ↗</a>
+  <button class="btn primary" id="save" title="Save (Ctrl+S)" disabled>Save</button>
+</div>
+<div class="banner" id="banner" hidden></div>
+<div class="layout">
+  <main>
+    <details class="settings">
+      <summary>Page settings</summary>
+      <div class="settings-grid">
+        <label for="m-title">Title</label><input type="text" id="m-title" data-meta="title">
+        <label for="m-subtitle">Subtitle</label><input type="text" id="m-subtitle" data-meta="subtitle">
+        <label for="m-intro">Intro</label><textarea id="m-intro" data-meta="intro"></textarea>
+        <span>Roster</span><label><input type="checkbox" id="m-roster"> Show "All characters" under the tiers</label>
+      </div>
+    </details>
+    <div id="tiers"></div>
+    <button class="add-tier" id="add-tier">+ Add tier</button>
+  </main>
+  <aside>
+    <h2>Characters</h2>
+    <div class="target-info" id="target-info"></div>
+    <input type="search" id="q" placeholder="Search characters">
+    <div class="filters" id="f-aff"></div>
+    <div class="filters" id="f-star"></div>
+    <div class="picker" id="picker"></div>
+    <p class="hint">Click <b>+</b> on a team, then click characters to add them. Drag characters onto a team or a slot. Drop onto an existing member to make it an alternative. <kbd>Esc</kbd> stops adding.</p>
+  </aside>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const TOKEN = '__TOKEN__';
+  const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
+  const COLORS = ['#e8573f', '#ec8a3a', '#e2b84a', '#8fbf5a', '#4fa3a5', '#6f7fc9', '#8a6fb8', '#8b8590'];
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const btn = (cls, text, title, onclick) => { const b = el('button', cls, text); b.type = 'button'; if (title) { b.title = title; b.setAttribute('aria-label', title); } if (onclick) b.onclick = onclick; return b; };
+
+  let S = null, CH = {}, ICONS = {};
+  let past = [], future = [], dirty = false;
+  let target = null; // {team, slot|null}   (object references into S)
+  const pf = { aff: new Set(), star: new Set(), q: '' };
+
+  // ---------- state helpers ----------
+  const snap = () => JSON.stringify(S);
+  function commit(fn, { rerender = true } = {}) {
+    past.push(snap()); if (past.length > 200) past.shift(); future = [];
+    fn(); setDirty(true); if (rerender) render();
+  }
+  function restore(json) {
+    const tPath = targetPath(); S = JSON.parse(json); target = pathToTarget(tPath); setDirty(true); render();
+  }
+  function undo() { if (!past.length) return; future.push(snap()); restore(past.pop()); }
+  function redo() { if (!future.length) return; past.push(snap()); restore(future.pop()); }
+  function setDirty(d) {
+    dirty = d;
+    const st = $('#status'); st.className = 'status' + (d ? ' dirty' : '');
+    st.textContent = d ? 'Unsaved changes' : 'All changes saved';
+    $('#save').disabled = !d; $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  }
+  function targetPath() {
+    if (!target) return null;
+    for (let ti = 0; ti < S.tiers.length; ti++) {
+      const mi = S.tiers[ti].teams.indexOf(target.team);
+      if (mi >= 0) return { ti, mi, si: target.slot ? target.team.slots.indexOf(target.slot) : -1 };
+    }
+    return null;
+  }
+  function pathToTarget(p) {
+    if (!p) return null;
+    const team = S.tiers[p.ti] && S.tiers[p.ti].teams[p.mi];
+    if (!team) return null;
+    return { team, slot: p.si >= 0 ? team.slots[p.si] || null : null };
+  }
+  function usage() {
+    const u = {};
+    for (const t of S.tiers) for (const tm of t.teams) for (const s of tm.slots) for (const id of s) u[id] = (u[id] || 0) + 1;
+    return u;
+  }
+  function removeMember(team, slot, id) {
+    const i = slot.indexOf(id); if (i >= 0) slot.splice(i, 1);
+    if (!slot.length) { team.slots.splice(team.slots.indexOf(slot), 1); if (target && target.slot === slot) target.slot = null; }
+  }
+
+  // ---------- rendering ----------
+  function affBadge(name) {
+    const s = el('span', 'aff'); s.title = name;
+    if (ICONS[name]) { const i = el('img'); i.src = '/' + ICONS[name]; i.alt = ''; s.append(i); }
+    else { s.classList.add('dot'); s.style.background = `var(--${name})`; }
+    return s;
+  }
+  function charTile(id, cls) {
+    const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
+    const t = el('div', 'tile ' + (cls || ''));
+    t.title = `${c.name} · ${c.stars}★ ${c.afflatus}`;
+    if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
+    else t.append(el('div', 'ph', c.name));
+    t.append(affBadge(c.afflatus));
+    return t;
+  }
+
+  let drag = null; // {id, team?, slot?} or {teamMove: team, fromTier}
+  function setDropTarget(node, accept, onDrop) {
+    node.addEventListener('dragover', (e) => { if (!drag || !accept()) return; e.preventDefault(); e.stopPropagation(); node.classList.add('drop-over'); });
+    node.addEventListener('dragleave', (e) => { if (!node.contains(e.relatedTarget)) node.classList.remove('drop-over'); });
+    node.addEventListener('drop', (e) => { if (!drag || !accept()) return; e.preventDefault(); e.stopPropagation(); node.classList.remove('drop-over'); const d = drag; drag = null; onDrop(d); });
+  }
+  const isChar = () => drag && drag.id != null;
+
+  function render() {
+    const root = $('#tiers'); root.replaceChildren();
+    S.tiers.forEach((tier, ti) => root.append(renderTier(tier, ti)));
+    // settings
+    for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || '';
+    $('#m-roster').checked = (S.meta.show_roster || 'yes').toLowerCase() !== 'no';
+    renderTargetInfo();
+    renderPicker();
+    $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  }
+
+  function textInput(obj, key, attrs) {
+    const i = el(attrs.multiline ? 'textarea' : 'input');
+    if (!attrs.multiline) i.type = 'text';
+    i.value = obj[key] || ''; if (attrs.placeholder) i.placeholder = attrs.placeholder; if (attrs.cls) i.className = attrs.cls;
+    if (attrs.label) i.setAttribute('aria-label', attrs.label);
+    let before = null;
+    i.addEventListener('focus', () => { before = snap(); });
+    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true); });
+    i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; setDirty(true); } before = snap(); });
+    return i;
+  }
+
+  function renderTier(tier, ti) {
+    const wrap = el('section', 'tier');
+    const head = el('div', 'tier-head');
+    const sw = el('input', 'swatch'); sw.type = 'color'; sw.value = /^#[0-9a-f]{6}$/i.test(tier.color) ? tier.color : COLORS[ti % COLORS.length];
+    sw.title = 'Tier color'; sw.setAttribute('aria-label', 'Tier color');
+    sw.addEventListener('change', () => commit(() => { tier.color = sw.value; }));
+    head.append(sw, textInput(tier, 'label', { cls: 'label-in', placeholder: 'S', label: 'Tier label' }),
+      textInput(tier, 'desc', { cls: 'desc-in', placeholder: 'Description (optional)', label: 'Tier description' }),
+      btn('icon-btn', '↑', 'Move tier up', () => commit(() => S.tiers.splice(ti - 1, 0, S.tiers.splice(ti, 1)[0]))),
+      btn('icon-btn', '↓', 'Move tier down', () => commit(() => S.tiers.splice(ti + 1, 0, S.tiers.splice(ti, 1)[0]))),
+      btn('icon-btn danger', '✕', 'Delete tier', () => {
+        if (tier.teams.length && !confirm(`Delete tier "${tier.label}" and its ${tier.teams.length} team(s)?`)) return;
+        commit(() => { if (target && tier.teams.includes(target.team)) target = null; S.tiers.splice(ti, 1); });
+      }));
+    head.children[3].disabled = ti === 0; head.children[4].disabled = ti === S.tiers.length - 1;
+    const body = el('div', 'tier-body'); body.style.setProperty('--tc', tier.color || COLORS[ti % COLORS.length]);
+    tier.teams.forEach((team, mi) => body.append(renderTeam(tier, ti, team, mi)));
+    const nt = btn('new-team', '+ New team', 'Add a team to this tier', () => commit(() => {
+      const team = { name: '', note: '', slots: [] }; tier.teams.push(team); target = { team, slot: null };
+    }));
+    body.append(nt);
+    // drop a dragged team onto a tier body = move it to the end of this tier
+    setDropTarget(body, () => drag && drag.teamMove, (d) => commit(() => {
+      d.fromTier.teams.splice(d.fromTier.teams.indexOf(d.teamMove), 1); tier.teams.push(d.teamMove);
+    }));
+    wrap.append(head, body);
+    return wrap;
+  }
+
+  function renderTeam(tier, ti, team, mi) {
+    const card = el('article', 'team' + (target && target.team === team ? ' target' : ''));
+    const head = el('div', 'team-head');
+    const grip = el('span', 'grip', '⠿'); grip.title = 'Drag to move this team'; grip.draggable = true;
+    grip.addEventListener('dragstart', (e) => { drag = { teamMove: team, fromTier: tier }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'team'); card.classList.add('dragging'); });
+    grip.addEventListener('dragend', () => { drag = null; card.classList.remove('dragging'); });
+    const move = el('select'); move.title = 'Move to tier'; move.setAttribute('aria-label', 'Move to tier');
+    move.append(new Option('Move to…', ''));
+    S.tiers.forEach((t, i) => { if (i !== ti) move.append(new Option(`Tier ${t.label || '?'}`, i)); });
+    move.onchange = () => { const to = S.tiers[+move.value]; if (to) commit(() => { tier.teams.splice(mi, 1); to.teams.push(team); }); };
+    head.append(grip, textInput(team, 'name', { placeholder: 'Team name (optional)', label: 'Team name' }),
+      btn('icon-btn', '←', 'Move team earlier', () => commit(() => tier.teams.splice(mi - 1, 0, tier.teams.splice(mi, 1)[0]))),
+      btn('icon-btn', '→', 'Move team later', () => commit(() => tier.teams.splice(mi + 1, 0, tier.teams.splice(mi, 1)[0]))),
+      move,
+      btn('icon-btn', '⧉', 'Duplicate team', () => commit(() => tier.teams.splice(mi + 1, 0, JSON.parse(JSON.stringify(team))))),
+      btn('icon-btn danger', '🗑', 'Delete team', () => {
+        if (team.slots.length && !confirm(`Delete ${team.name ? `"${team.name}"` : 'this team'}?`)) return;
+        commit(() => { if (target && target.team === team) target = null; tier.teams.splice(mi, 1); });
+      }));
+    head.children[2].disabled = mi === 0; head.children[3].disabled = mi === tier.teams.length - 1;
+    // dropping a team onto another team = insert before it
+    setDropTarget(card, () => drag && drag.teamMove && drag.teamMove !== team, (d) => commit(() => {
+      d.fromTier.teams.splice(d.fromTier.teams.indexOf(d.teamMove), 1); tier.teams.splice(tier.teams.indexOf(team), 0, d.teamMove);
+    }));
+
+    const members = el('div', 'members');
+    team.slots.forEach((slot, si) => {
+      const s = el('div', 'slot' + (slot.length > 1 ? ' alts' : '') + (target && target.slot === slot ? ' target' : ''));
+      slot.forEach((id, ai) => {
+        if (ai) s.append(el('span', 'or', '/'));
+        const t = charTile(id, 'member'); t.draggable = true; t.tabIndex = 0;
+        t.addEventListener('dragstart', (e) => { drag = { id, team, slot }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(id)); });
+        t.addEventListener('dragend', () => { drag = null; });
+        t.append(btn('rm', '×', `Remove ${CH[id] ? CH[id].name : id}`, (e) => { e.stopPropagation(); commit(() => removeMember(team, slot, id)); }));
+        s.append(t);
+      });
+      const tools = el('div', 'slot-tools');
+      tools.append(
+        btn('icon-btn' + (target && target.slot === slot ? ' on' : ''), '+or', 'Add an alternative for this slot', () => { target = { team, slot }; render(); }),
+        btn('icon-btn', '‹', 'Move slot left', () => commit(() => team.slots.splice(si - 1, 0, team.slots.splice(si, 1)[0]))),
+        btn('icon-btn', '›', 'Move slot right', () => commit(() => team.slots.splice(si + 1, 0, team.slots.splice(si, 1)[0]))));
+      tools.children[1].disabled = si === 0; tools.children[2].disabled = si === team.slots.length - 1;
+      s.append(tools);
+      // drop a character onto a slot = add it as an alternative
+      setDropTarget(s, () => isChar() && !(drag.slot === slot), (d) => commit(() => {
+        if (d.team) removeMember(d.team, d.slot, d.id);
+        if (!slot.includes(d.id)) { if (!team.slots.includes(slot)) team.slots.push(slot); slot.push(d.id); }
+      }));
+      members.append(s);
+    });
+    const add = btn('add-tile' + (target && target.team === team && !target.slot ? ' target' : ''), '+', 'Add characters to this team',
+      () => { target = (target && target.team === team && !target.slot) ? null : { team, slot: null }; render(); });
+    members.append(add);
+    // drop onto the team area = new slot
+    setDropTarget(members, isChar, (d) => commit(() => { if (d.team) removeMember(d.team, d.slot, d.id); team.slots.push([d.id]); }));
+    card.append(head, members, textInput(team, 'note', { multiline: true, placeholder: 'Note (optional)', label: 'Team note' }));
+    return card;
+  }
+
+  function renderTargetInfo() {
+    const box = $('#target-info'); box.replaceChildren();
+    if (!target) { box.append('Click ', el('b', null, '+'), ' on a team to start adding characters, or drag them in.'); return; }
+    const name = target.team.name || 'unnamed team';
+    if (target.slot) {
+      const who = target.slot.map((id) => (CH[id] || {}).name).join(' / ');
+      box.append('Adding alternatives for ', el('b', null, who), ` in ${name}.`);
+    } else box.append('Adding to ', el('b', null, name), '. Each click adds a new slot.');
+    box.append(' ', btn('btn small', 'Done', 'Stop adding (Esc)', () => { target = null; render(); }));
+  }
+
+  function renderPicker() {
+    const u = usage(); const q = pf.q.trim().toLowerCase();
+    const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
+    const ids = Object.keys(CH).map(Number).filter((id) => CH[id].released)
+      .sort((a, b) => CH[b].stars - CH[a].stars || CH[a].name.localeCompare(CH[b].name));
+    const pk = $('#picker'); pk.replaceChildren();
+    for (const id of ids) {
+      const c = CH[id];
+      if (pf.aff.size && !pf.aff.has(c.afflatus)) continue;
+      if (pf.star.size && !pf.star.has(starKey(c.stars))) continue;
+      if (q && !c.name.toLowerCase().includes(q)) continue;
+      const t = charTile(id, 'pick'); t.draggable = true; t.tabIndex = 0; t.setAttribute('role', 'button');
+      if (u[id]) { const b = el('span', 'uses', String(u[id])); b.title = `In ${u[id]} team(s)`; t.append(b); }
+      const add = () => {
+        if (!target) { toast('Click + on a team first (or drag the character onto a team).'); return; }
+        commit(() => {
+          if (target.slot) { if (!target.slot.includes(id)) target.slot.push(id); }
+          else target.team.slots.push([id]);
+        });
+      };
+      t.addEventListener('click', add);
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); add(); } });
+      t.addEventListener('dragstart', (e) => { drag = { id }; e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', String(id)); });
+      t.addEventListener('dragend', () => { drag = null; });
+      pk.append(t);
+    }
+  }
+
+  function buildFilters() {
+    const chip = (container, v, set, label) => {
+      const b = btn('chip', null, null, () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); renderPicker(); });
+      b.setAttribute('aria-pressed', 'false'); b.append(label); $(container).append(b);
+    };
+    const present = new Set(Object.values(CH).map((c) => c.afflatus));
+    for (const a of AFF.filter((a) => present.has(a))) {
+      const f = document.createDocumentFragment();
+      if (ICONS[a]) { const i = el('img'); i.src = '/' + ICONS[a]; i.alt = ''; f.append(i); }
+      f.append(a); chip('#f-aff', a, pf.aff, f);
+    }
+    for (const s of ['6★', '5★', '≤4★']) chip('#f-star', s, pf.star, s);
+    $('#q').addEventListener('input', (e) => { pf.q = e.target.value; renderPicker(); });
+  }
+
+  // ---------- save / load ----------
+  let toastTimer;
+  function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
+
+  async function save() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    $('#save').disabled = true; $('#status').textContent = 'Saving…';
+    try {
+      const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers }) });
+      const res = await r.json();
+      if (!r.ok || res.error) throw new Error(res.error || r.statusText);
+      setDirty(false);
+      $('#status').textContent = res.ok ? 'Saved · site rebuilt' : 'Saved, but the site build failed';
+      if (!res.ok) { $('#status').className = 'status err'; toast(res.build_log, 8000); }
+    } catch (e) {
+      $('#status').className = 'status err'; $('#status').textContent = 'Save failed'; $('#save').disabled = false;
+      toast('Save failed: ' + e.message, 6000);
+    }
+  }
+
+  async function load() {
+    const r = await fetch('/api/state', { headers: { 'X-Editor-Token': TOKEN } });
+    const data = await r.json();
+    if (!r.ok) { $('#status').className = 'status err'; $('#status').textContent = data.error || 'Could not load'; return; }
+    CH = data.chars; ICONS = data.afflatus_icons;
+    S = { meta: data.meta, tiers: data.tiers };
+    if (data.warnings && data.warnings.length) {
+      $('#banner').hidden = false;
+      $('#banner').textContent = 'Some names in tiers.txt were not recognized and were left out: ' + data.warnings.join('; ') + '. Saving will drop them.';
+    }
+    buildFilters(); render(); setDirty(false);
+  }
+
+  // ---------- wiring ----------
+  for (const inp of document.querySelectorAll('[data-meta]')) {
+    let before = null;
+    inp.addEventListener('focus', () => { before = snap(); });
+    inp.addEventListener('input', () => { S.meta[inp.dataset.meta] = inp.value; setDirty(true); });
+    inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; setDirty(true); } before = snap(); });
+  }
+  $('#m-roster').addEventListener('change', (e) => commit(() => { S.meta.show_roster = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
+  $('#add-tier').onclick = () => commit(() => S.tiers.push({ label: '?', color: COLORS[S.tiers.length % COLORS.length], desc: '', teams: [] }));
+  $('#save').onclick = save; $('#undo').onclick = undo; $('#redo').onclick = redo;
+  document.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); if (dirty) save(); }
+    else if (mod && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (mod && e.key.toLowerCase() === 'y' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); redo(); }
+    else if (e.key === 'Escape' && target) { target = null; render(); }
+  });
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  load().catch((e) => { $('#status').className = 'status err'; $('#status').textContent = 'Could not reach the editor server: ' + e.message; });
+})();
+</script>
+</body>
+</html>
