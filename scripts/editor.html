@@ -295,6 +295,9 @@
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
   }
 
+  // Capitalize the first letter of every word, leaving the rest as typed ("BP", "AoE" stay intact).
+  const titleCase = (v) => v.replace(/(^|\s)(['"“‘(\[]*)(\p{Ll})/gu, (m, sp, open, c) => sp + open + c.toUpperCase());
+
   function textInput(obj, key, attrs) {
     const i = el(attrs.multiline ? 'textarea' : 'input');
     if (!attrs.multiline) i.type = 'text';
@@ -302,7 +305,13 @@
     if (attrs.label) i.setAttribute('aria-label', attrs.label);
     let before = null;
     i.addEventListener('focus', () => { before = snap(); });
-    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true, { pending: true }); });
+    i.addEventListener('input', () => {
+      if (attrs.titleCase) {  // same length, so the cursor stays where it was
+        const v = titleCase(i.value);
+        if (v !== i.value) { const a = i.selectionStart, b = i.selectionEnd; i.value = v; i.setSelectionRange(a, b); }
+      }
+      obj[key] = i.value; setDirty(true, { pending: true });
+    });
     i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
     if (!attrs.multiline) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') i.blur(); });
     return i;
@@ -317,8 +326,8 @@
     const up = btn('icon-btn', '↑', 'Move tier up', () => commit(() => S.tiers.splice(ti - 1, 0, S.tiers.splice(ti, 1)[0])));
     const down = btn('icon-btn', '↓', 'Move tier down', () => commit(() => S.tiers.splice(ti + 1, 0, S.tiers.splice(ti, 1)[0])));
     up.disabled = ti === 0; down.disabled = ti === S.tiers.length - 1;
-    head.append(sw, textInput(tier, 'label', { cls: 'label-in', placeholder: 'S', label: 'Tier label' }),
-      textInput(tier, 'desc', { cls: 'desc-in', placeholder: 'Description (optional)', label: 'Tier description' }), up, down,
+    head.append(sw, textInput(tier, 'label', { cls: 'label-in', placeholder: 'S', label: 'Tier label', titleCase: true }),
+      textInput(tier, 'desc', { cls: 'desc-in', placeholder: 'Description (optional)', label: 'Tier description', titleCase: true }), up, down,
       btn('icon-btn danger', '✕', 'Delete tier', () => {
         if (tier.teams.length && !confirm(`Delete tier "${tier.label}" and its ${tier.teams.length} team(s)?`)) return;
         commit(() => { if (target && tier.teams.includes(target.team)) target = null; S.tiers.splice(ti, 1); });
@@ -357,7 +366,7 @@
       card.classList.toggle('drop-after', after); card.classList.toggle('drop-before', !after); card.classList.remove('drop-over');
     });
 
-    head.append(el('span', 'grip', '⠿'), textInput(team, 'name', { placeholder: 'Team name (optional)', label: 'Team name' }),
+    head.append(el('span', 'grip', '⠿'), textInput(team, 'name', { placeholder: 'Team name (optional)', label: 'Team name', titleCase: true }),
       btn('icon-btn', '⧉', 'Duplicate team', () => commit(() => tier.teams.splice(mi + 1, 0, JSON.parse(JSON.stringify(team))))),
       btn('icon-btn danger', '🗑', 'Delete team', () => {
         if (team.slots.some((s) => s.length) && !confirm(`Delete ${team.name ? `"${team.name}"` : 'this team'}?`)) return;
