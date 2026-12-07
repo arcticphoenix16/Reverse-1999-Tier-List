@@ -1,4 +1,4 @@
-# Reverse: 1999 Tier List
+# Reverse: 1999 P0 Tier List
 
 A static **team** tier list site (each tier holds teams, not single characters)
 plus a small pipeline that pulls character data, the specific art you choose and

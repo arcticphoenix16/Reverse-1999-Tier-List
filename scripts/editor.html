@@ -290,7 +290,7 @@
   function render() {
     const root = $('#tiers'); root.replaceChildren();
     S.tiers.forEach((tier, ti) => root.append(renderTier(tier, ti)));
-    for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || (inp.dataset.meta === 'title' ? 'Reverse: 1999 Tier List' : '');
+    for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || (inp.dataset.meta === 'title' ? 'Reverse: 1999 P0 Tier List' : '');
     renderTargetInfo(); renderPicker();
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
   }
