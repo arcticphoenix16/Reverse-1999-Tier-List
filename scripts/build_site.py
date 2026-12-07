@@ -158,11 +158,7 @@ def main() -> None:
         print("tiers.txt has problems:\n  " + "\n  ".join(errors), file=sys.stderr)
         sys.exit(1)
 
-    released = [c for c in chars if c["released"]]
-    show_roster = meta.get("show_roster", "yes").lower() in ("yes", "true", "1")
-    roster = [c["id"] for c in sorted(released, key=lambda c: (-c["stars"], c["name"].casefold()))] if show_roster else []
-
-    used = placed | set(roster)
+    used = placed
     payload_chars = {}
     for c in chars:
         if c["id"] not in used:
@@ -185,7 +181,6 @@ def main() -> None:
         "blackout_cn": meta.get("blackout_cn", "no").lower() in ("yes", "true", "1"),
         "afflatus_icons": afflatus_icons,
         "tiers": tiers,
-        "roster": roster,
         "chars": payload_chars,
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -199,7 +194,7 @@ def main() -> None:
 
     n_teams = sum(len(t["teams"]) for t in tiers)
     log(f"Built docs/index.html: {len(tiers)} tiers, {n_teams} teams, {len(placed)} characters used"
-        + (f", {len(roster)} in the roster" if show_roster else "") + ".")
+        + ".")
     no_art = sorted(payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"])
     if no_art:
         log("No art yet for: " + ", ".join(no_art) + "  (run scripts/fetch_art.py)")

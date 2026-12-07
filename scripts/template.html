@@ -100,15 +100,6 @@
                                font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .1em; color: #5a5048; }
   #tip .cn-name { color: var(--ink-dim); font-size: 13px; margin: -2px 0 3px; }
 
-  .roster { margin-top: 28px; }
-  .roster > h2 { font: 700 20px/1.2 Inter, system-ui, sans-serif; margin: 0 0 10px; }
-  .roster .count { color: var(--ink-dim); font: 400 13px Inter, system-ui, sans-serif; margin-left: 8px; }
-  .rgroup { display: grid; grid-template-columns: 112px 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
-  .rgroup .label { background: var(--panel-2); color: var(--ink); }
-  .rgroup .label b { font-size: 20px; }
-  .rgroup .members { background: var(--panel); padding: 10px; }
-  .rempty { color: var(--ink-dim); padding: 8px 0; }
-
   #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: #0d0b09f2; border: 1px solid var(--line);
          border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
   #tip.show { opacity: 1; }
@@ -142,11 +133,6 @@
 
   <div class="tiers" id="tiers"></div>
   <div class="empty" id="empty" hidden>No teams match these filters.</div>
-  <section class="roster" id="roster" hidden>
-    <h2>All characters<span class="count" id="roster-count"></span></h2>
-    <div id="roster-groups"></div>
-    <p class="rempty" id="roster-empty" hidden>No characters match these filters.</p>
-  </section>
 
   <footer>
     Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
@@ -237,27 +223,6 @@
     tierEls.push({ tier, teams });
   });
 
-  // Roster of every released character, grouped by rarity
-  const rgroups = [];
-  if (D.roster.length) {
-    $('#roster').hidden = false;
-    const byStars = new Map();
-    for (const id of D.roster) {
-      const s = D.chars[id].stars;
-      if (!byStars.has(s)) byStars.set(s, []);
-      byStars.get(s).push(id);
-    }
-    for (const [stars, ids] of [...byStars].sort((a, b) => b[0] - a[0])) {
-      const g = el('section', 'rgroup');
-      const label = el('div', 'label'); label.append(el('b', null, stars + '★'));
-      const m = el('div', 'members');
-      const ts = ids.map((id) => { const t = tile(id); m.append(t); return t; });
-      g.append(label, m);
-      $('#roster-groups').append(g);
-      rgroups.push({ g, tiles: ts });
-    }
-  }
-
   // Filters
   const state = { aff: new Set(), star: new Set(), q: '' };  // search is the only filter on the public site
   function chips(container, values, set, render) {
@@ -333,14 +298,6 @@
       if (tierVisible) first = false;
       anyVisible = anyVisible || tierVisible;
     }
-    let rosterShown = 0;
-    for (const { g, tiles: ts } of rgroups) {
-      let n = 0;
-      for (const tl of ts) { const ok = charMatches(tl._c, q); tl.hidden = !ok; if (ok) n++; }
-      g.hidden = !n; rosterShown += n;
-    }
-    $('#roster-count').textContent = rgroups.length ? `${rosterShown} of ${D.roster.length}` : '';
-    $('#roster-empty').hidden = !rgroups.length || rosterShown > 0;
     $('#empty').hidden = anyVisible;
     $('#tiers').hidden = !anyVisible;
     equalizeTeams();

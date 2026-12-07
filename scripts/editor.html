@@ -146,7 +146,6 @@
   <main>
     <div class="page-head">
       <input type="text" id="m-title" class="title-in" data-meta="title" placeholder="Page title" aria-label="Page title" title="Click to edit the page title">
-      <label class="opt"><input type="checkbox" id="m-blackout"> Black out CN-only characters by default</label>
     </div>
     <div id="tiers"></div>
     <button class="add-tier" id="add-tier">+ Add tier</button>
@@ -289,7 +288,6 @@
     const root = $('#tiers'); root.replaceChildren();
     S.tiers.forEach((tier, ti) => root.append(renderTier(tier, ti)));
     for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || (inp.dataset.meta === 'title' ? 'Reverse: 1999 Team Tier List' : '');
-    $('#m-blackout').checked = ['yes', 'true', '1'].includes((S.meta.blackout_cn || 'no').toLowerCase());
     renderTargetInfo(); renderPicker();
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
   }
@@ -511,7 +509,6 @@
     inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
     if (inp.tagName === 'INPUT') inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
   }
-  $('#m-blackout').addEventListener('change', (e) => commit(() => { S.meta.blackout_cn = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#add-tier').onclick = () => commit(() => S.tiers.push({ label: '?', color: COLORS[S.tiers.length % COLORS.length], desc: '', teams: [] }));
   $('#undo').onclick = undo; $('#redo').onclick = redo;
   document.addEventListener('keydown', (e) => {
