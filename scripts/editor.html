@@ -227,11 +227,11 @@
   function charTile(id, cls) {
     const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
     const t = el('div', 'tile ' + (cls || ''));
-    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ' · CN only' : ''}`;
+    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}`;
     if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
     else t.append(el('div', 'ph', c.name));
     t.append(affBadge(c.afflatus));
-    if (c.cn_only) t.append(el('span', 'cn-tag', 'CN'));
+    if (c.cn_only) t.append(el('span', 'cn-tag', c.patch || 'CN'));
     return t;
   }
 

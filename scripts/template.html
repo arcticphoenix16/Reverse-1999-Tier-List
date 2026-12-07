@@ -199,7 +199,7 @@
     const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
     const ph = el('div', 'ph', c.name);
     b.append(img, ph, affIcon(c.afflatus), el('span', 'name', c.name));
-    if (c.cn_only) { b.classList.add('cn'); b.append(el('span', 'cn-tag', 'CN'), el('span', 'bo', 'CN')); }
+    if (c.cn_only) { const tag = c.patch || 'CN'; b.classList.add('cn'); b.append(el('span', 'cn-tag', tag), el('span', 'bo', tag)); }
     b._c = c; b._img = img; b._ph = ph;
     tiles.push(b);
     return b;
@@ -337,11 +337,11 @@
     const c = t._c; tip.replaceChildren();
     const meta = el('div', 'meta');
     if (blackout && c.cn_only) {
-      meta.append('Not on the Global server yet');
+      meta.append(c.patch ? `Released on CN in ${c.patch}; not on Global yet` : 'Not on the Global server yet');
       tip.append(el('h3', null, 'CN-only character'), meta);
     } else {
       meta.append(el('span', null, '★'.repeat(c.stars)), affIcon(c.afflatus), el('span', null, c.afflatus));
-      if (c.cn_only) meta.append(el('span', null, '· CN only'));
+      if (c.cn_only) meta.append(el('span', null, c.patch ? `· CN ${c.patch}, not on Global yet` : '· CN only'));
       tip.append(el('h3', null, c.name));
       if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
       tip.append(meta);

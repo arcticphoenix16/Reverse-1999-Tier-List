@@ -17,7 +17,7 @@ import json
 import re
 
 from common import (
-    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, DAMAGE, DATA_FILES, DATA_SOURCES, GLOBAL_LANG_URL,
+    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, CN_EXTRA_FILES, DAMAGE, DATA_FILES, DATA_SOURCES, GLOBAL_LANG_URL,
     die, http_get, load_json, load_overrides, log, save_json,
 )
 
@@ -25,7 +25,7 @@ from common import (
 def download_raw() -> None:
     for server, base in DATA_SOURCES.items():
         (CACHE_DIR / server).mkdir(parents=True, exist_ok=True)
-        for name in DATA_FILES:
+        for name in DATA_FILES + (CN_EXTRA_FILES if server == "cn" else []):
             url = f"{base}/{name}"
             log(f"  fetching {url}")
             body = http_get(url)
@@ -39,6 +39,41 @@ def download_raw() -> None:
         log("  ! English text table not found; falling back to the nameEng field")
     else:
         (CACHE_DIR / "global" / "language_en.json").write_bytes(body)
+
+
+def debut_patches(pools: list, cn_chars: list) -> dict:
+    """id -> (patch like "4.1", inferred?) from the earliest CN banner featuring the character.
+
+    Characters that never had a banner (free/event units) get the patch of the character released
+    just before them in the CN list, which is in release order; those are marked inferred.
+    """
+    def version(p):
+        for pattern, field in ((r"version_(\d+)_(\d+)", "prefabPath"), (r"§(\d+)\.(\d+)", "desc"), (r"^v(\d+)a(\d+)", "banner")):
+            m = re.search(pattern, str(p.get(field) or ""))
+            if m:
+                return int(m.group(1)), int(m.group(2))
+        return None
+
+    first: dict[int, tuple] = {}
+    for p in pools or []:
+        v = version(p)
+        if not v:
+            continue
+        for seg in str(p.get("upWeight") or "").split("|"):
+            for tok in seg.split("#"):
+                if tok.strip().isdigit():
+                    cid = int(tok)
+                    if cid not in first or v < first[cid]:
+                        first[cid] = v
+    out, last = {}, None
+    for c in cn_chars:  # release order
+        cid = c["id"]
+        if cid in first:
+            last = first[cid]
+            out[cid] = (f"{last[0]}.{last[1]}", False)
+        elif last is not None:
+            out[cid] = (f"{last[0]}.{last[1]}", True)
+    return out
 
 
 def load_english_names(chars: list) -> dict:
@@ -61,8 +96,10 @@ def is_online(c: dict | None) -> bool:
     return bool(c) and str(c.get("isOnline")) == "1" and c.get("heroType", 1) != 0
 
 
-def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict, en_names: dict | None = None) -> list:
+def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict,
+              en_names: dict | None = None, patches: dict | None = None) -> list:
     en_names = en_names or {}
+    patches = patches or {}
     exclude = {int(i) for i in overrides["exclude_ids"]}
     include = {int(i) for i in overrides["include_ids"]}
     names = {int(k): v for k, v in overrides["display_names"].items()}
@@ -107,6 +144,8 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
             "released": released,                        # on CN
             "released_global": released_global,
             "cn_only": released and not released_global,
+            "patch": patches.get(cid, (None, False))[0],          # CN debut patch, e.g. "4.1"
+            "patch_inferred": patches.get(cid, (None, False))[1],
         })
     return out
 
@@ -126,13 +165,17 @@ def main() -> None:
 
     before = {c["id"]: c for c in (load_json(CHARACTERS_JSON, []) or [])}
     en_names = load_english_names(raw["global"]["character.json"])
+    patches = debut_patches(load_json(CACHE_DIR / "cn" / "summon_pool.json", []), raw["cn"]["character.json"])
     data = normalize(raw["cn"]["character.json"], raw["cn"]["skin.json"],
-                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names)
+                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names, patches)
     save_json(CHARACTERS_JSON, data)
 
     released = [c for c in data if c["released"]]
     cn_only = [c for c in released if c["cn_only"]]
     log(f"Saved {len(data)} characters: {len(released)} released on CN, {len(cn_only)} of them not on Global yet.")
+    if cn_only:
+        log("CN-only, by debut patch: " + ", ".join(
+            f"{c['name']} {c['patch'] or '?'}{' (inferred)' if c.get('patch_inferred') else ''}" for c in cn_only))
     if not en_names:
         log("  (in-game English names unavailable; used the nameEng field)")
     renamed = [f"{before[c['id']]['name']} -> {c['name']}" for c in data

@@ -31,6 +31,9 @@ DATA_SOURCES = {
     "global": "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/json",
 }
 DATA_FILES = ["character.json", "skin.json"]
+# CN banner table: each banner records its patch (prefabPath "version_4_1/...") and its featured characters,
+# which gives every character's debut patch.
+CN_EXTRA_FILES = ["summon_pool.json"]
 # The game's English text (Global client). Character names in character.json are keys into it;
 # this is the name shown in game ("37", "J"), which can differ from the nameEng field ("Thirty-seven", "Joe").
 GLOBAL_LANG_URL = (

@@ -167,7 +167,7 @@ def main() -> None:
             continue
         art = manifest.get(str(c["id"]), {})
         payload_chars[c["id"]] = {
-            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False),
+            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
             "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
             "tile": art.get(site_cfg["tile"]),
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
