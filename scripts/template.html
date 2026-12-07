@@ -60,7 +60,11 @@
   .team { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 10px; max-width: 100%; }
   .team h2 { font: 600 17px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 7px; letter-spacing: .01em; }
   .members { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
-  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid transparent; border-radius: 7px; padding: 3px; }
+  /* every slot reserves room for the main pick plus one row of alternatives, so all teams are the same height;
+     2+ alternatives sit side by side in that row */
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid transparent; border-radius: 7px; padding: 3px;
+          height: calc(var(--tile-h) * 1.72 + 28px); }
+  .alt-row { display: flex; gap: 4px; }
   .slot.alts { border: 1px dashed #6b5b47; }
   .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
   .tile.alt { width: calc(var(--tile) * .72); height: calc(var(--tile-h) * .72); }
@@ -212,10 +216,11 @@
         const slot = tm.slots[k] || [];
         const s = el('div', 'slot' + (slot.length > 1 ? ' alts' : ''));
         if (!slot.length) s.append(el('div', 'empty-tile'));
+        let altRow = null;
         slot.forEach((id, i) => {
-          if (i === 1) s.append(el('span', 'or', 'or'));
+          if (i === 1) { s.append(el('span', 'or', 'or')); altRow = el('div', 'alt-row'); s.append(altRow); }
           const tl = tile(id); if (i) tl.classList.add('alt');
-          memberTiles.push(tl); s.append(tl);
+          memberTiles.push(tl); (i ? altRow : s).append(tl);
         });
         members.append(s);
       }

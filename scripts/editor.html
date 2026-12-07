@@ -75,8 +75,11 @@
   .team-head .grip { color: var(--ink-dim); padding: 0 4px 0 0; user-select: none; font-size: 16px; }
   .team-head input { flex: 1; min-width: 180px; font: 600 15px Georgia, serif; cursor: text; }
   .members { display: flex; gap: 6px; align-items: flex-start; border-radius: 7px; }
+  /* every slot reserves room for the main pick plus one row of alternatives, so all teams are the same height;
+     2+ alternatives sit side by side in that row */
   .slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px; border-radius: 7px;
-          border: 1px solid transparent; width: calc(var(--tile) + 8px); }
+          border: 1px solid transparent; min-width: calc(var(--tile) + 8px); height: calc(var(--tile) * 1.72 + 26px); }
+  .alt-row { display: flex; gap: 3px; }
   .slot.alts { border: 1px dashed #6b5b47; }
   .slot.target { border: 1px solid var(--accent); box-shadow: 0 0 0 2px #d9b26a44; }
   .slot.drop-over { border: 1px dashed var(--accent); background: #d9b26a1a; }
@@ -364,8 +367,9 @@
       if (!slot.length) {
         s.append(btn('empty-slot', '+', `Fill slot ${si + 1}`, () => { target = (target && target.slot === slot) ? null : { team, slot }; render(); }));
       }
+      let altRow = null;
       slot.forEach((id, ai) => {
-        if (ai === 1) s.append(el('span', 'or', 'or'));
+        if (ai === 1) { s.append(el('span', 'or', 'or')); altRow = el('div', 'alt-row'); s.append(altRow); }
         const t = charTile(id, 'member' + (ai ? ' alt' : '')); t.draggable = true; t.tabIndex = 0;
         t.addEventListener('dragstart', (e) => { e.stopPropagation(); drag = { id, slot }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(id)); dragBegin(); });
         t.append(btn('rm', '×', `Remove ${CH[id] ? CH[id].name : id}`, (e) => { e.stopPropagation(); commit(() => removeMember(slot, id)); }));
@@ -375,7 +379,7 @@
           const a = slot.indexOf(d.id), b = slot.indexOf(id);
           if (a >= 0 && b >= 0) [slot[a], slot[b]] = [slot[b], slot[a]];
         }));
-        s.append(t);
+        (ai ? altRow : s).append(t);
       });
       // drop a character on a slot: fills it if empty, otherwise adds an alternative
       setDropTarget(s, () => isChar() && drag.slot !== slot, (d) => commit(() => { if (d.slot) removeMember(d.slot, d.id); addToSlot(slot, d.id); }));
