@@ -95,6 +95,8 @@
   .tile .aff { position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(13,11,9,.8); display: flex; align-items: center; justify-content: center; }
   .tile .aff img { width: 14px; height: 14px; }
   .tile .aff.dot { width: 9px; height: 9px; left: 4px; top: 4px; }
+  .tile .cn-tag { position: absolute; right: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
+  .tile.alt .cn-tag { font-size: 7px; padding: 1px 2px; }
   .tile.alt .aff { transform: scale(.8); transform-origin: top left; }
   .member { cursor: grab; }
   .member .rm { position: absolute; right: 1px; top: 1px; width: 18px; height: 18px; border-radius: 50%; border: 0; background: rgba(13,11,9,.85);
@@ -140,6 +142,7 @@
         <label for="m-subtitle">Subtitle</label><input type="text" id="m-subtitle" data-meta="subtitle">
         <label for="m-intro">Intro</label><textarea id="m-intro" data-meta="intro"></textarea>
         <span>Roster</span><label><input type="checkbox" id="m-roster"> Show "All characters" under the tiers</label>
+        <span>CN-only</span><label><input type="checkbox" id="m-blackout"> Black out CN-only characters by default (visitors can still toggle it)</label>
       </div>
     </details>
     <div id="tiers"></div>
@@ -148,7 +151,7 @@
   <aside>
     <h2>Characters</h2>
     <div class="target-info" id="target-info"></div>
-    <input type="search" id="q" placeholder="Search characters">
+    <input type="search" id="q" placeholder="Search (EN / 中文)">
     <div class="filters" id="f-aff"></div>
     <div class="filters" id="f-star"></div>
     <div class="picker" id="picker"></div>
@@ -217,10 +220,11 @@
   function charTile(id, cls) {
     const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
     const t = el('div', 'tile ' + (cls || ''));
-    t.title = `${c.name} · ${c.stars}★ ${c.afflatus}`;
+    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ' · CN only' : ''}`;
     if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
     else t.append(el('div', 'ph', c.name));
     t.append(affBadge(c.afflatus));
+    if (c.cn_only) t.append(el('span', 'cn-tag', 'CN'));
     return t;
   }
 
@@ -281,6 +285,7 @@
     S.tiers.forEach((tier, ti) => root.append(renderTier(tier, ti)));
     for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || '';
     $('#m-roster').checked = (S.meta.show_roster || 'yes').toLowerCase() !== 'no';
+    $('#m-blackout').checked = ['yes', 'true', '1'].includes((S.meta.blackout_cn || 'no').toLowerCase());
     renderTargetInfo(); renderPicker();
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
   }
@@ -426,7 +431,7 @@
       const c = CH[id];
       if (pf.aff.size && !pf.aff.has(c.afflatus)) continue;
       if (pf.star.size && !pf.star.has(starKey(c.stars))) continue;
-      if (q && !c.name.toLowerCase().includes(q)) continue;
+      if (q && !c.name.toLowerCase().includes(q) && !(c.name_cn || '').includes(q)) continue;
       const t = charTile(id, 'pick'); t.draggable = true; t.tabIndex = 0; t.setAttribute('role', 'button');
       t.addEventListener('click', () => pickCharacter(id));
       t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCharacter(id); } });
@@ -492,6 +497,7 @@
     inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; setDirty(true); } before = snap(); });
   }
   $('#m-roster').addEventListener('change', (e) => commit(() => { S.meta.show_roster = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
+  $('#m-blackout').addEventListener('change', (e) => commit(() => { S.meta.blackout_cn = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#add-tier').onclick = () => commit(() => S.tiers.push({ label: '?', color: COLORS[S.tiers.length % COLORS.length], desc: '', teams: [] }));
   $('#save').onclick = save; $('#undo').onclick = undo; $('#redo').onclick = redo;
   document.addEventListener('keydown', (e) => {

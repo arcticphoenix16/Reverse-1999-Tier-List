@@ -80,6 +80,9 @@ def parse_tiers(text: str):
 def make_lookup(chars: list, overrides: dict) -> dict:
     lookup = {}
     for c in chars:
+        if c.get("name_cn"):
+            lookup.setdefault(fold(c["name_cn"]), c)
+    for c in chars:
         lookup[fold(c["name"])] = c
         lookup[str(c["id"])] = c
     for alias, cid in overrides.get("aliases", {}).items():
@@ -153,7 +156,8 @@ def main() -> None:
             continue
         art = manifest.get(str(c["id"]), {})
         payload_chars[c["id"]] = {
-            "name": c["name"], "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
+            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False),
+            "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
             "tile": art.get(site_cfg["tile"]),
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
         }
@@ -167,6 +171,7 @@ def main() -> None:
         "updated": meta.get("updated") or dt.date.today().isoformat(),
         "has_alt": bool(site_cfg["alt"]),
         "team_size": TEAM_SIZE,
+        "blackout_cn": meta.get("blackout_cn", "no").lower() in ("yes", "true", "1"),
         "afflatus_icons": afflatus_icons,
         "tiers": tiers,
         "roster": roster,

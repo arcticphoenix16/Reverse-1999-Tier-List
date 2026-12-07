@@ -83,6 +83,14 @@
   body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px; font-size: 11px; text-align: center;
                          background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
   body:not(.alt) .tile .name { display: none; }
+  .tile .cn-tag { position: absolute; right: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .04em;
+                  padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
+  .tile .bo { display: none; }
+  body.blackout .tile.cn { background: #000; border-color: #000; }
+  body.blackout .tile.cn > :not(.bo) { display: none !important; }
+  body.blackout .tile.cn .bo { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
+                               font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .1em; color: #5a5048; }
+  #tip .cn-name { color: var(--ink-dim); font-size: 13px; margin: -2px 0 3px; }
 
   .roster { margin-top: 28px; }
   .roster > h2 { font: 700 26px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 10px; }
@@ -124,8 +132,8 @@
   <div class="controls">
     <div class="group" id="f-aff"><span>Afflatus</span></div>
     <div class="group" id="f-star"><span>Rarity</span></div>
-    <input type="search" id="q" placeholder="Search teams or characters" aria-label="Search teams or characters">
-    <div class="group" id="f-view" hidden><span>View</span></div>
+    <input type="search" id="q" placeholder="Search teams or characters (EN / 中文)" aria-label="Search teams or characters">
+    <div class="group" id="f-view"><span>View</span></div>
     <button type="button" class="clear" id="clear" hidden>Clear filters</button>
   </div>
 
@@ -140,7 +148,7 @@
   <footer>
     Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
     Art via datamined client assets (<a href="https://github.com/myssal/Reverse-1999-CN-Asset">myssal/Reverse-1999-CN-Asset</a>),
-    character data from <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">St-Pavlov-Foundation/re1999-data-global</a>,
+    character data from <a href="https://github.com/St-Pavlov-Foundation/re1999-data">St-Pavlov-Foundation/re1999-data</a> and <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">re1999-data-global</a>,
     with reference from <a href="https://uttu.merui.net">UTTU</a>.
     Rankings are opinions.
   </footer>
@@ -177,6 +185,7 @@
     const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
     const ph = el('div', 'ph', c.name);
     b.append(img, ph, affIcon(c.afflatus), el('span', 'name', c.name));
+    if (c.cn_only) { b.classList.add('cn'); b.append(el('span', 'cn-tag', 'CN'), el('span', 'bo', 'CN')); }
     b._c = c; b._img = img; b._ph = ph;
     tiles.push(b);
     return b;
@@ -261,18 +270,31 @@
   chips('#f-aff', AFF.filter(a => presentAff.has(a)), state.aff, (b, v) => b.append(affIcon(v), v));
   chips('#f-star', ['6★', '5★', '≤4★'], state.star, (b, v) => b.append(v));
 
+  // Black out characters that aren't on Global yet (spoiler-free view for Global players)
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only);
+  let blackout = false;
+  function setBlackout(on) {
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    for (const t of tiles) if (t._c.cn_only) t.setAttribute('aria-label', on ? 'CN-only character (hidden)' : `${t._c.name}, ${t._c.stars} star ${t._c.afflatus}`);
+    try { localStorage.setItem('r1999-blackout-cn', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  }
+  const boBtn = el('button', 'chip', 'Black out CN'); boBtn.type = 'button';
+  boBtn.title = 'Hide characters that are not on the Global server yet';
+  boBtn.onclick = () => { setBlackout(!blackout); apply(); };
+  if (hasCN) $('#f-view').append(boBtn);
   if (D.has_alt) {
-    $('#f-view').hidden = false;
     const btn = el('button', 'chip', 'Tall art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
     btn.onclick = () => { const on = document.body.classList.toggle('alt'); btn.setAttribute('aria-pressed', on); setArt(); };
     $('#f-view').append(btn);
   }
+  $('#f-view').hidden = $('#f-view').children.length <= 1;
 
   const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
   function charMatches(c, q) {
-    return (!state.aff.size || state.aff.has(c.afflatus))
-      && (!state.star.size || state.star.has(starKey(c.stars)))
-      && (!q || c.name.toLowerCase().includes(q));
+    const hidden = blackout && c.cn_only;
+    return (!state.aff.size || (!hidden && state.aff.has(c.afflatus)))
+      && (!state.star.size || (!hidden && state.star.has(starKey(c.stars))))
+      && (!q || (!hidden && (c.name.toLowerCase().includes(q) || (c.name_cn || '').includes(q))));
   }
   function apply() {
     const q = state.q.trim().toLowerCase();
@@ -321,8 +343,16 @@
   function showTip(t) {
     const c = t._c; tip.replaceChildren();
     const meta = el('div', 'meta');
-    meta.append(el('span', null, '★'.repeat(c.stars)), affIcon(c.afflatus), el('span', null, c.afflatus));
-    tip.append(el('h3', null, c.name), meta);
+    if (blackout && c.cn_only) {
+      meta.append('Not on the Global server yet');
+      tip.append(el('h3', null, 'CN-only character'), meta);
+    } else {
+      meta.append(el('span', null, '★'.repeat(c.stars)), affIcon(c.afflatus), el('span', null, c.afflatus));
+      if (c.cn_only) meta.append(el('span', null, '· CN only'));
+      tip.append(el('h3', null, c.name));
+      if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
+      tip.append(meta);
+    }
     const r = t.getBoundingClientRect();
     tip.classList.add('show');
     const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -340,6 +370,9 @@
   }
   window.addEventListener('scroll', hide, { passive: true });
 
+  let saved = null;
+  try { saved = localStorage.getItem('r1999-blackout-cn'); } catch (e) { /* storage unavailable */ }
+  if (hasCN) setBlackout(saved != null ? saved === '1' : !!D.blackout_cn);
   setArt();
   apply();
 })();

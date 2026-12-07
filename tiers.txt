@@ -10,6 +10,8 @@
 #   - Names are case-insensitive; ids (e.g. 3003) also work. Add other
 #     spellings under "aliases" in data/overrides.json.
 #   show_roster: no  hides the "All characters" roster under the tiers.
+#   blackout_cn: yes  blacks out CN-only characters by default (visitors can toggle it).
+#   Chinese names (e.g. 露西) work as well as English ones.
 #
 # The teams below are PLACEHOLDERS that only show the format. Replace them.
 # ─────────────────────────────────────────────────────────────────────────────

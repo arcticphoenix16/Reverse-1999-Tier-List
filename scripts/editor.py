@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 EDITOR_HTML = HERE / "editor.html"
 TOKEN = secrets.token_urlsafe(24)
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
-META_ORDER = ["title", "subtitle", "intro", "show_roster", "updated"]
+META_ORDER = ["title", "subtitle", "intro", "show_roster", "blackout_cn", "updated"]
 
 
 # --- reading ------------------------------------------------------------------
@@ -55,7 +55,8 @@ def load_state() -> dict:
         "team_size": TEAM_SIZE,
         "chars": {
             c["id"]: {
-                "name": c["name"], "stars": c["stars"], "afflatus": c["afflatus"],
+                "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False),
+                "stars": c["stars"], "afflatus": c["afflatus"],
                 "released": c["released"],
                 "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
             }

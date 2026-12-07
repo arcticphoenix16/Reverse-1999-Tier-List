@@ -24,11 +24,13 @@ ART_MANIFEST_JSON = DATA_DIR / "art_manifest.json"
 TIERS_TXT = ROOT / "tiers.txt"
 
 # --- Upstream sources -------------------------------------------------------
-# Names, rarity, afflatus, skins, release flags (Global server data).
-GLOBAL_DATA_RAW = (
-    "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/json"
-)
-GLOBAL_DATA_FILES = ["character.json", "skin.json"]
+# Character data. CN is the primary server (characters, skins, release status);
+# Global supplies official English names and tells which characters are CN-only.
+DATA_SOURCES = {
+    "cn": "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data/main/data/json",
+    "global": "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/json",
+}
+DATA_FILES = ["character.json", "skin.json"]
 
 # Which art to grab is configured in art_sources.json at the repo root.
 ART_SOURCES_JSON = ROOT / "art_sources.json"

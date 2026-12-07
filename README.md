@@ -45,11 +45,11 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
 
 | Step | Script | Reads | Writes |
 |---|---|---|---|
-| 1. Data | `scripts/fetch_data.py` | re1999-data-global `character.json`, `skin.json` | `data/characters.json` (names, rarity, afflatus, damage type, skins, release flag) |
+| 1. Data | `scripts/fetch_data.py` | `character.json` and `skin.json` from re1999-data (CN) and re1999-data-global | `data/characters.json` (names in English and Chinese, rarity, afflatus, skins, CN/Global release status) |
 | 2. Art | `scripts/fetch_art.py` | `art_sources.json`, `data/overrides.json` | `docs/assets/art/<kind>/…`, `data/art_manifest.json` |
 | 3. Site | `scripts/build_site.py` | `tiers.txt`, the files above | `docs/index.html` |
 
-`fetch_data.py` prints any characters that are new since the last run, so you know who still needs a tier.
+`fetch_data.py` prints any characters that are new since the last run, so you know who still needs a tier. It also lists characters that have just reached Global.
 
 ## Choosing which art to pull
 
@@ -80,9 +80,13 @@ Downloads are cached in `docs/assets/art/`. Re-runs only fetch what's missing. U
 
 The game has no standalone afflatus icon files. The glyphs live inside a UI sprite sheet. `fetch_art.py` downloads that sheet once and crops the six icons into `docs/assets/afflatus/`, using the `afflatus_icons` boxes in `art_sources.json`. If Pillow is installed, it's used for the crop. Otherwise a built-in pure-Python PNG reader handles it. If the sheet ever changes upstream, update the filename and boxes in `art_sources.json`. Until the icons exist, the site falls back to colored dots.
 
-## Release status
+## CN first, with a Global spoiler shield
 
-A character counts as released when the Global data flags it online. Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
+The site follows the **CN server**. A character is included once the CN data flags it as released. English names come from Global where an official one exists; otherwise they come from the CN client's English field. Characters that aren't on Global yet get a red **CN** badge.
+
+- **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. Set `blackout_cn: yes` at the top of `tiers.txt`, or tick it in the editor's page settings, to make blacked-out the default.
+- **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.
+- Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
 
 ## Publishing
 
@@ -95,7 +99,7 @@ A character counts as released when the Global data flags it online. Datamined c
 Reverse: 1999 and all character artwork © Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch. The site footer carries this credit. Keep it if you change the template.
 
 - Art: [myssal/Reverse-1999-CN-Asset](https://github.com/myssal/Reverse-1999-CN-Asset) (datamined CN client assets)
-- Data: [St-Pavlov-Foundation/re1999-data-global](https://github.com/St-Pavlov-Foundation/re1999-data-global)
+- Data: [St-Pavlov-Foundation/re1999-data](https://github.com/St-Pavlov-Foundation/re1999-data) (CN) and [re1999-data-global](https://github.com/St-Pavlov-Foundation/re1999-data-global)
 - Reference: [UTTU](https://uttu.merui.net)
 
 The pipeline code in `scripts/` is yours to license however you like. The license doesn't extend to the game art.
