@@ -33,6 +33,14 @@ from common import (
 
 HERE = Path(__file__).resolve().parent
 EDITOR_HTML = HERE / "editor.html"
+# Python only reads its code at startup; if these change while the editor runs,
+# the page shows a "restart the editor" banner instead of silently running old code.
+CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py")]
+STARTED_WITH = {p: p.stat().st_mtime for p in CODE_FILES if p.exists()}
+
+
+def code_changed() -> bool:
+    return any(p.exists() and p.stat().st_mtime != m for p, m in STARTED_WITH.items())
 def _token() -> str:
     # kept across restarts so an open editor tab can keep saving after you restart the server
     path = Path(__file__).resolve().parent.parent / "cache" / "editor.token"
@@ -70,6 +78,7 @@ def load_state() -> dict:
         "meta": meta,
         "tiers": tiers,
         "warnings": errors,
+        "restart_needed": code_changed(),
         "team_size": TEAM_SIZE,
         "chars": {
             c["id"]: {
@@ -172,7 +181,7 @@ def save_state(payload: dict) -> dict:
         raise ValueError("; ".join(errors))
     TIERS_TXT.write_text(text, encoding="utf-8", newline="\n")
     build = subprocess.run([sys.executable, str(HERE / "build_site.py")], capture_output=True, text=True)
-    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip()}
+    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed()}
 
 
 # --- server -------------------------------------------------------------------

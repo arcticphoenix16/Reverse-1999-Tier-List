@@ -42,6 +42,7 @@
   .dock .dock-tier.drop-over { border-color: #fff; transform: scale(1.08); }
 
   .layout { display: grid; grid-template-columns: 1fr 360px; gap: 18px; padding: 18px; align-items: start; }
+  .banner.restart { border-color: var(--danger); background: #3a1410; color: #ffd5cc; font-weight: 600; }
   .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid #7a4a2a; background: #2a1a12; border-radius: 8px; color: #f0c9a8; }
   input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
   input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
@@ -139,6 +140,7 @@
   <a class="btn" href="/" target="_blank" rel="noopener">View site ↗</a>
 </div>
 <div class="dock" id="dock" hidden><span>Drop into tier</span></div>
+<div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page. Until then it keeps running the old version.</div>
 <div class="banner" id="banner" hidden></div>
 <div class="layout">
   <main>
@@ -471,6 +473,7 @@
       if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
       if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
       retryDelay = 2000;
+      if (res.restart_needed) $('#restart').hidden = false;
       if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the site build failed', res.ok ? '' : 'err'); }
       if (!res.ok) toast(res.build_log, 8000);
     } catch (e) {
@@ -490,6 +493,7 @@
     const data = await r.json();
     if (!r.ok) { $('#status').className = 'status err'; $('#status').textContent = data.error || 'Could not load'; return; }
     CH = data.chars; ICONS = data.afflatus_icons; SIZE = data.team_size || 4;
+    $('#restart').hidden = !data.restart_needed;
     S = { meta: data.meta, tiers: data.tiers };
     S.tiers.forEach((t) => t.teams.forEach(padTeam));
     if (data.warnings && data.warnings.length) {
