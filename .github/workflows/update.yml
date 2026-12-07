@@ -1,0 +1,35 @@
+# Weekly (and on-demand) refresh: pulls new characters + art, rebuilds docs/,
+# and commits the result. GitHub Pages then serves docs/.
+name: Update tier list
+
+on:
+  schedule:
+    - cron: "17 14 * * 4"   # Thursdays 14:17 UTC
+  workflow_dispatch:
+  push:
+    paths:
+      - "tiers.txt"
+      - "art_sources.json"
+      - "data/overrides.json"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run pipeline
+        run: python scripts/update.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data docs
+          git diff --cached --quiet || git commit -m "Auto-update data, art and site"
+          git push

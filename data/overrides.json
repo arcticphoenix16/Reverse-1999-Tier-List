@@ -1,0 +1,21 @@
+{
+  "_help": [
+    "Hand corrections layered on top of the upstream data. Keys are character ids as strings.",
+    "exclude_ids / include_ids: force release status (e.g. hide a datamined character that isn't out yet).",
+    "display_names: rename a character on the site, e.g. { \"3013\": \"Zima\" }.",
+    "aliases: extra spellings accepted in tiers.txt -> character id.",
+    "skin: which skin's art to use, e.g. { \"3003\": 300302 }. Skin ids are listed per character in data/characters.json.",
+    "manual_art: per-kind files in art/manual/ that override downloads, e.g. { \"3157\": { \"icon\": \"narcissus.png\" } }."
+  ],
+  "exclude_ids": [],
+  "include_ids": [],
+  "display_names": {},
+  "aliases": {
+    "Zima": 3013,
+    "Yenisei": 3082,
+    "Vila": 3087,
+    "Jiu": 3083
+  },
+  "skin": {},
+  "manual_art": {}
+}

@@ -1,0 +1,29 @@
+{
+  "_help": [
+    "Which art the pipeline grabs. Edit freely.",
+    "bases: short names you can use as {name} inside any URL template.",
+    "kinds: each art kind is a list of URL templates, tried in order until one exists.",
+    "  Placeholders: {skin_id} (the character's chosen skin, e.g. 300301), {char_id} (e.g. 3003), plus any base.",
+    "  ext: file extension to save as (default: taken from the URL).",
+    "site.tile: the kind shown on the tier list tiles. site.alt: the kind for the alternate (tall) view; set to null to hide the toggle.",
+    "Per-character skin choice and manual files live in data/overrides.json."
+  ],
+  "bases": {
+    "cn": "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master"
+  },
+  "kinds": {
+    "icon": {
+      "sources": ["{cn}/singlebg/headicon_small/{skin_id}.png"]
+    },
+    "portrait": {
+      "sources": [
+        "{cn}/singlebg/headicon_middle/{skin_id}.png",
+        "{cn}/singlebg/headicon_large/{skin_id}.png"
+      ]
+    }
+  },
+  "site": {
+    "tile": "icon",
+    "alt": "portrait"
+  }
+}

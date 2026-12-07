@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Your tier list. Edit this file, then run:  python scripts/update.py --build-only
+#
+#   key: value lines at the top set page info.
+#   [Label | #color | short description]   starts a tier (color/desc optional).
+#   One character per line. Add " | note" to show a note on hover.
+#   Names are case-insensitive; ids (e.g. 3003) also work. Add other spellings
+#   under "aliases" in data/overrides.json.
+#   Released characters you haven't placed show up in a "Not yet rated" row
+#   (turn off with  show_unranked: no).
+#
+# The placements below are placeholders to show the format. Replace them.
+# ─────────────────────────────────────────────────────────────────────────────
+
+title: Reverse: 1999 Tier List
+subtitle: Global server
+intro: General-purpose rankings across content. Hover or tap a character for notes.
+show_unranked: yes
+
+[S | #e8573f | Top picks]
+Lucy | Example note: shown when you hover the tile.
+Aleph
+
+[A | #ec8a3a]
+Druvis III
+Lilya
+
+[B | #e2b84a]
+Sonetto
+Eagle
+
+[C | #8fbf5a]
+Zima

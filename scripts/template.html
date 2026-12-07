@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --line: #3a3128;
+    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #c9a25a;
+    --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+    --tile: 76px; --tile-h: 76px;
+  }
+  body.alt { --tile: 84px; --tile-h: 196px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 Inter, system-ui, sans-serif;
+    background-image: radial-gradient(ellipse at top, #2a2219 0%, transparent 60%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
+           border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+  h1 { font: 700 40px/1.05 "Cormorant Garamond", Georgia, serif; margin: 0; letter-spacing: .01em; }
+  .sub { color: var(--ink-dim); margin-top: 4px; }
+  .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .intro { color: var(--ink-dim); max-width: 75ch; margin: 0 0 18px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 18px; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-right: 2px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
+                       padding: 6px 10px; font: inherit; min-width: 190px; }
+  input[type=search]:focus { outline: none; border-color: var(--accent); }
+
+  .tiers { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .tier { display: grid; grid-template-columns: 112px 1fr; border-top: 1px solid var(--line); }
+  .tier:first-child { border-top: 0; }
+  .label { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+           padding: 10px 8px; color: #1a1410; }
+  .label b { font: 700 30px/1 "Cormorant Garamond", Georgia, serif; }
+  .label small { font-size: 11px; line-height: 1.3; margin-top: 4px; opacity: .85; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--panel); min-height: calc(var(--tile-h) + 16px); align-content: flex-start; }
+  .tier:nth-child(even) .row { background: var(--panel-2); }
+  .tier.unranked .label { background: var(--line); color: var(--ink); }
+
+  .tile { position: relative; width: var(--tile); height: var(--tile-h); border-radius: 6px; overflow: hidden; cursor: pointer;
+          background: #0d0b09; border: 2px solid transparent; padding: 0; transition: opacity .15s, transform .15s; }
+  .tile:hover, .tile:focus-visible { transform: translateY(-2px); outline: none; border-color: var(--accent); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
+              font-size: 11px; color: var(--ink-dim); padding: 4px; }
+  .tile .aff { position: absolute; left: 4px; bottom: 4px; width: 10px; height: 10px; border-radius: 50%;
+               box-shadow: 0 0 0 2px rgba(0,0,0,.6); }
+  .tile .note-mark { position: absolute; right: 4px; top: 3px; color: var(--accent); font-size: 13px; text-shadow: 0 0 3px #000; }
+  .tile[data-stars="6"] { border-color: #b8873a66; }
+  .tile.dim { opacity: .14; }
+  body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px; font-size: 11px; text-align: center;
+                         background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
+  body:not(.alt) .tile .name { display: none; }
+
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 280px; background: #0d0b09f2; border: 1px solid var(--line);
+         border-radius: 8px; padding: 10px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
+  #tip.show { opacity: 1; }
+  #tip h3 { margin: 0 0 2px; font: 600 20px/1.1 "Cormorant Garamond", Georgia, serif; }
+  #tip .meta { color: var(--ink-dim); font-size: 12px; }
+  #tip p { margin: 6px 0 0; }
+
+  footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--ink-dim); }
+  @media (max-width: 640px) {
+    .tier { grid-template-columns: 64px 1fr; }
+    .label b { font-size: 22px; } .label small { display: none; }
+    :root { --tile: 60px; --tile-h: 60px; } body.alt { --tile: 64px; --tile-h: 150px; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="updated" id="updated"></div>
+  </header>
+  <p class="intro" id="intro" hidden></p>
+
+  <div class="controls">
+    <div class="group" id="f-aff"><span>Afflatus</span></div>
+    <div class="group" id="f-dmg"><span>Damage</span></div>
+    <div class="group" id="f-star"><span>Rarity</span></div>
+    <input type="search" id="q" placeholder="Search characters" aria-label="Search characters">
+    <div class="group" id="f-view" hidden><span>View</span></div>
+  </div>
+
+  <div class="tiers" id="tiers"></div>
+
+  <footer>
+    Reverse: 1999 and all character artwork &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
+    Art via datamined client assets (<a href="https://github.com/myssal/Reverse-1999-CN-Asset">myssal/Reverse-1999-CN-Asset</a>),
+    character data from <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">St-Pavlov-Foundation/re1999-data-global</a>,
+    with reference from <a href="https://uttu.merui.net">UTTU</a>.
+    Rankings are opinions.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
+
+  $('#title').textContent = D.title; document.title = D.title;
+  $('#subtitle').textContent = D.subtitle;
+  $('#updated').textContent = 'Updated ' + D.updated;
+  if (D.intro) { $('#intro').textContent = D.intro; $('#intro').hidden = false; }
+
+  const state = { aff: new Set(), dmg: new Set(), star: new Set(), q: '' };
+  const tiles = [];
+
+  function tile(id, note) {
+    const c = D.chars[id];
+    const b = el('button', 'tile');
+    b.type = 'button';
+    b.dataset.stars = c.stars;
+    b.setAttribute('aria-label', c.name + (note ? ': ' + note : ''));
+    const img = el('img'); img.alt = ''; img.loading = 'lazy';
+    const ph = el('div', 'ph', c.name);
+    b.append(img, ph);
+    const aff = el('span', 'aff'); aff.style.background = `var(--${c.afflatus})`; b.append(aff);
+    if (note) b.append(el('span', 'note-mark', '✦'));
+    b.append(el('span', 'name', c.name));
+    b._c = c; b._note = note; b._img = img; b._ph = ph;
+    tiles.push(b);
+    return b;
+  }
+
+  function setArt() {
+    const alt = document.body.classList.contains('alt');
+    for (const t of tiles) {
+      const src = (alt && t._c.alt) || t._c.tile;
+      t._img.hidden = !src; t._ph.hidden = !!src;
+      if (src) t._img.src = src;
+    }
+  }
+
+  const root = $('#tiers');
+  const rows = D.tiers.map(t => ({ ...t }));
+  if (D.unranked.length) rows.push({ label: '?', desc: 'Not yet rated', color: '', entries: D.unranked.map(id => ({ id, note: '' })), unranked: true });
+  for (const t of rows) {
+    const tier = el('section', 'tier' + (t.unranked ? ' unranked' : ''));
+    const label = el('div', 'label');
+    if (t.color) label.style.background = t.color;
+    label.append(el('b', null, t.label));
+    if (t.desc) label.append(el('small', null, t.desc));
+    const row = el('div', 'row');
+    for (const e of t.entries) row.append(tile(e.id, e.note));
+    tier.append(label, row);
+    root.append(tier);
+  }
+
+  function chips(container, values, set, render) {
+    for (const v of values) {
+      const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      render(b, v);
+      b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); apply(); };
+      $(container).append(b);
+    }
+  }
+  const present = (k) => [...new Set(Object.values(D.chars).map(c => c[k]))];
+  chips('#f-aff', AFF.filter(a => present('afflatus').includes(a)), state.aff, (b, v) => {
+    const d = el('span', 'dot'); d.style.background = `var(--${v})`; b.append(d, v);
+  });
+  chips('#f-dmg', ['Reality', 'Mental'], state.dmg, (b, v) => b.append(v));
+  chips('#f-star', ['6★', '5★', '≤4★'], state.star, (b, v) => b.append(v));
+
+  if (D.has_alt) {
+    $('#f-view').hidden = false;
+    const btn = el('button', 'chip', 'Tall art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    btn.onclick = () => { const on = document.body.classList.toggle('alt'); btn.setAttribute('aria-pressed', on); setArt(); };
+    $('#f-view').append(btn);
+  }
+
+  const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
+  function apply() {
+    const q = state.q.trim().toLowerCase();
+    for (const t of tiles) {
+      const c = t._c;
+      const ok = (!state.aff.size || state.aff.has(c.afflatus))
+        && (!state.dmg.size || state.dmg.has(c.damage))
+        && (!state.star.size || state.star.has(starKey(c.stars)))
+        && (!q || c.name.toLowerCase().includes(q));
+      t.classList.toggle('dim', !ok);
+    }
+  }
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; apply(); });
+
+  const tip = $('#tip');
+  function showTip(t) {
+    const c = t._c; tip.replaceChildren();
+    tip.append(el('h3', null, c.name), el('div', 'meta', `${'★'.repeat(c.stars)}  ·  ${c.afflatus}  ·  ${c.damage}`));
+    if (t._note) tip.append(el('p', null, t._note));
+    const r = t.getBoundingClientRect();
+    tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2));
+    let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  for (const t of tiles) {
+    t.addEventListener('mouseenter', () => showTip(t));
+    t.addEventListener('focus', () => showTip(t));
+    t.addEventListener('click', () => showTip(t));
+    t.addEventListener('mouseleave', () => tip.classList.remove('show'));
+    t.addEventListener('blur', () => tip.classList.remove('show'));
+  }
+  window.addEventListener('scroll', () => tip.classList.remove('show'), { passive: true });
+
+  setArt();
+})();
+</script>
+</body>
+</html>

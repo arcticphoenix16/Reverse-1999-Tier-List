@@ -1,0 +1,74 @@
+# Reverse: 1999 Tier List
+
+A static tier list site plus a small pipeline that pulls character data and the
+specific art you choose, then builds the page into `docs/` for GitHub Pages.
+
+Python 3.9+ only. No packages to install.
+
+## Quick start
+
+```bash
+python scripts/update.py              # fetch data, fetch art, build the site
+# open docs/index.html in a browser
+```
+
+After the first run, the usual loop is:
+
+1. Edit `tiers.txt`.
+2. Run `python scripts/update.py --build-only`.
+3. Commit and push.
+
+## The pipeline
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| 1. Data | `scripts/fetch_data.py` | re1999-data-global `character.json`, `skin.json` | `data/characters.json` (names, rarity, afflatus, damage type, skins, release flag) |
+| 2. Art | `scripts/fetch_art.py` | `art_sources.json`, `data/overrides.json` | `docs/assets/art/<kind>/…`, `data/art_manifest.json` |
+| 3. Site | `scripts/build_site.py` | `tiers.txt`, the files above | `docs/index.html` |
+
+`fetch_data.py` prints any characters that are new since the last run, so you know who still needs a tier.
+
+## Choosing which art to pull
+
+`art_sources.json` defines art **kinds**. Each kind is a list of URL templates, tried in order:
+
+```json
+"bases": { "cn": "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master" },
+"kinds": {
+  "icon":     { "sources": ["{cn}/singlebg/headicon_small/{skin_id}.png"] },
+  "portrait": { "sources": ["{cn}/singlebg/headicon_middle/{skin_id}.png"] }
+},
+"site": { "tile": "icon", "alt": "portrait" }
+```
+
+- Placeholders: `{skin_id}` (e.g. `300301`), `{char_id}` (e.g. `3003`), and any name under `bases`.
+- A source may be `local:art/manual/{char_id}.png` to use files kept in this repo.
+- `site.tile` picks the kind shown on tiles. `site.alt` picks the kind for the "Tall art" view (`null` hides the toggle).
+- Add as many kinds as you like. `fetch_art.py --kinds a,b` grabs only those, and `--dry-run` shows the URLs it would try.
+
+Per character, in `data/overrides.json`:
+
+- `skin`: use a specific skin's art, e.g. `{ "3003": 300302 }`. Skin ids for each character are in `data/characters.json`. If that skin isn't found, the default skin is used.
+- `manual_art`: drop a file into `art/manual/` (for gaps, e.g. something you saved from UTTU) and map it: `{ "3157": { "icon": "narcissus.png" } }`.
+
+Downloads are cached in `docs/assets/art/`. Re-runs only fetch what's missing. Use `--force` to refresh.
+
+## Release status
+
+A character counts as released when the Global data flags it online. Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
+
+## Publishing
+
+1. Push this repo to GitHub.
+2. Go to Settings → Pages → Build from branch → `main` / `docs`.
+3. Optional: `.github/workflows/update.yml` re-runs the full pipeline every Thursday, on manual trigger, and whenever you push changes to `tiers.txt`, `art_sources.json`, `data/overrides.json` or `scripts/`, then commits the results. Enable it under Settings → Actions → Workflow permissions → *Read and write*.
+
+## Credits
+
+Reverse: 1999 and all character artwork © Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch. The site footer carries this credit. Keep it if you change the template.
+
+- Art: [myssal/Reverse-1999-CN-Asset](https://github.com/myssal/Reverse-1999-CN-Asset) (datamined CN client assets)
+- Data: [St-Pavlov-Foundation/re1999-data-global](https://github.com/St-Pavlov-Foundation/re1999-data-global)
+- Reference: [UTTU](https://uttu.merui.net)
+
+The pipeline code in `scripts/` is yours to license however you like. The license doesn't extend to the game art.
