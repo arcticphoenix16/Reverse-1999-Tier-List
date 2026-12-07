@@ -305,14 +305,10 @@
     if (attrs.label) i.setAttribute('aria-label', attrs.label);
     let before = null;
     i.addEventListener('focus', () => { before = snap(); });
-    i.addEventListener('input', () => {
-      if (attrs.titleCase) {  // same length, so the cursor stays where it was
-        const v = titleCase(i.value);
-        if (v !== i.value) { const a = i.selectionStart, b = i.selectionEnd; i.value = v; i.setSelectionRange(a, b); }
-      }
-      obj[key] = i.value; setDirty(true, { pending: true });
-    });
-    i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true, { pending: true }); });
+    i.addEventListener('change', () => {
+      if (attrs.titleCase) { i.value = titleCase(i.value); obj[key] = i.value; }  // capitalize on save, not while typing
+      if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
     if (!attrs.multiline) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') i.blur(); });
     return i;
   }
