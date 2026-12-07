@@ -82,7 +82,7 @@ The game has no standalone afflatus icon files. The glyphs live inside a UI spri
 
 ## CN first, with a Global spoiler shield
 
-The site follows the **CN server**. A character is included once the CN data flags it as released. English names come from Global where an official one exists; otherwise they come from the CN client's English field. Characters that aren't on Global yet get a red **CN** badge.
+The site follows the **CN server**. A character is included once the CN data flags it as released. English names are the ones shown in the Global game client, such as "37", "6" and "J", looked up from the client's English text. CN-only characters, who aren't in that text yet, use the CN data's English field. The data's other spellings, like "Thirty-seven", still work in `tiers.txt`. Characters that aren't on Global yet get a red **CN** badge.
 
 - **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. To make blacked-out the default, set `blackout_cn: yes` at the top of `tiers.txt` (or `no` to start with everyone visible).
 - **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.

@@ -31,6 +31,11 @@ DATA_SOURCES = {
     "global": "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/json",
 }
 DATA_FILES = ["character.json", "skin.json"]
+# The game's English text (Global client). Character names in character.json are keys into it;
+# this is the name shown in game ("37", "J"), which can differ from the nameEng field ("Thirty-seven", "Joe").
+GLOBAL_LANG_URL = (
+    "https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/configs/language/language_en.json"
+)
 
 # Which art to grab is configured in art_sources.json at the repo root.
 ART_SOURCES_JSON = ROOT / "art_sources.json"

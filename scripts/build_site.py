@@ -95,6 +95,8 @@ def make_lookup(chars: list, overrides: dict) -> dict:
     for c in chars:
         if c.get("name_cn"):
             lookup.setdefault(fold(c["name_cn"]), c)
+        for a in c.get("aliases", []):
+            lookup.setdefault(fold(a), c)
     for c in chars:
         lookup[fold(c["name"])] = c
         lookup[str(c["id"])] = c

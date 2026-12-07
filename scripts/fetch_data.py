@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 
 from common import (
-    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, DAMAGE, DATA_FILES, DATA_SOURCES,
+    AFFLATUS, CACHE_DIR, CHARACTERS_JSON, DAMAGE, DATA_FILES, DATA_SOURCES, GLOBAL_LANG_URL,
     die, http_get, load_json, load_overrides, log, save_json,
 )
 
@@ -32,6 +33,26 @@ def download_raw() -> None:
                 die(f"{server}/{name} not found upstream; the repo layout may have changed")
             json.loads(body)  # fail early on bad JSON
             (CACHE_DIR / server / name).write_bytes(body)
+    log(f"  fetching {GLOBAL_LANG_URL} (~20 MB)")
+    body = http_get(GLOBAL_LANG_URL, timeout=120)
+    if body is None:
+        log("  ! English text table not found; falling back to the nameEng field")
+    else:
+        (CACHE_DIR / "global" / "language_en.json").write_bytes(body)
+
+
+def load_english_names(chars: list) -> dict:
+    """id -> name as shown in the English game client, looked up from the language table."""
+    path = CACHE_DIR / "global" / "language_en.json"
+    if not path.exists():
+        return {}
+    wanted = {c["name"]: c["id"] for c in chars if str(c.get("name", "")).startswith("language_")}
+    out = {}
+    for row in load_json(path) or []:
+        cid = wanted.get(row.get("key"))
+        if cid is not None and row.get("content"):
+            out[cid] = re.sub(r"<[^>]+>", "", row["content"]).strip()  # e.g. "<i>Lady by the Lake</i>"
+    return out
 
 
 def is_online(c: dict | None) -> bool:
@@ -40,7 +61,8 @@ def is_online(c: dict | None) -> bool:
     return bool(c) and str(c.get("isOnline")) == "1" and c.get("heroType", 1) != 0
 
 
-def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict) -> list:
+def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict, en_names: dict | None = None) -> list:
+    en_names = en_names or {}
     exclude = {int(i) for i in overrides["exclude_ids"]}
     include = {int(i) for i in overrides["include_ids"]}
     names = {int(k): v for k, v in overrides["display_names"].items()}
@@ -68,9 +90,13 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
             released = True
         released_global = is_online(g)
         cn_name = cn[cid].get("name") if cid in cn else ""
+        name = names.get(cid) or en_names.get(cid) or (g or {}).get("nameEng") or c.get("nameEng") or str(cid)
+        # other spellings from the data (e.g. "Thirty-seven" for 37) still work in tiers.txt
+        aliases = sorted({n for n in ((g or {}).get("nameEng"), c.get("nameEng"), en_names.get(cid)) if n and n != name})
         out.append({
             "id": cid,
-            "name": names.get(cid) or (g or {}).get("nameEng") or c.get("nameEng") or str(cid),
+            "name": name,
+            "aliases": aliases,
             "name_cn": cn_name if cn_name and not str(cn_name).startswith("language_") else "",
             "stars": int(c.get("rare", 0)) + 1,          # rare 5 -> 6 stars
             "afflatus": AFFLATUS.get(c.get("career"), "Special"),
@@ -99,13 +125,20 @@ def main() -> None:
         die("cached data incomplete; run without --offline first")
 
     before = {c["id"]: c for c in (load_json(CHARACTERS_JSON, []) or [])}
+    en_names = load_english_names(raw["global"]["character.json"])
     data = normalize(raw["cn"]["character.json"], raw["cn"]["skin.json"],
-                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides())
+                     raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names)
     save_json(CHARACTERS_JSON, data)
 
     released = [c for c in data if c["released"]]
     cn_only = [c for c in released if c["cn_only"]]
     log(f"Saved {len(data)} characters: {len(released)} released on CN, {len(cn_only)} of them not on Global yet.")
+    if not en_names:
+        log("  (in-game English names unavailable; used the nameEng field)")
+    renamed = [f"{before[c['id']]['name']} -> {c['name']}" for c in data
+               if c["released"] and c["id"] in before and before[c["id"]].get("name") != c["name"]]
+    if renamed:
+        log("Renamed to their in-game names: " + ", ".join(renamed))
     if before:
         new = [c for c in released if not before.get(c["id"], {}).get("released")]
         if new:
