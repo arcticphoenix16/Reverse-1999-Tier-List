@@ -175,8 +175,9 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
 
-  $('#title').textContent = D.title; document.title = D.title;
-  $('#updated').textContent = (D.patch ? `Patch ${D.patch} · ` : '') + 'Updated ' + D.updated;
+  const fullTitle = D.title + (D.patch ? `\u00a0- Patch ${D.patch}` : '');  // no-break space keeps the dash with the title on narrow screens
+  $('#title').textContent = fullTitle; document.title = fullTitle;
+  $('#updated').textContent = 'Updated ' + D.updated;
 
   function affIcon(name) {
     const src = D.afflatus_icons[name];
