@@ -167,7 +167,7 @@
   let S = null, CH = {}, ICONS = {}, SIZE = 4;
   let past = [], future = [], dirty = false;
   let target = null; // {team, slot}: the slot that picker clicks fill (object references into S)
-  const pf = { aff: new Set(), star: new Set(), q: '' };
+  const pf = { aff: new Set(), star: new Set(['6★']), q: '' };  // 6★ selected on load
 
   // ---------- state helpers ----------
   const snap = () => JSON.stringify(S);
@@ -441,7 +441,7 @@
   function buildFilters() {
     const chip = (container, v, set, label) => {
       const b = btn('chip', null, null, () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); renderPicker(); });
-      b.setAttribute('aria-pressed', 'false'); b.append(label); $(container).append(b);
+      b.setAttribute('aria-pressed', String(set.has(v))); b.append(label); $(container).append(b);
     };
     const present = new Set(Object.values(CH).map((c) => c.afflatus));
     for (const a of AFF.filter((a) => present.has(a))) {

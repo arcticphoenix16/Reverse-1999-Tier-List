@@ -251,10 +251,10 @@
   }
 
   // Filters
-  const state = { aff: new Set(), star: new Set(), q: '' };
+  const state = { aff: new Set(), star: new Set(['6★']), q: '' };  // 6★ selected on every visit
   function chips(container, values, set, render) {
     for (const v of values) {
-      const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(set.has(v)));
       render(b, v);
       b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); apply(); };
       $(container).append(b);
