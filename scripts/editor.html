@@ -79,10 +79,7 @@
   .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
   .empty-slot { width: var(--tile); height: var(--tile); border: 1px dashed #6b5b47; border-radius: 6px; background: none; color: var(--ink-dim); font-size: 22px; }
   .empty-slot:hover, .slot.target .empty-slot { border-color: var(--accent); color: var(--accent); }
-  .slot-tools { display: flex; gap: 1px; visibility: hidden; }
-  .slot:hover .slot-tools, .slot:focus-within .slot-tools, .slot.target .slot-tools { visibility: visible; }
-  .slot-tools .icon-btn { font-size: 11px; padding: 0 4px; }
-  .slot-tools .icon-btn:disabled { visibility: hidden; }
+  .member.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a66; }
   .team textarea { width: 100%; margin-top: 8px; min-height: 34px; resize: vertical; font-size: 12.5px; }
   .new-team { min-width: 160px; border: 1px dashed #6b5b47; border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
   .new-team:hover { border-color: var(--accent); color: var(--accent); }
@@ -150,7 +147,7 @@
     <div class="filters" id="f-aff"></div>
     <div class="filters" id="f-star"></div>
     <div class="picker" id="picker"></div>
-    <p class="hint">Click an empty slot, then click characters to fill the team. Drag characters onto a slot; dropping on a filled slot adds an alternative. Drag a team by its header to move it, into any tier. <kbd>Esc</kbd> stops adding.</p>
+    <p class="hint">Click an empty slot, then click characters to fill the team. Drag a character onto a filled slot to add it as an alternative. Within a slot, drag one character onto another to swap their order. Drag a team by its header to move it into any tier. <kbd>Esc</kbd> stops adding.</p>
   </aside>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -374,16 +371,14 @@
         const t = charTile(id, 'member' + (ai ? ' alt' : '')); t.draggable = true; t.tabIndex = 0;
         t.addEventListener('dragstart', (e) => { e.stopPropagation(); drag = { id, slot }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(id)); dragBegin(); });
         t.append(btn('rm', '×', `Remove ${CH[id] ? CH[id].name : id}`, (e) => { e.stopPropagation(); commit(() => removeMember(slot, id)); }));
+        // drop another character from this same slot onto this one = swap their places
+        // (e.g. drag an alternative onto the main character to make it the main pick)
+        setDropTarget(t, () => isChar() && drag.slot === slot && drag.id !== id, (d) => commit(() => {
+          const a = slot.indexOf(d.id), b = slot.indexOf(id);
+          if (a >= 0 && b >= 0) [slot[a], slot[b]] = [slot[b], slot[a]];
+        }));
         s.append(t);
       });
-      const tools = el('div', 'slot-tools');
-      const l = btn('icon-btn', '‹', 'Move slot left', () => commit(() => team.slots.splice(si - 1, 0, team.slots.splice(si, 1)[0])));
-      const r = btn('icon-btn', '›', 'Move slot right', () => commit(() => team.slots.splice(si + 1, 0, team.slots.splice(si, 1)[0])));
-      l.disabled = si === 0; r.disabled = si === SIZE - 1;
-      const or = btn('icon-btn', '+or', 'Add an alternative for this slot', () => { target = { team, slot }; render(); });
-      or.disabled = !slot.length;
-      tools.append(l, or, r);
-      s.append(tools);
       // drop a character on a slot: fills it if empty, otherwise adds an alternative
       setDropTarget(s, () => isChar() && drag.slot !== slot, (d) => commit(() => { if (d.slot) removeMember(d.slot, d.id); addToSlot(slot, d.id); }));
       members.append(s);
