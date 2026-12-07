@@ -275,11 +275,15 @@
   function setBlackout(on) {
     blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
     for (const t of tiles) if (t._c.cn_only) t.setAttribute('aria-label', on ? 'CN-only character (hidden)' : `${t._c.name}, ${t._c.stars} star ${t._c.afflatus}`);
-    try { localStorage.setItem('r1999-blackout-cn', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
   }
   const boBtn = el('button', 'chip', 'Black out CN'); boBtn.type = 'button';
   boBtn.title = 'Hide characters that are not on the Global server yet';
-  boBtn.onclick = () => { setBlackout(!blackout); apply(); };
+  // remember the visitor's choice only when they click (the site default applies until then)
+  const BO_KEY = 'r1999-blackout-cn-choice';
+  boBtn.onclick = () => {
+    setBlackout(!blackout); apply();
+    try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  };
   if (hasCN) $('#f-view').append(boBtn);
   if (D.has_alt) {
     const btn = el('button', 'chip', 'Tall art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
@@ -370,7 +374,7 @@
   window.addEventListener('scroll', hide, { passive: true });
 
   let saved = null;
-  try { saved = localStorage.getItem('r1999-blackout-cn'); } catch (e) { /* storage unavailable */ }
+  try { saved = localStorage.getItem(BO_KEY); localStorage.removeItem('r1999-blackout-cn'); } catch (e) { /* storage unavailable */ }
   if (hasCN) setBlackout(saved != null ? saved === '1' : !!D.blackout_cn);
   setArt();
   apply();
