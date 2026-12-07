@@ -58,7 +58,7 @@ def _token() -> str:
 
 TOKEN = _token()
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
-META_ORDER = ["title", "blackout_cn", "updated"]
+META_ORDER = ["title", "patch", "blackout_cn", "updated"]
 DROPPED_META = {"subtitle", "intro", "show_roster"}  # no longer used by the site
 
 

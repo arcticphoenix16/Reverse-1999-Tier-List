@@ -52,6 +52,8 @@
                          border: 1px solid transparent; border-radius: 8px; padding: 2px 8px; margin-left: -9px; }
   .page-head .title-in:hover { border-color: var(--line); }
   .page-head .title-in:focus { border-color: var(--accent); background: var(--panel); }
+  .page-head .patch { color: var(--ink-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 8px; }
+  .page-head .patch input { width: 80px; font: 600 16px Inter, system-ui, sans-serif; text-align: center; }
   .page-head .opt { color: var(--ink-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
 
   .tier { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
@@ -146,6 +148,7 @@
   <main>
     <div class="page-head">
       <input type="text" id="m-title" class="title-in" data-meta="title" placeholder="Page title" aria-label="Page title" title="Click to edit the page title">
+      <label class="patch">Patch <input type="text" id="m-patch" data-meta="patch" placeholder="e.g. 4.1" aria-label="Patch this list is updated for"></label>
     </div>
     <div id="tiers"></div>
     <button class="add-tier" id="add-tier">+ Add tier</button>

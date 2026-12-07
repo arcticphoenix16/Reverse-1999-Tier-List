@@ -176,6 +176,7 @@ def main() -> None:
     payload = {
         "title": meta.get("title", "Reverse: 1999 Team Tier List"),
         "updated": meta.get("updated") or dt.date.today().isoformat(),
+        "patch": meta.get("patch", ""),
         "has_alt": bool(site_cfg["alt"]),
         "team_size": TEAM_SIZE,
         "blackout_cn": meta.get("blackout_cn", "no").lower() in ("yes", "true", "1"),
