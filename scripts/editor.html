@@ -68,8 +68,7 @@
   .team.drop-before::before { left: -8px; } .team.drop-after::after { right: -8px; }
   .team-head { display: flex; gap: 4px; align-items: center; margin-bottom: 7px; cursor: grab; }
   .team-head .grip { color: var(--ink-dim); padding: 0 4px 0 0; user-select: none; font-size: 16px; }
-  .team-head input { flex: 1; min-width: 110px; font: 600 15px Georgia, serif; cursor: text; }
-  .team-head select { font-size: 12px; padding: 3px 4px; max-width: 92px; }
+  .team-head input { flex: 1; min-width: 180px; font: 600 15px Georgia, serif; cursor: text; }
   .members { display: flex; gap: 6px; align-items: flex-start; border-radius: 7px; }
   .slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px; border-radius: 7px;
           border: 1px solid transparent; width: calc(var(--tile) + 8px); }
@@ -345,15 +344,7 @@
       card.classList.toggle('drop-after', after); card.classList.toggle('drop-before', !after); card.classList.remove('drop-over');
     });
 
-    const move = el('select'); move.title = 'Move to tier'; move.setAttribute('aria-label', 'Move to tier');
-    move.append(new Option('Move to…', ''));
-    S.tiers.forEach((t, i) => { if (i !== ti) move.append(new Option(`Tier ${t.label || '?'}`, i)); });
-    move.onchange = () => { const to = S.tiers[+move.value]; if (to) moveTeam({ team, fromTier: tier }, to, to.teams.length); };
-    const left = btn('icon-btn', '←', 'Move team earlier', () => moveTeam({ team, fromTier: tier }, tier, mi - 1));
-    const right = btn('icon-btn', '→', 'Move team later', () => moveTeam({ team, fromTier: tier }, tier, mi + 2));
-    left.disabled = mi === 0; right.disabled = mi === tier.teams.length - 1;
     head.append(el('span', 'grip', '⠿'), textInput(team, 'name', { placeholder: 'Team name (optional)', label: 'Team name' }),
-      left, right, move,
       btn('icon-btn', '⧉', 'Duplicate team', () => commit(() => tier.teams.splice(mi + 1, 0, JSON.parse(JSON.stringify(team))))),
       btn('icon-btn danger', '🗑', 'Delete team', () => {
         if (team.slots.some((s) => s.length) && !confirm(`Delete ${team.name ? `"${team.name}"` : 'this team'}?`)) return;
