@@ -46,10 +46,12 @@
   input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
   input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
 
-  details.settings { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
-  details.settings summary { cursor: pointer; color: var(--ink-dim); }
-  .settings-grid { display: grid; grid-template-columns: 90px 1fr; gap: 8px 10px; margin-top: 10px; align-items: center; }
-  .settings-grid textarea { min-height: 54px; resize: vertical; }
+  .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 14px; }
+  .page-head .title-in { flex: 1; min-width: 260px; font: 700 34px/1.15 "Cormorant Garamond", Georgia, serif; background: transparent;
+                         border: 1px solid transparent; border-radius: 8px; padding: 2px 8px; margin-left: -9px; }
+  .page-head .title-in:hover { border-color: var(--line); }
+  .page-head .title-in:focus { border-color: var(--accent); background: var(--panel); }
+  .page-head .opt { color: var(--ink-dim); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
 
   .tier { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
   .tier-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
@@ -134,16 +136,10 @@
 <div class="banner" id="banner" hidden></div>
 <div class="layout">
   <main>
-    <details class="settings">
-      <summary>Page settings</summary>
-      <div class="settings-grid">
-        <label for="m-title">Title</label><input type="text" id="m-title" data-meta="title">
-        <label for="m-subtitle">Subtitle</label><input type="text" id="m-subtitle" data-meta="subtitle">
-        <label for="m-intro">Intro</label><textarea id="m-intro" data-meta="intro"></textarea>
-        <span>Roster</span><label><input type="checkbox" id="m-roster"> Show "All characters" under the tiers</label>
-        <span>CN-only</span><label><input type="checkbox" id="m-blackout"> Black out CN-only characters by default (visitors can still toggle it)</label>
-      </div>
-    </details>
+    <div class="page-head">
+      <input type="text" id="m-title" class="title-in" data-meta="title" placeholder="Page title" aria-label="Page title" title="Click to edit the page title">
+      <label class="opt"><input type="checkbox" id="m-blackout"> Black out CN-only characters by default</label>
+    </div>
     <div id="tiers"></div>
     <button class="add-tier" id="add-tier">+ Add tier</button>
   </main>
@@ -284,8 +280,7 @@
   function render() {
     const root = $('#tiers'); root.replaceChildren();
     S.tiers.forEach((tier, ti) => root.append(renderTier(tier, ti)));
-    for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || '';
-    $('#m-roster').checked = (S.meta.show_roster || 'yes').toLowerCase() !== 'no';
+    for (const inp of document.querySelectorAll('[data-meta]')) if (document.activeElement !== inp) inp.value = S.meta[inp.dataset.meta] || (inp.dataset.meta === 'title' ? 'Reverse: 1999 Team Tier List' : '');
     $('#m-blackout').checked = ['yes', 'true', '1'].includes((S.meta.blackout_cn || 'no').toLowerCase());
     renderTargetInfo(); renderPicker();
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
@@ -514,7 +509,6 @@
     inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
     if (inp.tagName === 'INPUT') inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
   }
-  $('#m-roster').addEventListener('change', (e) => commit(() => { S.meta.show_roster = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#m-blackout').addEventListener('change', (e) => commit(() => { S.meta.blackout_cn = e.target.checked ? 'yes' : 'no'; }, { rerender: false }));
   $('#add-tier').onclick = () => commit(() => S.tiers.push({ label: '?', color: COLORS[S.tiers.length % COLORS.length], desc: '', teams: [] }));
   $('#undo').onclick = undo; $('#redo').onclick = redo;

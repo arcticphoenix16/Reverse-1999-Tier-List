@@ -28,9 +28,7 @@
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
            border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
   h1 { font: 700 40px/1.05 "Cormorant Garamond", Georgia, serif; margin: 0; letter-spacing: .01em; }
-  .sub { color: var(--ink-dim); margin-top: 4px; }
   .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
-  .intro { color: var(--ink-dim); max-width: 75ch; margin: 0 0 18px; }
 
   .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 18px; }
   .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -123,16 +121,14 @@
   <header>
     <div>
       <h1 id="title"></h1>
-      <div class="sub" id="subtitle"></div>
     </div>
     <div class="updated" id="updated"></div>
   </header>
-  <p class="intro" id="intro" hidden></p>
 
   <div class="controls">
     <div class="group" id="f-aff"><span>Afflatus</span></div>
     <div class="group" id="f-star"><span>Rarity</span></div>
-    <input type="search" id="q" placeholder="Search teams or characters (EN / 中文)" aria-label="Search teams or characters">
+    <input type="search" id="q" placeholder="Search (EN / 中文)" aria-label="Search teams or characters">
     <div class="group" id="f-view"><span>View</span></div>
     <button type="button" class="clear" id="clear" hidden>Clear filters</button>
   </div>
@@ -164,9 +160,7 @@
   const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
 
   $('#title').textContent = D.title; document.title = D.title;
-  $('#subtitle').textContent = D.subtitle;
   $('#updated').textContent = 'Updated ' + D.updated;
-  if (D.intro) { $('#intro').textContent = D.intro; $('#intro').hidden = false; }
 
   function affIcon(name) {
     const src = D.afflatus_icons[name];

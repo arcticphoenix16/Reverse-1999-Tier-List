@@ -50,7 +50,8 @@ def _token() -> str:
 
 TOKEN = _token()
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
-META_ORDER = ["title", "subtitle", "intro", "show_roster", "blackout_cn", "updated"]
+META_ORDER = ["title", "show_roster", "blackout_cn", "updated"]
+DROPPED_META = {"subtitle", "intro"}  # no longer used by the site
 
 
 # --- reading ------------------------------------------------------------------
@@ -132,7 +133,7 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
     lines = [header, ""] if header else []
     keys = [k for k in META_ORDER if k in meta] + [k for k in meta if k not in META_ORDER]
     for k in keys:
-        if not re.fullmatch(r"[a-z_]+", k):
+        if not re.fullmatch(r"[a-z_]+", k) or k in DROPPED_META:
             continue
         v = clean(meta[k])
         if v:

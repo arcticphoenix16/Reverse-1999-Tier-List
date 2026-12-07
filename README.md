@@ -23,7 +23,7 @@ This opens a team editor in your browser. From there you can:
 
 - **Create** a team with **+ New team**. Every team has exactly 4 slots. Click an empty slot, then click characters in the panel on the right; the next empty slot fills automatically. You can also drag characters onto slots.
 - **Add an alternative** by dropping a character onto a filled slot, or by hovering it and clicking **+or**. Alternatives stack under the main character.
-- **Edit** names, notes, tier labels, colors and descriptions in place.
+- **Edit** the page title (the big heading), team names, notes, tier labels, colors and descriptions in place.
 - **Move teams between tiers** by dragging a team's header. Drop it before or after another team, onto any tier, or onto the tier bar that appears at the top while you drag. The page scrolls when you drag near the edge. The arrows and **Move to…** menu do the same without dragging.
 - **Delete** a team with 🗑, or a member with the × that appears on hover.
 - **Undo and redo** with <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>.
@@ -84,7 +84,7 @@ The game has no standalone afflatus icon files. The glyphs live inside a UI spri
 
 The site follows the **CN server**. A character is included once the CN data flags it as released. English names come from Global where an official one exists; otherwise they come from the CN client's English field. Characters that aren't on Global yet get a red **CN** badge.
 
-- **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. Set `blackout_cn: yes` at the top of `tiers.txt`, or tick it in the editor's page settings, to make blacked-out the default.
+- **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. Set `blackout_cn: yes` at the top of `tiers.txt`, or tick the box next to the title in the editor, to make blacked-out the default.
 - **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.
 - Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
 

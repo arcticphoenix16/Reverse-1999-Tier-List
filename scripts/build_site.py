@@ -5,7 +5,6 @@
 Tiers hold TEAMS, not single characters. tiers.txt format:
 
   title: Reverse: 1999 Team Tier List
-  subtitle: Global, Version 3.2
 
   [S | #e8573f | Clears all endgame content]
   Team name: Member, Member, Member / Alternative, Member | optional note
@@ -166,8 +165,6 @@ def main() -> None:
 
     payload = {
         "title": meta.get("title", "Reverse: 1999 Team Tier List"),
-        "subtitle": meta.get("subtitle", ""),
-        "intro": meta.get("intro", ""),
         "updated": meta.get("updated") or dt.date.today().isoformat(),
         "has_alt": bool(site_cfg["alt"]),
         "team_size": TEAM_SIZE,
