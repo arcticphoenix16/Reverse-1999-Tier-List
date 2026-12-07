@@ -62,9 +62,12 @@
   .team { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 10px; max-width: 100%; }
   .team h2 { font: 600 17px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 7px; letter-spacing: .01em; }
   .members { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
-  .slot { display: flex; gap: 4px; align-items: center; }
-  .slot.alts { border: 1px dashed #6b5b47; border-radius: 7px; padding: 3px; }
-  .slot.alts .or { color: var(--ink-dim); font-size: 11px; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid transparent; border-radius: 7px; padding: 3px; }
+  .slot.alts { border: 1px dashed #6b5b47; }
+  .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
+  .tile.alt { width: calc(var(--tile) * .72); height: calc(var(--tile-h) * .72); }
+  .tile.alt .aff-ico { transform: scale(.85); transform-origin: top left; }
+  .empty-tile { width: var(--tile); height: var(--tile-h); border: 1px dashed #4a3f33; border-radius: 6px; }
   .team .note { margin: 7px 0 0; font-size: 12.5px; color: var(--ink-dim); max-width: 46ch; }
 
   .tile { position: relative; width: var(--tile); height: var(--tile-h); border-radius: 6px; overflow: hidden; cursor: pointer;
@@ -202,11 +205,14 @@
       if (tm.name) card.append(el('h2', null, tm.name));
       const members = el('div', 'members');
       const memberTiles = [];
-      for (const slot of tm.slots) {
+      for (let k = 0; k < D.team_size; k++) {
+        const slot = tm.slots[k] || [];
         const s = el('div', 'slot' + (slot.length > 1 ? ' alts' : ''));
+        if (!slot.length) s.append(el('div', 'empty-tile'));
         slot.forEach((id, i) => {
-          if (i) s.append(el('span', 'or', '/'));
-          const tl = tile(id); memberTiles.push(tl); s.append(tl);
+          if (i === 1) s.append(el('span', 'or', 'or'));
+          const tl = tile(id); if (i) tl.classList.add('alt');
+          memberTiles.push(tl); s.append(tl);
         });
         members.append(s);
       }

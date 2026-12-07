@@ -33,6 +33,7 @@ TEMPLATE = ROOT / "scripts" / "template.html"
 SECTION_RE = re.compile(r"^\[(.+)\]$")
 META_RE = re.compile(r"^([a-z_]+)\s*:\s*(.*)$")
 TEAM_NAME_RE = re.compile(r"^([^,/]+?):\s*(.+)$")
+TEAM_SIZE = 4
 DEFAULT_COLORS = ["#e8573f", "#ec8a3a", "#e2b84a", "#8fbf5a", "#4fa3a5", "#6f7fc9", "#8a6fb8", "#8b8590"]
 AFFLATUS_ICON_DIR = SITE_DIR / "assets" / "afflatus"
 
@@ -130,6 +131,13 @@ def main() -> None:
     except ValueError as e:
         die(str(e))
     placed, errors = resolve_tiers(tiers, lookup)
+    names = {c["id"]: c["name"] for c in chars}
+    for tier in tiers:
+        for team in tier["teams"]:
+            if len(team["slots"]) > TEAM_SIZE:
+                desc = team["name"] or ", ".join(" / ".join(names[i] for i in s) for s in team["slots"])
+                errors.append(f"tier {tier['label']}: team '{desc}' has "
+                              f"{len(team['slots'])} slots; teams hold {TEAM_SIZE}. Use 'A / B' for alternatives.")
     if errors:
         print("tiers.txt has problems:\n  " + "\n  ".join(errors), file=sys.stderr)
         sys.exit(1)
@@ -158,6 +166,7 @@ def main() -> None:
         "intro": meta.get("intro", ""),
         "updated": meta.get("updated") or dt.date.today().isoformat(),
         "has_alt": bool(site_cfg["alt"]),
+        "team_size": TEAM_SIZE,
         "afflatus_icons": afflatus_icons,
         "tiers": tiers,
         "roster": roster,

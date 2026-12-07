@@ -21,10 +21,10 @@ py scripts\editor.py
 
 This opens a team editor in your browser. From there you can:
 
-- **Create** a team with **+ New team**. Click **+** on a team, then click characters in the panel on the right; each click adds a slot. You can also drag characters onto a team.
-- **Add an alternative** for a slot by hovering it and clicking **+or**, or by dropping a character onto an existing member.
+- **Create** a team with **+ New team**. Every team has exactly 4 slots. Click an empty slot, then click characters in the panel on the right; the next empty slot fills automatically. You can also drag characters onto slots.
+- **Add an alternative** by dropping a character onto a filled slot, or by hovering it and clicking **+or**. Alternatives stack under the main character.
 - **Edit** names, notes, tier labels, colors and descriptions in place.
-- **Reorder or move** with the arrows, the **Move to…** menu, or by dragging the ⠿ handle onto another team or tier.
+- **Move teams between tiers** by dragging a team's header. Drop it before or after another team, onto any tier, or onto the tier bar that appears at the top while you drag. The page scrolls when you drag near the edge. The arrows and **Move to…** menu do the same without dragging.
 - **Delete** a team with 🗑, or a member with the × that appears on hover.
 - **Undo and redo** with <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>.
 
@@ -37,7 +37,7 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
    [S | #e8573f | Clears all current content]
    Team name: Member, Member, Member / Alternative, Member | optional note
    ```
-   The team name is optional. `A / B` marks a slot either character can fill.
+   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill.
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 

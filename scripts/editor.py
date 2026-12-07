@@ -23,7 +23,7 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from build_site import AFFLATUS_ICON_DIR, make_lookup, parse_tiers, resolve_tiers
+from build_site import AFFLATUS_ICON_DIR, TEAM_SIZE, make_lookup, parse_tiers, resolve_tiers
 from common import (
     ART_MANIFEST_JSON, CHARACTERS_JSON, SITE_DIR, TIERS_TXT, load_art_sources,
     load_json, load_overrides,
@@ -52,6 +52,7 @@ def load_state() -> dict:
         "meta": meta,
         "tiers": tiers,
         "warnings": errors,
+        "team_size": TEAM_SIZE,
         "chars": {
             c["id"]: {
                 "name": c["name"], "stars": c["stars"], "afflatus": c["afflatus"],
@@ -144,6 +145,10 @@ def save_state(payload: dict) -> dict:
     # round-trip check before touching the file
     meta, tiers = parse_tiers(text)
     _p, errors = resolve_tiers(tiers, make_lookup(chars, load_overrides()))
+    for t in tiers:
+        for tm in t["teams"]:
+            if len(tm["slots"]) > TEAM_SIZE:
+                errors.append(f"a team in tier {t['label']} has more than {TEAM_SIZE} characters")
     if errors:
         raise ValueError("; ".join(errors))
     if old:

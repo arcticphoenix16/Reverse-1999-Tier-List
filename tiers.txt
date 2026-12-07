@@ -4,7 +4,7 @@
 #   key: value lines at the top set page info.
 #   [Label | #color | short description]   starts a tier (color/desc optional).
 #   One team per line:
-#       Team name: Member, Member, Member, Member | optional note
+#       Team name: Member, Member, Member, Member | optional note   (max 4 slots)
 #   - The "Team name:" part is optional.
 #   - "A / B" in a slot means either A or B (shown as a dashed group).
 #   - Names are case-insensitive; ids (e.g. 3003) also work. Add other
@@ -24,7 +24,7 @@ Example Team A: Lucy, Aleph, Sotheby / A Knight, Druvis III | Notes about the te
 Example Team B: Lilya, Eagle, Sonetto
 
 [A | #ec8a3a]
-Example Team C: Zima, Yenisei, X | A team can have any number of slots.
+Example Team C: Zima, Yenisei, X | Teams have up to 4 slots; empty ones show as dashed boxes.
 
 [B | #e2b84a]
 Druvis III, Nick Bottom, Sonetto
