@@ -24,7 +24,7 @@ This opens a team editor in your browser. From there you can:
 - **Create** a team with **+ New team**. Every team has exactly 4 slots. Click an empty slot, then click characters in the panel on the right; the next empty slot fills automatically. You can also drag characters onto slots.
 - **Add an alternative** by dropping a character onto a filled slot. Alternatives stack under the main character. To change which one is the main pick, drag one character onto another in the same slot to swap them.
 - **Edit** the page title (the big heading), team names, notes, tier labels, colors and descriptions in place.
-- **Move teams between tiers** by dragging a team's header. Drop it before or after another team, onto any tier, or onto the tier bar that appears at the top while you drag. The page scrolls when you drag near the edge.
+- **Move teams between tiers** by dragging a team's header. Drop it above or below another team, onto any tier, or onto the tier bar that appears at the top while you drag. The page scrolls when you drag near the edge.
 - **Delete** a team with 🗑, or a member with the × that appears on hover.
 - **Undo and redo** with <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd>.
 

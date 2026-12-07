@@ -59,13 +59,18 @@
   .tier-head .swatch { width: 34px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
   .tier-head .label-in { width: 70px; font: 700 18px Georgia, serif; text-align: center; }
   .tier-head .desc-in { flex: 1; min-width: 120px; }
-  .tier-body { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; background: var(--panel); border-left: 6px solid var(--tc, #888); min-height: 70px; }
+  .tier-body { display: flex; flex-direction: column; gap: 10px; padding: 10px; background: var(--panel); border-left: 6px solid var(--tc, #888); min-height: 70px; }
   .tier-body.drop-over { outline: 2px dashed var(--accent); outline-offset: -4px; }
 
-  .team { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px 10px; }
+  /* one team per row: name + characters on the left, note filling the right */
+  .team { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px 10px;
+          display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 14px; }
+  .team > .team-head { grid-column: 1; grid-row: 1; }
+  .team > .members { grid-column: 1; grid-row: 2; }
+  .team > textarea { grid-column: 2; grid-row: 1 / span 2; }
   .team.dragging { opacity: .35; }
-  .team.drop-before::before, .team.drop-after::after { content: ''; position: absolute; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; background: var(--accent); }
-  .team.drop-before::before { left: -8px; } .team.drop-after::after { right: -8px; }
+  .team.drop-before::before, .team.drop-after::after { content: ''; position: absolute; left: 4px; right: 4px; height: 4px; border-radius: 2px; background: var(--accent); }
+  .team.drop-before::before { top: -8px; } .team.drop-after::after { bottom: -8px; }
   .team-head { display: flex; gap: 4px; align-items: center; margin-bottom: 7px; cursor: grab; }
   .team-head .grip { color: var(--ink-dim); padding: 0 4px 0 0; user-select: none; font-size: 16px; }
   .team-head input { flex: 1; min-width: 180px; font: 600 15px Georgia, serif; cursor: text; }
@@ -78,9 +83,11 @@
   .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
   .empty-slot { width: var(--tile); height: var(--tile); border: 1px dashed #6b5b47; border-radius: 6px; background: none; color: var(--ink-dim); font-size: 22px; }
   .empty-slot:hover, .slot.target .empty-slot { border-color: var(--accent); color: var(--accent); }
+  /* while dragging, text fields must not swallow drops (they'd paste the drag text) */
+  body.is-dragging input, body.is-dragging textarea { pointer-events: none; }
   .member.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a66; }
-  .team textarea { width: 100%; margin-top: 8px; min-height: 34px; resize: vertical; font-size: 12.5px; }
-  .new-team { min-width: 160px; border: 1px dashed #6b5b47; border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
+  .team textarea { width: 100%; height: 100%; min-height: 60px; resize: none; font-size: 13px; }
+  .new-team { width: 100%; border: 1px dashed #6b5b47; border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
   .new-team:hover { border-color: var(--accent); color: var(--accent); }
   .add-tier { width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; background: none; color: var(--ink-dim); }
   .add-tier:hover { border-color: var(--accent); color: var(--accent); }
@@ -256,9 +263,9 @@
     }
     scrollRAF = requestAnimationFrame(autoScroll);
   }
-  function dragBegin() { dragY = null; if (!scrollRAF) scrollRAF = requestAnimationFrame(autoScroll); }
+  function dragBegin() { document.body.classList.add('is-dragging'); dragY = null; if (!scrollRAF) scrollRAF = requestAnimationFrame(autoScroll); }
   function dragFinish() {
-    drag = null; dragY = null; cancelAnimationFrame(scrollRAF); scrollRAF = null; $('#dock').hidden = true;
+    document.body.classList.remove('is-dragging'); drag = null; dragY = null; cancelAnimationFrame(scrollRAF); scrollRAF = null; $('#dock').hidden = true;
     document.querySelectorAll('.drop-over, .drop-before, .drop-after, .dragging').forEach((n) => n.classList.remove('drop-over', 'drop-before', 'drop-after', 'dragging'));
   }
   document.addEventListener('dragend', dragFinish);
@@ -337,10 +344,10 @@
     card.addEventListener('dragend', () => { card.draggable = false; });
     // dropping a team onto another team: insert before/after depending on which half the pointer is over
     setDropTarget(card, () => isTeam() && drag.team !== team, (d, e) => {
-      const r = card.getBoundingClientRect(); const after = e.clientX > r.left + r.width / 2;
+      const r = card.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
       moveTeam(d, tier, tier.teams.indexOf(team) + (after ? 1 : 0));
     }, (e) => {
-      const r = card.getBoundingClientRect(); const after = e.clientX > r.left + r.width / 2;
+      const r = card.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
       card.classList.toggle('drop-after', after); card.classList.toggle('drop-before', !after); card.classList.remove('drop-over');
     });
 
