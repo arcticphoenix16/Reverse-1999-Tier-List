@@ -13,7 +13,9 @@
   },
   "kinds": {
     "icon": {
-      "sources": ["{cn}/singlebg/headicon_small/{skin_id}.png"]
+      "sources": [
+        "{cn}/singlebg/headicon_small/{skin_id}.png"
+      ]
     },
     "portrait": {
       "sources": [
@@ -27,15 +29,45 @@
     "alt": "portrait"
   },
   "afflatus_icons": {
-    "_help": "The in-game afflatus glyphs, cropped out of a UI sprite sheet. boxes are [x, y, width, height] in sheet pixels. Delete docs/assets/afflatus/*.png to re-crop.",
-    "sheet": "{cn}/atlas/sactx-2048x2048-ETC2-sp_common-04e02526.png",
+    "_help": "The in-game afflatus glyphs, cropped out of a UI sprite sheet. boxes are [x, y, width, height] in sheet pixels. Delete docs/assets/afflatus/*.png to re-crop. The sheet can also be a URL, e.g. {cn}/atlas/....png",
+    "sheet": "local:art/sheets/card_asset.png",
     "boxes": {
-      "Beast":     [269, 696, 28, 27],
-      "Plant":     [142, 543, 22, 36],
-      "Star":      [387, 782, 43, 50],
-      "Mineral":   [453, 866, 33, 29],
-      "Spirit":    [179, 577, 29, 32],
-      "Intellect": [494, 830, 32, 34]
+      "Beast": [
+        221,
+        724,
+        35,
+        35
+      ],
+      "Plant": [
+        351,
+        799,
+        24,
+        38
+      ],
+      "Star": [
+        259,
+        759,
+        40,
+        42
+      ],
+      "Mineral": [
+        96,
+        629,
+        35,
+        31
+      ],
+      "Spirit": [
+        47,
+        469,
+        37,
+        38
+      ],
+      "Intellect": [
+        305,
+        796,
+        39,
+        36
+      ]
     }
   }
 }
