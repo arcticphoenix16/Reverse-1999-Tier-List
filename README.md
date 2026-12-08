@@ -51,6 +51,42 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
 
 `fetch_data.py` prints any characters that are new since the last run, so you know who still needs a tier. It also lists characters that have just reached Global.
 
+## Source map (exact paths, no searching needed)
+
+Every upstream file the pipeline uses is listed here. The URLs are defined in `scripts/common.py` (data) and `art_sources.json` (art), so change them there and update this table. **Don't browse or search the upstream repos to find things**: if a file you need isn't listed here, add it to this table once you've found it.
+
+### Character data — St-Pavlov-Foundation (raw files, branch `main`)
+
+| What | URL | Fields used |
+|---|---|---|
+| CN characters (primary list; array order = CN release order) | `https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data/main/data/json/character.json` | `id`, `name` (language key), `nameEng`, `rare` (+1 = stars), `career` (afflatus 1–6), `dmgType`, `skinId`, `isOnline` (`"1"` = released), `heroType` (`0` = not a playable unit) |
+| CN skins | `…/re1999-data/main/data/json/skin.json` | `id`, `characterId`, `characterSkinNameEng` |
+| CN banners (debut patch) | `…/re1999-data/main/data/json/summon_pool.json` | `upWeight` (featured ids, `#`/`\|`-separated), patch from `prefabPath` (`version_4_1/…`), `desc` (`§4.1`) or `banner` (`v4a1…`) |
+| CN euphorias | `…/re1999-data/main/data/json/character_destiny.json` | `heroId`, `facetsId` (`#`-separated; E number = facet id % 100) |
+| Global characters / skins / euphorias | same three file names under `https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/json/` | as above; a CN id missing here = CN-only |
+| Global English text (in-game names like "37") | `https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data-global/main/data/configs/language/language_en.json` (~20 MB) | rows `{key, content}`; `key` matches `character.json` `name` |
+| Euphoria patch history | `https://api.github.com/repos/St-Pavlov-Foundation/re1999-data/commits?path=data/json/character_destiny.json&per_page=60`, then `https://raw.githubusercontent.com/St-Pavlov-Foundation/re1999-data/<sha>/data/json/{character_destiny,summon_pool}.json` | only for euphorias not in `data/euphoria_patches.json` yet; results are cached there |
+
+Downloads are cached in `cache/raw/` (gitignored). `python scripts/fetch_data.py --offline` reuses the cache.
+
+### Art — myssal/Reverse-1999-CN-Asset (raw files, branch `master`)
+
+Base: `https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master`
+
+| Kind | Path | Used for |
+|---|---|---|
+| `icon` | `singlebg/headicon_small/{skin_id}.png` | square portrait on every tile |
+| `portrait` | `singlebg/headicon_middle/{skin_id}.png`, fallback `singlebg/headicon_large/{skin_id}.png` | "Tall art" view |
+
+`{skin_id}` is the character's `skinId` from `character.json` (e.g. `300301` = character `3003`, skin 01), or the skin chosen in `data/overrides.json`.
+
+### Local files (in this repo, not downloaded)
+
+| File | What |
+|---|---|
+| `art/sheets/card_asset.png` | UI sprite sheet holding the six afflatus glyphs (a local copy from the game client). Crop boxes are in `art_sources.json` → `afflatus_icons`. |
+| `art/manual/` | Hand-picked art for gaps (e.g. saved from [UTTU](https://uttu.merui.net)), mapped in `data/overrides.json` → `manual_art`. |
+
 ## Choosing which art to pull
 
 `art_sources.json` defines art **kinds**. Each kind is a list of URL templates, tried in order:
@@ -78,7 +114,7 @@ Downloads are cached in `docs/assets/art/`. Re-runs only fetch what's missing. U
 
 ### Afflatus icons
 
-The game has no standalone afflatus icon files. The glyphs live inside a UI sprite sheet. `fetch_art.py` downloads that sheet once and crops the six icons into `docs/assets/afflatus/`, using the `afflatus_icons` boxes in `art_sources.json`. If Pillow is installed, it's used for the crop. Otherwise a built-in pure-Python PNG reader handles it. If the sheet ever changes upstream, update the filename and boxes in `art_sources.json`. Until the icons exist, the site falls back to colored dots.
+The game has no standalone afflatus icon files. The glyphs live inside a UI sprite sheet, kept locally at `art/sheets/card_asset.png`. `fetch_art.py` crops the six icons into `docs/assets/afflatus/`, using the `afflatus_icons` boxes in `art_sources.json`. If Pillow is installed, it's used for the crop. Otherwise a built-in pure-Python PNG reader handles it. If the sheet is ever replaced, update the filename and boxes in `art_sources.json`. Until the icons exist, the site falls back to colored dots.
 
 ## CN first, with a Global spoiler shield
 
