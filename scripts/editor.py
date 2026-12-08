@@ -156,10 +156,12 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
         head = label + (f" | {color}" if color or desc else "") + (f" | {desc}" if desc else "")
         lines += ["", f"[{head}]"]
         for tm in t.get("teams", []):
-            slots = [[ref(i) for i in slot] for slot in tm.get("slots", []) if slot]
+            slots = [[ref(i) for i in slot] for slot in tm.get("slots", [])]
+            while slots and not slots[-1]:  # trailing empty slots needn't be written
+                slots.pop()
             if not slots:
                 continue
-            body = ", ".join(" / ".join(s) for s in slots)
+            body = ", ".join(" / ".join(s) if s else "-" for s in slots)  # "-" keeps an empty slot's position
             name = clean(tm.get("name"), ":,/|")
             note = escape_note(tm.get("note"))  # keeps line breaks as \n
             # a name-less team whose first member looks like "x: y" would be misread; ids avoid that

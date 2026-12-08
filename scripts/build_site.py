@@ -82,9 +82,11 @@ def parse_tiers(text: str):
         m = TEAM_NAME_RE.match(body.strip())
         if m:
             name, body = m.group(1).strip(), m.group(2)
-        slots = [[alt.strip() for alt in slot.split("/") if alt.strip()] for slot in body.split(",")]
-        slots = [s for s in slots if s]
-        if not slots:
+        # "-" (or nothing) between commas is an empty slot, so positions are kept: "Lucy, -, -, Aleph"
+        slots = [[alt.strip() for alt in slot.split("/") if alt.strip() not in ("", "-")] for slot in body.split(",")]
+        while slots and not slots[-1]:
+            slots.pop()
+        if not any(slots):
             raise ValueError(f"tiers.txt line {lineno}: no characters listed")
         tiers[-1]["teams"].append({"name": name, "note": unescape_note(note.strip()), "slots": slots, "line": lineno})
     return meta, tiers
@@ -126,8 +128,7 @@ def resolve_tiers(tiers: list, lookup: dict):
             for slot in team["slots"]:
                 ids = [c["id"] for c in (resolve(n, team["line"]) for n in slot) if c]
                 placed.update(ids)
-                if ids:
-                    slots.append(ids)
+                slots.append(ids)  # may be empty: keeps the slot's position
             team["slots"] = slots
             team.pop("line", None)
     return placed, errors
