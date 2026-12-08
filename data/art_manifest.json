@@ -1,0 +1,558 @@
+{
+  "3003": {
+    "icon": "assets/art/icon/300301.png",
+    "portrait": "assets/art/portrait/300301.png"
+  },
+  "3004": {
+    "icon": "assets/art/icon/300401.png",
+    "portrait": "assets/art/portrait/300401.png"
+  },
+  "3005": {
+    "icon": "assets/art/icon/300501.png",
+    "portrait": "assets/art/portrait/300501.png"
+  },
+  "3006": {
+    "icon": "assets/art/icon/300601.png",
+    "portrait": "assets/art/portrait/300601.png"
+  },
+  "3007": {
+    "icon": "assets/art/icon/300701.png",
+    "portrait": "assets/art/portrait/300701.png"
+  },
+  "3009": {
+    "icon": "assets/art/icon/300901.png",
+    "portrait": "assets/art/portrait/300901.png"
+  },
+  "3010": {
+    "icon": "assets/art/icon/301001.png",
+    "portrait": "assets/art/portrait/301001.png"
+  },
+  "3011": {
+    "icon": "assets/art/icon/301101.png",
+    "portrait": "assets/art/portrait/301101.png"
+  },
+  "3012": {
+    "icon": "assets/art/icon/301201.png",
+    "portrait": "assets/art/portrait/301201.png"
+  },
+  "3013": {
+    "icon": "assets/art/icon/301301.png",
+    "portrait": "assets/art/portrait/301301.png"
+  },
+  "3014": {
+    "icon": "assets/art/icon/301401.png",
+    "portrait": "assets/art/portrait/301401.png"
+  },
+  "3015": {
+    "icon": "assets/art/icon/301501.png",
+    "portrait": "assets/art/portrait/301501.png"
+  },
+  "3016": {
+    "icon": "assets/art/icon/301601.png",
+    "portrait": "assets/art/portrait/301601.png"
+  },
+  "3017": {
+    "icon": "assets/art/icon/301701.png",
+    "portrait": "assets/art/portrait/301701.png"
+  },
+  "3018": {
+    "icon": "assets/art/icon/301801.png",
+    "portrait": "assets/art/portrait/301801.png"
+  },
+  "3020": {
+    "icon": "assets/art/icon/302001.png",
+    "portrait": "assets/art/portrait/302001.png"
+  },
+  "3022": {
+    "icon": "assets/art/icon/302201.png",
+    "portrait": "assets/art/portrait/302201.png"
+  },
+  "3023": {
+    "icon": "assets/art/icon/302301.png",
+    "portrait": "assets/art/portrait/302301.png"
+  },
+  "3024": {
+    "icon": "assets/art/icon/302401.png",
+    "portrait": "assets/art/portrait/302401.png"
+  },
+  "3025": {
+    "icon": "assets/art/icon/302501.png",
+    "portrait": "assets/art/portrait/302501.png"
+  },
+  "3026": {
+    "icon": "assets/art/icon/302601.png",
+    "portrait": "assets/art/portrait/302601.png"
+  },
+  "3027": {
+    "icon": "assets/art/icon/302701.png",
+    "portrait": "assets/art/portrait/302701.png"
+  },
+  "3028": {
+    "icon": "assets/art/icon/302801.png",
+    "portrait": "assets/art/portrait/302801.png"
+  },
+  "3030": {
+    "icon": "assets/art/icon/303001.png",
+    "portrait": "assets/art/portrait/303001.png"
+  },
+  "3031": {
+    "icon": "assets/art/icon/303101.png",
+    "portrait": "assets/art/portrait/303101.png"
+  },
+  "3032": {
+    "icon": "assets/art/icon/303201.png",
+    "portrait": "assets/art/portrait/303201.png"
+  },
+  "3033": {
+    "icon": "assets/art/icon/303301.png",
+    "portrait": "assets/art/portrait/303301.png"
+  },
+  "3034": {
+    "icon": "assets/art/icon/303401.png",
+    "portrait": "assets/art/portrait/303401.png"
+  },
+  "3035": {
+    "icon": "assets/art/icon/303501.png",
+    "portrait": "assets/art/portrait/303501.png"
+  },
+  "3036": {
+    "icon": "assets/art/icon/303601.png",
+    "portrait": "assets/art/portrait/303601.png"
+  },
+  "3037": {
+    "icon": "assets/art/icon/303701.png",
+    "portrait": "assets/art/portrait/303701.png"
+  },
+  "3038": {
+    "icon": "assets/art/icon/303801.png",
+    "portrait": "assets/art/portrait/303801.png"
+  },
+  "3039": {
+    "icon": "assets/art/icon/303901.png",
+    "portrait": "assets/art/portrait/303901.png"
+  },
+  "3040": {
+    "icon": "assets/art/icon/304001.png",
+    "portrait": "assets/art/portrait/304001.png"
+  },
+  "3041": {
+    "icon": "assets/art/icon/304101.png",
+    "portrait": "assets/art/portrait/304101.png"
+  },
+  "3042": {
+    "icon": "assets/art/icon/304201.png",
+    "portrait": "assets/art/portrait/304201.png"
+  },
+  "3043": {
+    "icon": "assets/art/icon/304301.png",
+    "portrait": "assets/art/portrait/304301.png"
+  },
+  "3044": {
+    "icon": "assets/art/icon/304401.png",
+    "portrait": "assets/art/portrait/304401.png"
+  },
+  "3045": {
+    "icon": "assets/art/icon/304501.png",
+    "portrait": "assets/art/portrait/304501.png"
+  },
+  "3046": {
+    "icon": "assets/art/icon/304601.png",
+    "portrait": "assets/art/portrait/304601.png"
+  },
+  "3047": {
+    "icon": "assets/art/icon/304701.png",
+    "portrait": "assets/art/portrait/304701.png"
+  },
+  "3048": {
+    "icon": "assets/art/icon/304801.png",
+    "portrait": "assets/art/portrait/304801.png"
+  },
+  "3049": {
+    "icon": "assets/art/icon/304901.png",
+    "portrait": "assets/art/portrait/304901.png"
+  },
+  "3050": {
+    "icon": "assets/art/icon/305001.png",
+    "portrait": "assets/art/portrait/305001.png"
+  },
+  "3051": {
+    "icon": "assets/art/icon/305101.png",
+    "portrait": "assets/art/portrait/305101.png"
+  },
+  "3052": {
+    "icon": "assets/art/icon/305201.png",
+    "portrait": "assets/art/portrait/305201.png"
+  },
+  "3053": {
+    "icon": "assets/art/icon/305301.png",
+    "portrait": "assets/art/portrait/305301.png"
+  },
+  "3054": {
+    "icon": "assets/art/icon/305401.png",
+    "portrait": "assets/art/portrait/305401.png"
+  },
+  "3055": {
+    "icon": "assets/art/icon/305501.png",
+    "portrait": "assets/art/portrait/305501.png"
+  },
+  "3056": {
+    "icon": "assets/art/icon/305601.png",
+    "portrait": "assets/art/portrait/305601.png"
+  },
+  "3057": {
+    "icon": "assets/art/icon/305701.png",
+    "portrait": "assets/art/portrait/305701.png"
+  },
+  "3058": {
+    "icon": "assets/art/icon/305801.png",
+    "portrait": "assets/art/portrait/305801.png"
+  },
+  "3059": {
+    "icon": "assets/art/icon/305901.png",
+    "portrait": "assets/art/portrait/305901.png"
+  },
+  "3060": {
+    "icon": "assets/art/icon/306001.png",
+    "portrait": "assets/art/portrait/306001.png"
+  },
+  "3061": {
+    "icon": "assets/art/icon/306101.png",
+    "portrait": "assets/art/portrait/306101.png"
+  },
+  "3062": {
+    "icon": "assets/art/icon/306201.png",
+    "portrait": "assets/art/portrait/306201.png"
+  },
+  "3063": {
+    "icon": "assets/art/icon/306301.png",
+    "portrait": "assets/art/portrait/306301.png"
+  },
+  "3064": {
+    "icon": "assets/art/icon/306401.png",
+    "portrait": "assets/art/portrait/306401.png"
+  },
+  "3065": {
+    "icon": "assets/art/icon/306501.png",
+    "portrait": "assets/art/portrait/306501.png"
+  },
+  "3066": {
+    "icon": "assets/art/icon/306601.png",
+    "portrait": "assets/art/portrait/306601.png"
+  },
+  "3070": {
+    "icon": "assets/art/icon/307001.png",
+    "portrait": "assets/art/portrait/307001.png"
+  },
+  "3071": {
+    "icon": "assets/art/icon/307101.png",
+    "portrait": "assets/art/portrait/307101.png"
+  },
+  "3072": {
+    "icon": "assets/art/icon/307201.png",
+    "portrait": "assets/art/portrait/307201.png"
+  },
+  "3073": {
+    "icon": "assets/art/icon/307301.png",
+    "portrait": "assets/art/portrait/307301.png"
+  },
+  "3074": {
+    "icon": "assets/art/icon/307401.png",
+    "portrait": "assets/art/portrait/307401.png"
+  },
+  "3075": {
+    "icon": "assets/art/icon/307501.png",
+    "portrait": "assets/art/portrait/307501.png"
+  },
+  "3076": {
+    "icon": "assets/art/icon/307601.png",
+    "portrait": "assets/art/portrait/307601.png"
+  },
+  "3077": {
+    "icon": "assets/art/icon/307701.png",
+    "portrait": "assets/art/portrait/307701.png"
+  },
+  "3078": {
+    "icon": "assets/art/icon/307801.png",
+    "portrait": "assets/art/portrait/307801.png"
+  },
+  "3079": {
+    "icon": "assets/art/icon/307901.png",
+    "portrait": "assets/art/portrait/307901.png"
+  },
+  "3080": {
+    "icon": "assets/art/icon/308001.png",
+    "portrait": "assets/art/portrait/308001.png"
+  },
+  "3081": {
+    "icon": "assets/art/icon/308101.png",
+    "portrait": "assets/art/portrait/308101.png"
+  },
+  "3082": {
+    "icon": "assets/art/icon/308201.png",
+    "portrait": "assets/art/portrait/308201.png"
+  },
+  "3083": {
+    "icon": "assets/art/icon/308301.png",
+    "portrait": "assets/art/portrait/308301.png"
+  },
+  "3084": {
+    "icon": "assets/art/icon/308401.png",
+    "portrait": "assets/art/portrait/308401.png"
+  },
+  "3086": {
+    "icon": "assets/art/icon/308601.png",
+    "portrait": "assets/art/portrait/308601.png"
+  },
+  "3087": {
+    "icon": "assets/art/icon/308701.png",
+    "portrait": "assets/art/portrait/308701.png"
+  },
+  "3088": {
+    "icon": "assets/art/icon/308801.png",
+    "portrait": "assets/art/portrait/308801.png"
+  },
+  "3091": {
+    "icon": "assets/art/icon/309101.png",
+    "portrait": "assets/art/portrait/309101.png"
+  },
+  "3092": {
+    "icon": "assets/art/icon/309201.png",
+    "portrait": "assets/art/portrait/309201.png"
+  },
+  "3094": {
+    "icon": "assets/art/icon/309401.png",
+    "portrait": "assets/art/portrait/309401.png"
+  },
+  "3095": {
+    "icon": "assets/art/icon/309501.png",
+    "portrait": "assets/art/portrait/309501.png"
+  },
+  "3096": {
+    "icon": "assets/art/icon/309601.png",
+    "portrait": "assets/art/portrait/309601.png"
+  },
+  "3097": {
+    "icon": "assets/art/icon/309701.png",
+    "portrait": "assets/art/portrait/309701.png"
+  },
+  "3098": {
+    "icon": "assets/art/icon/309801.png",
+    "portrait": "assets/art/portrait/309801.png"
+  },
+  "3099": {
+    "icon": "assets/art/icon/309901.png",
+    "portrait": "assets/art/portrait/309901.png"
+  },
+  "3100": {
+    "icon": "assets/art/icon/310001.png",
+    "portrait": "assets/art/portrait/310001.png"
+  },
+  "3101": {
+    "icon": "assets/art/icon/310101.png",
+    "portrait": "assets/art/portrait/310101.png"
+  },
+  "3102": {
+    "icon": "assets/art/icon/310201.png",
+    "portrait": "assets/art/portrait/310201.png"
+  },
+  "3103": {
+    "icon": "assets/art/icon/310301.png",
+    "portrait": "assets/art/portrait/310301.png"
+  },
+  "3104": {
+    "icon": "assets/art/icon/310401.png",
+    "portrait": "assets/art/portrait/310401.png"
+  },
+  "3105": {
+    "icon": "assets/art/icon/310501.png",
+    "portrait": "assets/art/portrait/310501.png"
+  },
+  "3106": {
+    "icon": "assets/art/icon/310601.png",
+    "portrait": "assets/art/portrait/310601.png"
+  },
+  "3107": {
+    "icon": "assets/art/icon/310701.png",
+    "portrait": "assets/art/portrait/310701.png"
+  },
+  "3108": {
+    "icon": "assets/art/icon/310801.png",
+    "portrait": "assets/art/portrait/310801.png"
+  },
+  "3109": {
+    "icon": "assets/art/icon/310901.png",
+    "portrait": "assets/art/portrait/310901.png"
+  },
+  "3110": {
+    "icon": "assets/art/icon/311001.png",
+    "portrait": "assets/art/portrait/311001.png"
+  },
+  "3111": {
+    "icon": "assets/art/icon/311101.png",
+    "portrait": "assets/art/portrait/311101.png"
+  },
+  "3112": {
+    "icon": "assets/art/icon/311201.png",
+    "portrait": "assets/art/portrait/311201.png"
+  },
+  "3113": {
+    "icon": "assets/art/icon/311301.png",
+    "portrait": "assets/art/portrait/311301.png"
+  },
+  "3114": {
+    "icon": "assets/art/icon/311401.png",
+    "portrait": "assets/art/portrait/311401.png"
+  },
+  "3115": {
+    "icon": "assets/art/icon/311501.png",
+    "portrait": "assets/art/portrait/311501.png"
+  },
+  "3116": {
+    "icon": "assets/art/icon/311601.png",
+    "portrait": "assets/art/portrait/311601.png"
+  },
+  "3117": {
+    "icon": "assets/art/icon/311701.png",
+    "portrait": "assets/art/portrait/311701.png"
+  },
+  "3118": {
+    "icon": "assets/art/icon/311801.png",
+    "portrait": "assets/art/portrait/311801.png"
+  },
+  "3120": {
+    "icon": "assets/art/icon/312001.png",
+    "portrait": "assets/art/portrait/312001.png"
+  },
+  "3121": {
+    "icon": "assets/art/icon/312101.png",
+    "portrait": "assets/art/portrait/312101.png"
+  },
+  "3122": {
+    "icon": "assets/art/icon/312201.png",
+    "portrait": "assets/art/portrait/312201.png"
+  },
+  "3123": {
+    "icon": "assets/art/icon/312301.png",
+    "portrait": "assets/art/portrait/312301.png"
+  },
+  "3124": {
+    "icon": "assets/art/icon/312401.png",
+    "portrait": "assets/art/portrait/312401.png"
+  },
+  "3125": {
+    "icon": "assets/art/icon/312501.png",
+    "portrait": "assets/art/portrait/312501.png"
+  },
+  "3126": {
+    "icon": "assets/art/icon/312601.png",
+    "portrait": "assets/art/portrait/312601.png"
+  },
+  "3127": {
+    "icon": "assets/art/icon/312701.png",
+    "portrait": "assets/art/portrait/312701.png"
+  },
+  "3128": {
+    "icon": "assets/art/icon/312801.png",
+    "portrait": "assets/art/portrait/312801.png"
+  },
+  "3132": {
+    "icon": "assets/art/icon/313201.png",
+    "portrait": "assets/art/portrait/313201.png"
+  },
+  "3134": {
+    "icon": "assets/art/icon/313401.png",
+    "portrait": "assets/art/portrait/313401.png"
+  },
+  "3135": {
+    "icon": "assets/art/icon/313501.png",
+    "portrait": "assets/art/portrait/313501.png"
+  },
+  "3136": {
+    "icon": "assets/art/icon/313601.png",
+    "portrait": "assets/art/portrait/313601.png"
+  },
+  "3137": {
+    "icon": "assets/art/icon/313701.png",
+    "portrait": "assets/art/portrait/313701.png"
+  },
+  "3138": {
+    "icon": "assets/art/icon/313801.png",
+    "portrait": "assets/art/portrait/313801.png"
+  },
+  "3139": {
+    "icon": "assets/art/icon/313901.png",
+    "portrait": "assets/art/portrait/313901.png"
+  },
+  "3140": {
+    "icon": "assets/art/icon/314001.png",
+    "portrait": "assets/art/portrait/314001.png"
+  },
+  "3141": {
+    "icon": "assets/art/icon/314101.png",
+    "portrait": "assets/art/portrait/314101.png"
+  },
+  "3142": {
+    "icon": "assets/art/icon/314201.png",
+    "portrait": "assets/art/portrait/314201.png"
+  },
+  "3143": {
+    "icon": "assets/art/icon/314301.png",
+    "portrait": "assets/art/portrait/314301.png"
+  },
+  "3144": {
+    "icon": "assets/art/icon/314401.png",
+    "portrait": "assets/art/portrait/314401.png"
+  },
+  "3145": {
+    "icon": "assets/art/icon/314501.png",
+    "portrait": "assets/art/portrait/314501.png"
+  },
+  "3146": {
+    "icon": "assets/art/icon/314601.png",
+    "portrait": "assets/art/portrait/314601.png"
+  },
+  "3147": {
+    "icon": "assets/art/icon/314701.png",
+    "portrait": "assets/art/portrait/314701.png"
+  },
+  "3149": {
+    "icon": "assets/art/icon/314901.png",
+    "portrait": "assets/art/portrait/314901.png"
+  },
+  "3151": {
+    "icon": "assets/art/icon/315101.png",
+    "portrait": "assets/art/portrait/315101.png"
+  },
+  "3154": {
+    "icon": "assets/art/icon/315401.png",
+    "portrait": "assets/art/portrait/315401.png"
+  },
+  "3155": {
+    "icon": "assets/art/icon/315501.png",
+    "portrait": "assets/art/portrait/315501.png"
+  },
+  "3156": {
+    "icon": "assets/art/icon/315601.png",
+    "portrait": "assets/art/portrait/315601.png"
+  },
+  "3157": {
+    "icon": "assets/art/icon/315701.png",
+    "portrait": "assets/art/portrait/315701.png"
+  },
+  "3158": {
+    "icon": "assets/art/icon/315801.png",
+    "portrait": "assets/art/portrait/315801.png"
+  },
+  "3159": {
+    "icon": "assets/art/icon/315901.png",
+    "portrait": "assets/art/portrait/315901.png"
+  },
+  "3160": {
+    "icon": "assets/art/icon/316001.png",
+    "portrait": "assets/art/portrait/316001.png"
+  },
+  "3163": {
+    "icon": "assets/art/icon/316301.png",
+    "portrait": "assets/art/portrait/316301.png"
+  }
+}

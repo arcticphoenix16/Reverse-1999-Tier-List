@@ -1,0 +1,4800 @@
+[
+  {
+    "id": 3003,
+    "name": "Druvis III",
+    "aliases": [],
+    "name_cn": "槲寄生",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 0,
+    "default_skin": 300301,
+    "skins": [
+      {
+        "id": 300301,
+        "name": "Default"
+      },
+      {
+        "id": 300302,
+        "name": "The Druid"
+      },
+      {
+        "id": 300305,
+        "name": "Lady With Nao'E"
+      },
+      {
+        "id": 300306,
+        "name": "Shrouded in Thorns"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3004,
+    "name": "Lilya",
+    "aliases": [],
+    "name_cn": "红弩箭",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 1,
+    "default_skin": 300401,
+    "skins": [
+      {
+        "id": 300401,
+        "name": "Default"
+      },
+      {
+        "id": 300402,
+        "name": "The Barents Witch"
+      },
+      {
+        "id": 300403,
+        "name": "The Art of Destreza"
+      },
+      {
+        "id": 300404,
+        "name": "Justice Cannot Be Delayed"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3005,
+    "name": "Nick Bottom",
+    "aliases": [],
+    "name_cn": "尼克·波顿",
+    "stars": 4,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 2,
+    "default_skin": 300501,
+    "skins": [
+      {
+        "id": 300501,
+        "name": "Default"
+      },
+      {
+        "id": 300502,
+        "name": "A Midsummer Night's Dream"
+      },
+      {
+        "id": 300503,
+        "name": "\"Bottom's Dream\""
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3006,
+    "name": "Eagle",
+    "aliases": [],
+    "name_cn": "小春雀儿",
+    "stars": 4,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 3,
+    "default_skin": 300601,
+    "skins": [
+      {
+        "id": 300601,
+        "name": "Default"
+      },
+      {
+        "id": 300602,
+        "name": "The Other Path"
+      },
+      {
+        "id": 300603,
+        "name": "Redrum"
+      },
+      {
+        "id": 300604,
+        "name": "Weekend Excursion"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3007,
+    "name": "A Knight",
+    "aliases": [],
+    "name_cn": "未锈铠",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Reality",
+    "order": 4,
+    "default_skin": 300701,
+    "skins": [
+      {
+        "id": 300701,
+        "name": "Default"
+      },
+      {
+        "id": 300702,
+        "name": "Order of St. Gabriel"
+      },
+      {
+        "id": 300703,
+        "name": "Galloping Across the Times"
+      },
+      {
+        "id": 300731,
+        "name": "The Evergreen Soul"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.4",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3009,
+    "name": "Sotheby",
+    "aliases": [],
+    "name_cn": "苏芙比",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 5,
+    "default_skin": 300901,
+    "skins": [
+      {
+        "id": 300901,
+        "name": "Default"
+      },
+      {
+        "id": 300902,
+        "name": "World on the Other Side"
+      },
+      {
+        "id": 300903,
+        "name": "Suspiriorum"
+      },
+      {
+        "id": 300904,
+        "name": "The Red Thread of Fate"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.4",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3010,
+    "name": "X",
+    "aliases": [],
+    "name_cn": "X",
+    "stars": 5,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 6,
+    "default_skin": 301001,
+    "skins": [
+      {
+        "id": 301001,
+        "name": "Default"
+      },
+      {
+        "id": 301002,
+        "name": "Genius of Useless Inventions"
+      },
+      {
+        "id": 301003,
+        "name": "Silent Breath"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3011,
+    "name": "Sweetheart",
+    "aliases": [],
+    "name_cn": "玛丽莲",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 7,
+    "default_skin": 301101,
+    "skins": [
+      {
+        "id": 301101,
+        "name": "Default"
+      },
+      {
+        "id": 301102,
+        "name": "Sweet Nighty Night"
+      },
+      {
+        "id": 301103,
+        "name": "The Preaching of Venus"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3012,
+    "name": "The Fool",
+    "aliases": [],
+    "name_cn": "弄臣",
+    "stars": 3,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 8,
+    "default_skin": 301201,
+    "skins": [
+      {
+        "id": 301201,
+        "name": "Default"
+      },
+      {
+        "id": 301202,
+        "name": "The Shadow Play Master"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3013,
+    "name": "Зима",
+    "aliases": [],
+    "name_cn": "冬",
+    "stars": 4,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 9,
+    "default_skin": 301301,
+    "skins": [
+      {
+        "id": 301301,
+        "name": "Default"
+      },
+      {
+        "id": 301302,
+        "name": "The Loner"
+      },
+      {
+        "id": 301303,
+        "name": "A Day in the Mountain"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3014,
+    "name": "Bunny Bunny",
+    "aliases": [],
+    "name_cn": "芭妮芭妮",
+    "stars": 4,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 10,
+    "default_skin": 301401,
+    "skins": [
+      {
+        "id": 301401,
+        "name": "Default"
+      },
+      {
+        "id": 301402,
+        "name": "Bunny Girl of the Year"
+      },
+      {
+        "id": 301403,
+        "name": "Service Fit for Royalty"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3015,
+    "name": "Pavia",
+    "aliases": [],
+    "name_cn": "狼群",
+    "stars": 4,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 11,
+    "default_skin": 301501,
+    "skins": [
+      {
+        "id": 301501,
+        "name": "Default"
+      },
+      {
+        "id": 301502,
+        "name": "My Dear Good friends"
+      },
+      {
+        "id": 301503,
+        "name": "The Wolf's Leap"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3016,
+    "name": "Baby Blue",
+    "aliases": [],
+    "name_cn": "婴儿蓝",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 12,
+    "default_skin": 301601,
+    "skins": [
+      {
+        "id": 301601,
+        "name": "Default"
+      },
+      {
+        "id": 301602,
+        "name": "The New \"Red Queen\""
+      },
+      {
+        "id": 301603,
+        "name": "On the Sparrow Hills "
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3017,
+    "name": "Charlie",
+    "aliases": [],
+    "name_cn": "夏利",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 13,
+    "default_skin": 301701,
+    "skins": [
+      {
+        "id": 301701,
+        "name": "Default"
+      },
+      {
+        "id": 301702,
+        "name": "The Tyrant in Illusion"
+      },
+      {
+        "id": 301703,
+        "name": "Through Mirrors and Curtains"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3018,
+    "name": "Oliver Fog",
+    "aliases": [],
+    "name_cn": "雾行者",
+    "stars": 4,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 14,
+    "default_skin": 301801,
+    "skins": [
+      {
+        "id": 301801,
+        "name": "Default"
+      },
+      {
+        "id": 301802,
+        "name": "When the Bell Rings"
+      },
+      {
+        "id": 301803,
+        "name": "See You at the Workers' Club"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3020,
+    "name": "Bkornblume",
+    "aliases": [],
+    "name_cn": "柏林以东",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 15,
+    "default_skin": 302001,
+    "skins": [
+      {
+        "id": 302001,
+        "name": "Default"
+      },
+      {
+        "id": 302002,
+        "name": "The Misfit"
+      },
+      {
+        "id": 302003,
+        "name": "Truth of the Dark Red"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3022,
+    "name": "Dikke",
+    "aliases": [],
+    "name_cn": "帕米埃",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 16,
+    "default_skin": 302201,
+    "skins": [
+      {
+        "id": 302201,
+        "name": "Default"
+      },
+      {
+        "id": 302202,
+        "name": "Sword of Hammurabi"
+      },
+      {
+        "id": 302203,
+        "name": "The Pointy End Up"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3023,
+    "name": "Sonetto",
+    "aliases": [],
+    "name_cn": "十四行诗",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 17,
+    "default_skin": 302301,
+    "skins": [
+      {
+        "id": 302301,
+        "name": "Default"
+      },
+      {
+        "id": 302303,
+        "name": "Parade Anthem"
+      },
+      {
+        "id": 302304,
+        "name": "Emotion in Tranquility"
+      },
+      {
+        "id": 302306,
+        "name": "In Praise of Poetry"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3024,
+    "name": "Balloon Party",
+    "aliases": [],
+    "name_cn": "气球派对",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 18,
+    "default_skin": 302401,
+    "skins": [
+      {
+        "id": 302401,
+        "name": "Default"
+      },
+      {
+        "id": 302402,
+        "name": "An Uninvited Guest"
+      },
+      {
+        "id": 302403,
+        "name": "The Folk Song of Silver Butterfly"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3025,
+    "name": "Regulus",
+    "aliases": [],
+    "name_cn": "星锑",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 19,
+    "default_skin": 302501,
+    "skins": [
+      {
+        "id": 302501,
+        "name": "Default"
+      },
+      {
+        "id": 302502,
+        "name": "A Flaring Star"
+      },
+      {
+        "id": 302503,
+        "name": "The Fierce Fan"
+      },
+      {
+        "id": 302504,
+        "name": "Take Off! To the Future"
+      },
+      {
+        "id": 302507,
+        "name": "The Greatest Chord"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3026,
+    "name": "Mondlicht",
+    "aliases": [],
+    "name_cn": "红斗篷",
+    "stars": 4,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 20,
+    "default_skin": 302601,
+    "skins": [
+      {
+        "id": 302601,
+        "name": "Default"
+      },
+      {
+        "id": 302602,
+        "name": "Black Rifle"
+      },
+      {
+        "id": 302603,
+        "name": "Silver Schirm"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3027,
+    "name": "Ms. Radio",
+    "aliases": [],
+    "name_cn": "无线电小姐",
+    "stars": 2,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 21,
+    "default_skin": 302701,
+    "skins": [
+      {
+        "id": 302701,
+        "name": "Default"
+      },
+      {
+        "id": 302702,
+        "name": "Lifeline of the Battlefield"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3028,
+    "name": "APPLe",
+    "aliases": [],
+    "name_cn": "APPLe",
+    "stars": 4,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 22,
+    "default_skin": 302801,
+    "skins": [
+      {
+        "id": 302801,
+        "name": "Default"
+      },
+      {
+        "id": 302802,
+        "name": "Erudite and Juicy"
+      },
+      {
+        "id": 302803,
+        "name": "Echoing to Woodstock"
+      },
+      {
+        "id": 302804,
+        "name": "The Fruit of Wisdom"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3029,
+    "name": "Schneider",
+    "aliases": [],
+    "name_cn": "斯奈德",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 23,
+    "default_skin": 302901,
+    "skins": [
+      {
+        "id": 302901,
+        "name": "Default"
+      },
+      {
+        "id": 302902,
+        "name": "302902"
+      }
+    ],
+    "released": false,
+    "released_global": false,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3030,
+    "name": "La Source",
+    "aliases": [],
+    "name_cn": "拉拉泉",
+    "stars": 3,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 24,
+    "default_skin": 303001,
+    "skins": [
+      {
+        "id": 303001,
+        "name": "Default"
+      },
+      {
+        "id": 303002,
+        "name": "Antinomies"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3031,
+    "name": "Cristallo",
+    "aliases": [],
+    "name_cn": "铅玻璃",
+    "stars": 4,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 25,
+    "default_skin": 303101,
+    "skins": [
+      {
+        "id": 303101,
+        "name": "Default"
+      },
+      {
+        "id": 303102,
+        "name": "Bouquet for the Bold"
+      },
+      {
+        "id": 303103,
+        "name": "A Dream in Stained Glass"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3032,
+    "name": "Centurion",
+    "aliases": [],
+    "name_cn": "百夫长",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 26,
+    "default_skin": 303201,
+    "skins": [
+      {
+        "id": 303201,
+        "name": "Default"
+      },
+      {
+        "id": 303202,
+        "name": "The Great Show"
+      },
+      {
+        "id": 303203,
+        "name": "The Universal Star"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": true,
+        "patch": "4.0"
+      }
+    ]
+  },
+  {
+    "id": 3033,
+    "name": "TTT",
+    "aliases": [],
+    "name_cn": "TTT",
+    "stars": 4,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 27,
+    "default_skin": 303301,
+    "skins": [
+      {
+        "id": 303301,
+        "name": "Default"
+      },
+      {
+        "id": 303302,
+        "name": "The Girl in the Frame"
+      },
+      {
+        "id": 303303,
+        "name": "Saturday Special"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3034,
+    "name": "aliEn T",
+    "aliases": [],
+    "name_cn": "星之眼",
+    "stars": 3,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 28,
+    "default_skin": 303401,
+    "skins": [
+      {
+        "id": 303401,
+        "name": "Default"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3035,
+    "name": "Leilani",
+    "aliases": [],
+    "name_cn": "莉拉妮",
+    "stars": 3,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 29,
+    "default_skin": 303501,
+    "skins": [
+      {
+        "id": 303501,
+        "name": "Default"
+      },
+      {
+        "id": 303502,
+        "name": "The Adventure on The Mountains"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3036,
+    "name": "John Titor",
+    "aliases": [],
+    "name_cn": "约翰·提托",
+    "stars": 3,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 30,
+    "default_skin": 303601,
+    "skins": [
+      {
+        "id": 303601,
+        "name": "Default"
+      },
+      {
+        "id": 303602,
+        "name": "Race to the Finish Line"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3037,
+    "name": "Necrologist",
+    "aliases": [],
+    "name_cn": "讣告人",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 31,
+    "default_skin": 303701,
+    "skins": [
+      {
+        "id": 303701,
+        "name": "Default"
+      },
+      {
+        "id": 303702,
+        "name": "Last Words"
+      },
+      {
+        "id": 303703,
+        "name": "A Voyage with No Return"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3038,
+    "name": "Satsuki",
+    "aliases": [],
+    "name_cn": "五色月",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 32,
+    "default_skin": 303801,
+    "skins": [
+      {
+        "id": 303801,
+        "name": "Default"
+      },
+      {
+        "id": 303802,
+        "name": "Reed Bloom"
+      },
+      {
+        "id": 303803,
+        "name": "Silver Rose"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3039,
+    "name": "An-an Lee",
+    "aliases": [],
+    "name_cn": "泥鯭的士",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 33,
+    "default_skin": 303901,
+    "skins": [
+      {
+        "id": 303901,
+        "name": "Default"
+      },
+      {
+        "id": 303902,
+        "name": "Ghost Predator of HK"
+      },
+      {
+        "id": 303903,
+        "name": "Between Clouds and Pine Trees"
+      },
+      {
+        "id": 303904,
+        "name": "Symbiotic Lee-ly"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3040,
+    "name": "Twins Sleep",
+    "aliases": [],
+    "name_cn": "丽莎&路易斯",
+    "stars": 3,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 34,
+    "default_skin": 304001,
+    "skins": [
+      {
+        "id": 304001,
+        "name": "Default"
+      },
+      {
+        "id": 304002,
+        "name": "The Pawn's Promotional Waltz"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3041,
+    "name": "Matilda",
+    "aliases": [
+      "Matilda Bouanich"
+    ],
+    "name_cn": "玛蒂尔达",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 35,
+    "default_skin": 304101,
+    "skins": [
+      {
+        "id": 304101,
+        "name": "Default"
+      },
+      {
+        "id": 304102,
+        "name": "Élève Hyperdouée"
+      },
+      {
+        "id": 304103,
+        "name": "The Genius's Holiday"
+      },
+      {
+        "id": 304104,
+        "name": "The Great Taste Investigator"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": true,
+        "patch": "4.0"
+      }
+    ]
+  },
+  {
+    "id": 3042,
+    "name": "Rabies",
+    "aliases": [],
+    "name_cn": "爱宠",
+    "stars": 4,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 36,
+    "default_skin": 304201,
+    "skins": [
+      {
+        "id": 304201,
+        "name": "Default"
+      },
+      {
+        "id": 304202,
+        "name": "Catcher in the Rye"
+      },
+      {
+        "id": 304203,
+        "name": "Space Traveler"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3043,
+    "name": "Tennant",
+    "aliases": [],
+    "name_cn": "坦南特",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 37,
+    "default_skin": 304301,
+    "skins": [
+      {
+        "id": 304301,
+        "name": "Default"
+      },
+      {
+        "id": 304302,
+        "name": "Gent Cullinan"
+      },
+      {
+        "id": 304303,
+        "name": "Roaming in Delhi"
+      },
+      {
+        "id": 304304,
+        "name": "Dueling Connoisseurs"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3044,
+    "name": "Ms. Moissan",
+    "aliases": [],
+    "name_cn": "莫桑女士",
+    "stars": 4,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 38,
+    "default_skin": 304401,
+    "skins": [
+      {
+        "id": 304401,
+        "name": "Default"
+      },
+      {
+        "id": 304402,
+        "name": "Another Answer"
+      },
+      {
+        "id": 304403,
+        "name": "Outside the Church"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3045,
+    "name": "Bette",
+    "aliases": [],
+    "name_cn": "贝蒂",
+    "stars": 3,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 39,
+    "default_skin": 304501,
+    "skins": [
+      {
+        "id": 304501,
+        "name": "Default"
+      },
+      {
+        "id": 304504,
+        "name": "A Life in Frames"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3046,
+    "name": "Poltergeist",
+    "aliases": [],
+    "name_cn": "吵闹鬼",
+    "stars": 4,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 40,
+    "default_skin": 304601,
+    "skins": [
+      {
+        "id": 304601,
+        "name": "Default"
+      },
+      {
+        "id": 304602,
+        "name": "Summertime Shyness"
+      },
+      {
+        "id": 304603,
+        "name": "Under a Different Sea"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3047,
+    "name": "Medicine Pocket",
+    "aliases": [],
+    "name_cn": "兔毛手袋",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 41,
+    "default_skin": 304701,
+    "skins": [
+      {
+        "id": 304701,
+        "name": "Default"
+      },
+      {
+        "id": 304702,
+        "name": "Beware of Dog"
+      },
+      {
+        "id": 304703,
+        "name": "The Cosmos Photographer "
+      },
+      {
+        "id": 304704,
+        "name": "Forever Is Too Short"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.3",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3048,
+    "name": "Voyager",
+    "aliases": [],
+    "name_cn": "远旅",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 42,
+    "default_skin": 304801,
+    "skins": [
+      {
+        "id": 304801,
+        "name": "Default"
+      },
+      {
+        "id": 304802,
+        "name": "A Wordless Letter"
+      },
+      {
+        "id": 304803,
+        "name": "New Journey"
+      },
+      {
+        "id": 304804,
+        "name": "Choir of the Stars"
+      },
+      {
+        "id": 304805,
+        "name": "With the Surge of the Cosmic Tide"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3049,
+    "name": "Click",
+    "aliases": [],
+    "name_cn": "喀嚓喀嚓",
+    "stars": 5,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 43,
+    "default_skin": 304901,
+    "skins": [
+      {
+        "id": 304901,
+        "name": "Default"
+      },
+      {
+        "id": 304902,
+        "name": "The Best Angle"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3050,
+    "name": "Darley Clatter",
+    "aliases": [],
+    "name_cn": "哒哒达利",
+    "stars": 3,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 44,
+    "default_skin": 305001,
+    "skins": [
+      {
+        "id": 305001,
+        "name": "Default"
+      },
+      {
+        "id": 305002,
+        "name": "Elegant Dance Steps"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3051,
+    "name": "Eternity",
+    "aliases": [],
+    "name_cn": "温妮弗雷德",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 45,
+    "default_skin": 305101,
+    "skins": [
+      {
+        "id": 305101,
+        "name": "Default"
+      },
+      {
+        "id": 305102,
+        "name": "Lady of the Evernight"
+      },
+      {
+        "id": 305103,
+        "name": "A Visit to the Arctic"
+      },
+      {
+        "id": 305104,
+        "name": "The Golden Nurturer"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3052,
+    "name": "Ms. NewBabel",
+    "aliases": [],
+    "name_cn": "新巴别塔",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 46,
+    "default_skin": 305201,
+    "skins": [
+      {
+        "id": 305201,
+        "name": "Default"
+      },
+      {
+        "id": 305202,
+        "name": "Creator of the New Era"
+      },
+      {
+        "id": 305203,
+        "name": "Raise the Bid"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3053,
+    "name": "Tooth Fairy",
+    "aliases": [],
+    "name_cn": "牙仙",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 47,
+    "default_skin": 305301,
+    "skins": [
+      {
+        "id": 305301,
+        "name": "Default"
+      },
+      {
+        "id": 305302,
+        "name": "Sweet Dream"
+      },
+      {
+        "id": 305303,
+        "name": "Bagel"
+      },
+      {
+        "id": 305304,
+        "name": "Fairies Dancing at Dawn"
+      },
+      {
+        "id": 305305,
+        "name": "The Woven Legend"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3054,
+    "name": "ONiON",
+    "aliases": [],
+    "name_cn": "洋葱头",
+    "stars": 3,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 48,
+    "default_skin": 305401,
+    "skins": [
+      {
+        "id": 305401,
+        "name": "Default"
+      },
+      {
+        "id": 305403,
+        "name": "Front Page Exclusive"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3055,
+    "name": "Sputnik",
+    "aliases": [],
+    "name_cn": "斯普特尼克",
+    "stars": 3,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 49,
+    "default_skin": 305501,
+    "skins": [
+      {
+        "id": 305501,
+        "name": "Default"
+      },
+      {
+        "id": 305502,
+        "name": "Eek, Eek!"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3056,
+    "name": "Jessica",
+    "aliases": [
+      "Changeling"
+    ],
+    "name_cn": "洁西卡",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 50,
+    "default_skin": 305601,
+    "skins": [
+      {
+        "id": 305601,
+        "name": "Default"
+      },
+      {
+        "id": 305602,
+        "name": "Hide and Seek"
+      },
+      {
+        "id": 305603,
+        "name": "Voyage from your Bed"
+      },
+      {
+        "id": 305604,
+        "name": "The Sound of Paradise"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3057,
+    "name": "Mesmer Jr.",
+    "aliases": [],
+    "name_cn": "小梅斯梅尔",
+    "stars": 4,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 51,
+    "default_skin": 305701,
+    "skins": [
+      {
+        "id": 305701,
+        "name": "Default"
+      },
+      {
+        "id": 305702,
+        "name": "The Instrumentalist & Rationalist"
+      },
+      {
+        "id": 305703,
+        "name": "A Day to Rest"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3058,
+    "name": "Erick",
+    "aliases": [],
+    "name_cn": "埃里克",
+    "stars": 4,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 52,
+    "default_skin": 305801,
+    "skins": [
+      {
+        "id": 305801,
+        "name": "Default"
+      },
+      {
+        "id": 305802,
+        "name": "The Great Jarl Erick"
+      },
+      {
+        "id": 305803,
+        "name": "Oaths and Bonuses"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3059,
+    "name": "Door",
+    "aliases": [],
+    "name_cn": "门",
+    "stars": 2,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 53,
+    "default_skin": 305901,
+    "skins": [
+      {
+        "id": 305901,
+        "name": "Default"
+      },
+      {
+        "id": 305903,
+        "name": "Reflection of the Self"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3060,
+    "name": "Blonney",
+    "aliases": [],
+    "name_cn": "金蜜儿",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 54,
+    "default_skin": 306001,
+    "skins": [
+      {
+        "id": 306001,
+        "name": "Default"
+      },
+      {
+        "id": 306002,
+        "name": "P-P-Pink Lady"
+      },
+      {
+        "id": 306003,
+        "name": "The Giallo Grind"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3061,
+    "name": "Horropedia",
+    "aliases": [],
+    "name_cn": "恐怖通",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 55,
+    "default_skin": 306101,
+    "skins": [
+      {
+        "id": 306101,
+        "name": "Default"
+      },
+      {
+        "id": 306102,
+        "name": "Scarysm"
+      },
+      {
+        "id": 306103,
+        "name": "A Daoist's Madness"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3062,
+    "name": "Melania",
+    "aliases": [],
+    "name_cn": "梅兰妮",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 56,
+    "default_skin": 306201,
+    "skins": [
+      {
+        "id": 306201,
+        "name": "Default"
+      },
+      {
+        "id": 306202,
+        "name": "The Ramirez Style"
+      },
+      {
+        "id": 306203,
+        "name": "A Peaceful Night"
+      },
+      {
+        "id": 306204,
+        "name": "Red and White"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3063,
+    "name": "Pickles",
+    "aliases": [],
+    "name_cn": "皮克勒斯",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 57,
+    "default_skin": 306301,
+    "skins": [
+      {
+        "id": 306301,
+        "name": "Default"
+      },
+      {
+        "id": 306302,
+        "name": "An Indigo Fluff"
+      },
+      {
+        "id": 306303,
+        "name": "The Young Dog and The Sea"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3064,
+    "name": "Diggers",
+    "aliases": [],
+    "name_cn": "挖掘艺术",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 58,
+    "default_skin": 306401,
+    "skins": [
+      {
+        "id": 306401,
+        "name": "Default"
+      },
+      {
+        "id": 306402,
+        "name": "The Digger of Art"
+      },
+      {
+        "id": 306403,
+        "name": "Another Assumption"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3065,
+    "name": "Marcus",
+    "aliases": [],
+    "name_cn": "马库斯",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 72,
+    "default_skin": 306501,
+    "skins": [
+      {
+        "id": 306501,
+        "name": "Default"
+      },
+      {
+        "id": 306502,
+        "name": "A Returning Wind"
+      },
+      {
+        "id": 306503,
+        "name": "On the White Sand"
+      },
+      {
+        "id": 306504,
+        "name": "To the Gates of the Underworld"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.7",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3066,
+    "name": "37",
+    "aliases": [
+      "Thirty-seven"
+    ],
+    "name_cn": "37",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 63,
+    "default_skin": 306601,
+    "skins": [
+      {
+        "id": 306601,
+        "name": "Default"
+      },
+      {
+        "id": 306602,
+        "name": "A Prime Number"
+      },
+      {
+        "id": 306603,
+        "name": "Happy Bird Catcher"
+      },
+      {
+        "id": 306604,
+        "name": "Down in the Grotto"
+      },
+      {
+        "id": 306605,
+        "name": "A Gift of Nourishment"
+      },
+      {
+        "id": 30660001,
+        "name": "Portrait of the Past"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.4",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": true,
+        "patch": "4.0"
+      }
+    ]
+  },
+  {
+    "id": 3070,
+    "name": "Kaalaa Baunaa",
+    "aliases": [
+      "Black Dwarf"
+    ],
+    "name_cn": "伽菈波那",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 60,
+    "default_skin": 307001,
+    "skins": [
+      {
+        "id": 307001,
+        "name": "Default"
+      },
+      {
+        "id": 307002,
+        "name": "The Star Reader"
+      },
+      {
+        "id": 307003,
+        "name": "Swing, Rise, Suspend"
+      },
+      {
+        "id": 307004,
+        "name": "Till the Sun Falls"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.3",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3071,
+    "name": "Kanjira",
+    "aliases": [],
+    "name_cn": "坎吉拉",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 61,
+    "default_skin": 307101,
+    "skins": [
+      {
+        "id": 307101,
+        "name": "Default"
+      },
+      {
+        "id": 307102,
+        "name": "Tambourine"
+      },
+      {
+        "id": 307103,
+        "name": "The Night Visitor"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.3",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3072,
+    "name": "Shamane",
+    "aliases": [],
+    "name_cn": "鬃毛沙砾",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 62,
+    "default_skin": 307201,
+    "skins": [
+      {
+        "id": 307201,
+        "name": "Default"
+      },
+      {
+        "id": 307202,
+        "name": "South of the Mountain"
+      },
+      {
+        "id": 307203,
+        "name": "Beneath the Jungle Canopy"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.3",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": true,
+        "patch": "4.1"
+      }
+    ]
+  },
+  {
+    "id": 3073,
+    "name": "Spathodea",
+    "aliases": [],
+    "name_cn": "可燃点",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 65,
+    "default_skin": 307301,
+    "skins": [
+      {
+        "id": 307301,
+        "name": "Default"
+      },
+      {
+        "id": 307302,
+        "name": "Sparrow, Hummingbird, Flower"
+      },
+      {
+        "id": 307303,
+        "name": "Onwards, To Victory!"
+      },
+      {
+        "id": 307304,
+        "name": "Fire Lotus"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.5",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3074,
+    "name": "Ezra",
+    "aliases": [
+      "Ezra Theodore"
+    ],
+    "name_cn": "爱兹拉",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 66,
+    "default_skin": 307401,
+    "skins": [
+      {
+        "id": 307401,
+        "name": "Default"
+      },
+      {
+        "id": 307402,
+        "name": "Enlightened by Mushrooms"
+      },
+      {
+        "id": 307403,
+        "name": "Yee-Haw!"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.5",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      },
+      {
+        "e": 2,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3075,
+    "name": "Desert Flannel",
+    "aliases": [],
+    "name_cn": "沙丝绒",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 67,
+    "default_skin": 307501,
+    "skins": [
+      {
+        "id": 307501,
+        "name": "Default"
+      },
+      {
+        "id": 307502,
+        "name": "Red Desert Special Offer"
+      },
+      {
+        "id": 307503,
+        "name": "Call of the Wild"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.5",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3076,
+    "name": "Ulu",
+    "aliases": [],
+    "name_cn": "和平乌鲁",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 68,
+    "default_skin": 307601,
+    "skins": [
+      {
+        "id": 307601,
+        "name": "Default"
+      },
+      {
+        "id": 307602,
+        "name": "Flammy's Dream"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.5",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3077,
+    "name": "Windsong",
+    "aliases": [],
+    "name_cn": "北方哨歌",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 74,
+    "default_skin": 307701,
+    "skins": [
+      {
+        "id": 307701,
+        "name": "Default"
+      },
+      {
+        "id": 307702,
+        "name": "Measuring the World"
+      },
+      {
+        "id": 307703,
+        "name": "Records from the Jade Hunt"
+      },
+      {
+        "id": 307704,
+        "name": "The Nightmare's Trespasser"
+      },
+      {
+        "id": 307705,
+        "name": "Silver Isoheight"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.8",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3078,
+    "name": "Avgust",
+    "aliases": [
+      "Авксивий"
+    ],
+    "name_cn": "阿夫西维",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 75,
+    "default_skin": 307801,
+    "skins": [
+      {
+        "id": 307801,
+        "name": "Default"
+      },
+      {
+        "id": 307802,
+        "name": "His Own Corner on the Square"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.8",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3079,
+    "name": "6",
+    "aliases": [
+      "Six"
+    ],
+    "name_cn": "6",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 64,
+    "default_skin": 307901,
+    "skins": [
+      {
+        "id": 307901,
+        "name": "Default"
+      },
+      {
+        "id": 307902,
+        "name": "The Perfect Number"
+      },
+      {
+        "id": 307903,
+        "name": "Time and Location"
+      },
+      {
+        "id": 307904,
+        "name": "By the Razed Polis"
+      },
+      {
+        "id": 307905,
+        "name": "A Hymn to Seclusion"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.4",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3080,
+    "name": "Kakania",
+    "aliases": [],
+    "name_cn": "卡卡尼亚",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 79,
+    "default_skin": 308001,
+    "skins": [
+      {
+        "id": 308001,
+        "name": "Default"
+      },
+      {
+        "id": 308002,
+        "name": "Reflections within Reflections"
+      },
+      {
+        "id": 308003,
+        "name": "Seminars on Serenity"
+      },
+      {
+        "id": 308004,
+        "name": "Guardian of the Broken"
+      },
+      {
+        "id": 308005,
+        "name": "The Gourmet Counselor"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.9",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3081,
+    "name": "Isolde",
+    "aliases": [],
+    "name_cn": "伊索尔德",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Reality",
+    "order": 73,
+    "default_skin": 308101,
+    "skins": [
+      {
+        "id": 308101,
+        "name": "Default"
+      },
+      {
+        "id": 308102,
+        "name": "Polyphony"
+      },
+      {
+        "id": 308103,
+        "name": "And All That Jazz"
+      },
+      {
+        "id": 308104,
+        "name": "The Last Fluttering Beat"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.7",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3082,
+    "name": "Yenisei",
+    "aliases": [
+      "Енисей"
+    ],
+    "name_cn": "小叶尼塞",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 69,
+    "default_skin": 308201,
+    "skins": [
+      {
+        "id": 308201,
+        "name": "Default"
+      },
+      {
+        "id": 308202,
+        "name": "In the Same River"
+      },
+      {
+        "id": 308203,
+        "name": "Around the Riverbend"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.6",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3083,
+    "name": "Jiu Niangzi",
+    "aliases": [],
+    "name_cn": "曲娘",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 70,
+    "default_skin": 308301,
+    "skins": [
+      {
+        "id": 308301,
+        "name": "Default"
+      },
+      {
+        "id": 308302,
+        "name": "Let There Be Way Out"
+      },
+      {
+        "id": 308303,
+        "name": "Blossom Spring Fairy"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.6",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3084,
+    "name": "Getian",
+    "aliases": [],
+    "name_cn": "葛天",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 71,
+    "default_skin": 308401,
+    "skins": [
+      {
+        "id": 308401,
+        "name": "Default"
+      },
+      {
+        "id": 308402,
+        "name": "The Breeze of Ease"
+      },
+      {
+        "id": 308404,
+        "name": "Herald of Horus"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.6",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3086,
+    "name": "Lucy",
+    "aliases": [],
+    "name_cn": "露西",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 77,
+    "default_skin": 308601,
+    "skins": [
+      {
+        "id": 308601,
+        "name": "Default"
+      },
+      {
+        "id": 308602,
+        "name": "A Robot Is Born"
+      },
+      {
+        "id": 308603,
+        "name": "The Queen's Game"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.9",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3087,
+    "name": "Vila",
+    "aliases": [
+      "Вила"
+    ],
+    "name_cn": "维拉",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 76,
+    "default_skin": 308701,
+    "skins": [
+      {
+        "id": 308701,
+        "name": "Default"
+      },
+      {
+        "id": 308702,
+        "name": "Towards the Ideal Life"
+      },
+      {
+        "id": 308703,
+        "name": "By the Painted City"
+      },
+      {
+        "id": 308704,
+        "name": "Daughter of the Wine-Dark Sea"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.8",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3088,
+    "name": "Semmelweis",
+    "aliases": [],
+    "name_cn": "塞梅尔维斯",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 78,
+    "default_skin": 308801,
+    "skins": [
+      {
+        "id": 308801,
+        "name": "Default"
+      },
+      {
+        "id": 308802,
+        "name": "The Mirror"
+      },
+      {
+        "id": 308803,
+        "name": "A Knock on the Door"
+      },
+      {
+        "id": 308804,
+        "name": "The Wax and Wane of the Heart"
+      },
+      {
+        "id": 30880001,
+        "name": "Portrait of the Past"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.9",
+    "patch_inferred": true,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3091,
+    "name": "Lorelei",
+    "aliases": [],
+    "name_cn": "罗蕾莱",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 80,
+    "default_skin": 309101,
+    "skins": [
+      {
+        "id": 309101,
+        "name": "Default"
+      },
+      {
+        "id": 309102,
+        "name": "Time to Pray"
+      },
+      {
+        "id": 309103,
+        "name": "Song of the Skeletal Reefs"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "1.9",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3092,
+    "name": "Igor",
+    "aliases": [],
+    "name_cn": "伊戈尔",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 118,
+    "default_skin": 309201,
+    "skins": [
+      {
+        "id": 309201,
+        "name": "Default"
+      },
+      {
+        "id": 309202,
+        "name": "Where the Banner Points"
+      },
+      {
+        "id": 309203,
+        "name": "Returning Nevermore"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.3",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3094,
+    "name": "J",
+    "aliases": [
+      "Joe"
+    ],
+    "name_cn": "J",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 81,
+    "default_skin": 309401,
+    "skins": [
+      {
+        "id": 309401,
+        "name": "Default"
+      },
+      {
+        "id": 309402,
+        "name": "Top Speed Rider"
+      },
+      {
+        "id": 309403,
+        "name": "The Lone Wolf's Howl"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.0",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3095,
+    "name": "Mercuria",
+    "aliases": [],
+    "name_cn": "环状水星",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 82,
+    "default_skin": 309501,
+    "skins": [
+      {
+        "id": 309501,
+        "name": "Default"
+      },
+      {
+        "id": 309502,
+        "name": "The Universe Holds Its Breath"
+      },
+      {
+        "id": 309503,
+        "name": "Midnight Mistmancer"
+      },
+      {
+        "id": 309504,
+        "name": "The Nightmare's Carol"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.0",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3096,
+    "name": "Pioneer",
+    "aliases": [],
+    "name_cn": "先驱者",
+    "stars": 3,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 83,
+    "default_skin": 309601,
+    "skins": [
+      {
+        "id": 309601,
+        "name": "Default"
+      },
+      {
+        "id": 309602,
+        "name": "Idol Fascinations"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.0",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3097,
+    "name": "Argus",
+    "aliases": [],
+    "name_cn": "阿尔古斯",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 84,
+    "default_skin": 309701,
+    "skins": [
+      {
+        "id": 309701,
+        "name": "Default"
+      },
+      {
+        "id": 309702,
+        "name": "All Seeing Light"
+      },
+      {
+        "id": 309703,
+        "name": "Starbound Bounty Hunter"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3098,
+    "name": "Tuesday",
+    "aliases": [],
+    "name_cn": "蓝手帕",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 85,
+    "default_skin": 309801,
+    "skins": [
+      {
+        "id": 309801,
+        "name": "Default"
+      },
+      {
+        "id": 309802,
+        "name": "Miss Horror"
+      },
+      {
+        "id": 309803,
+        "name": "Story of the Jade Vase"
+      },
+      {
+        "id": 309804,
+        "name": "Cold Cradle"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.1",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3099,
+    "name": "Barbara",
+    "aliases": [],
+    "name_cn": "数羊羔",
+    "stars": 5,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 86,
+    "default_skin": 309901,
+    "skins": [
+      {
+        "id": 309901,
+        "name": "Default"
+      },
+      {
+        "id": 309902,
+        "name": "A Meadow in Her Dreams"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3100,
+    "name": "Anjo Nala",
+    "aliases": [],
+    "name_cn": "天使娜娜",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 87,
+    "default_skin": 310001,
+    "skins": [
+      {
+        "id": 310001,
+        "name": "Default"
+      },
+      {
+        "id": 310002,
+        "name": "Carefree Days"
+      },
+      {
+        "id": 310003,
+        "name": "Forbidden Fruit"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3101,
+    "name": "White Rum",
+    "aliases": [],
+    "name_cn": "白朗姆",
+    "stars": 4,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 88,
+    "default_skin": 310101,
+    "skins": [
+      {
+        "id": 310101,
+        "name": "Default"
+      },
+      {
+        "id": 310102,
+        "name": "Big World in a Small Bottle"
+      },
+      {
+        "id": 310103,
+        "name": "Sailing Around the World"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3102,
+    "name": "Lopera",
+    "aliases": [],
+    "name_cn": "洛佩拉",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 89,
+    "default_skin": 310201,
+    "skins": [
+      {
+        "id": 310201,
+        "name": "Default"
+      },
+      {
+        "id": 310202,
+        "name": "The Wayward Soul Returns"
+      },
+      {
+        "id": 310203,
+        "name": "Friend of the Splintercat"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3103,
+    "name": "Mr. Duncan",
+    "aliases": [],
+    "name_cn": "邓肯先生",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 90,
+    "default_skin": 310301,
+    "skins": [
+      {
+        "id": 310301,
+        "name": "Default"
+      },
+      {
+        "id": 310302,
+        "name": "The Favela Inventor"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3104,
+    "name": "Willow",
+    "aliases": [],
+    "name_cn": "笃笃骨",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 91,
+    "default_skin": 310401,
+    "skins": [
+      {
+        "id": 310401,
+        "name": "Default"
+      },
+      {
+        "id": 310402,
+        "name": "Lone Dancer"
+      },
+      {
+        "id": 310403,
+        "name": "The Last Portent"
+      },
+      {
+        "id": 310404,
+        "name": "Reborn and Restored"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.3",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3105,
+    "name": "Flutterpage",
+    "aliases": [],
+    "name_cn": "纸信圈儿",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 92,
+    "default_skin": 310501,
+    "skins": [
+      {
+        "id": 310501,
+        "name": "Default"
+      },
+      {
+        "id": 310502,
+        "name": "Chirpy Morning Ringer"
+      },
+      {
+        "id": 310503,
+        "name": "Gently Comes the Thawing Breeze"
+      },
+      {
+        "id": 310504,
+        "name": "Atomic Alarm"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.3",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3106,
+    "name": "Brimley",
+    "aliases": [],
+    "name_cn": "宽檐帽",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 93,
+    "default_skin": 310601,
+    "skins": [
+      {
+        "id": 310601,
+        "name": "Default"
+      },
+      {
+        "id": 310602,
+        "name": "Sunset Sartor"
+      },
+      {
+        "id": 310604,
+        "name": "THOUGHT Ranger"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.3",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3107,
+    "name": "Ulrich",
+    "aliases": [],
+    "name_cn": "乌尔里希",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 104,
+    "default_skin": 310701,
+    "skins": [
+      {
+        "id": 310701,
+        "name": "Default"
+      },
+      {
+        "id": 310702,
+        "name": "Universe in the Tank"
+      },
+      {
+        "id": 310703,
+        "name": "A Glimpse of the Cosmos"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": true,
+        "patch": "4.1"
+      }
+    ]
+  },
+  {
+    "id": 3108,
+    "name": "Barcarola",
+    "aliases": [],
+    "name_cn": "芭卡洛儿",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 94,
+    "default_skin": 310801,
+    "skins": [
+      {
+        "id": 310801,
+        "name": "Default"
+      },
+      {
+        "id": 310802,
+        "name": "As the Sea Breeze Leads"
+      },
+      {
+        "id": 310803,
+        "name": "Asteroid Allegro"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.4",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3109,
+    "name": "Fatutu",
+    "aliases": [],
+    "name_cn": "图图石子",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 95,
+    "default_skin": 310901,
+    "skins": [
+      {
+        "id": 310901,
+        "name": "Default"
+      },
+      {
+        "id": 310902,
+        "name": "Fading Ripples"
+      },
+      {
+        "id": 310903,
+        "name": "Casa of the Curved Lines"
+      },
+      {
+        "id": 310905,
+        "name": "Fragments of An Old Dream"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.4",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3110,
+    "name": "Liang Yue",
+    "aliases": [
+      "Liang"
+    ],
+    "name_cn": "梁月",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 96,
+    "default_skin": 311001,
+    "skins": [
+      {
+        "id": 311001,
+        "name": "Default"
+      },
+      {
+        "id": 311002,
+        "name": "Above the Green Tiles"
+      },
+      {
+        "id": 311003,
+        "name": "The Moon's Reflection"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.5",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3111,
+    "name": "Noire",
+    "aliases": [],
+    "name_cn": "菲林士多",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 97,
+    "default_skin": 311101,
+    "skins": [
+      {
+        "id": 311101,
+        "name": "Default"
+      },
+      {
+        "id": 311102,
+        "name": "On the Red Carpet"
+      },
+      {
+        "id": 311103,
+        "name": "The Trapped Trapmaster"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.5",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3112,
+    "name": "Loggerhead",
+    "aliases": [],
+    "name_cn": "空脑袋",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 98,
+    "default_skin": 311201,
+    "skins": [
+      {
+        "id": 311201,
+        "name": "Default"
+      },
+      {
+        "id": 311202,
+        "name": "A Moment of Leisure"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.5",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3113,
+    "name": "Aleph",
+    "aliases": [],
+    "name_cn": "阿莱夫",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 100,
+    "default_skin": 311301,
+    "skins": [
+      {
+        "id": 311301,
+        "name": "Default"
+      },
+      {
+        "id": 311302,
+        "name": "Infinitude"
+      },
+      {
+        "id": 311303,
+        "name": "A Feast of Imagery"
+      },
+      {
+        "id": 311304,
+        "name": "In His Palace"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.6",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3114,
+    "name": "Recoleta",
+    "aliases": [],
+    "name_cn": "虚构集",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 99,
+    "default_skin": 311401,
+    "skins": [
+      {
+        "id": 311401,
+        "name": "Default"
+      },
+      {
+        "id": 311402,
+        "name": "Foreword"
+      },
+      {
+        "id": 311403,
+        "name": "The Knight of La Mancha"
+      },
+      {
+        "id": 311404,
+        "name": "The Weight of Words"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.6",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3115,
+    "name": "Buddy Fairchild",
+    "aliases": [],
+    "name_cn": "嚼嚼松果",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 105,
+    "default_skin": 311501,
+    "skins": [
+      {
+        "id": 311501,
+        "name": "Default"
+      },
+      {
+        "id": 311502,
+        "name": "A Ceremony Among Friends"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.2",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3116,
+    "name": "Hissabeth",
+    "aliases": [],
+    "name_cn": "冷周六",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 101,
+    "default_skin": 311601,
+    "skins": [
+      {
+        "id": 311601,
+        "name": "Default"
+      },
+      {
+        "id": 311602,
+        "name": "Digital Jungle"
+      },
+      {
+        "id": 311603,
+        "name": "Serpentine Primavera"
+      },
+      {
+        "id": 311604,
+        "name": "Verses to Heaven"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.7",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3117,
+    "name": "Kiperina",
+    "aliases": [],
+    "name_cn": "库珀花环",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 102,
+    "default_skin": 311701,
+    "skins": [
+      {
+        "id": 311701,
+        "name": "Default"
+      },
+      {
+        "id": 311702,
+        "name": "A Box of Marbles"
+      },
+      {
+        "id": 311703,
+        "name": "The Universe in the Rook's Shell"
+      },
+      {
+        "id": 311704,
+        "name": "A Utopia in Painted Glass"
+      },
+      {
+        "id": 311705,
+        "name": "Star Shepherdess"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.7",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3118,
+    "name": "Name Day",
+    "aliases": [],
+    "name_cn": "命名日",
+    "stars": 5,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 103,
+    "default_skin": 311801,
+    "skins": [
+      {
+        "id": 311801,
+        "name": "Default"
+      },
+      {
+        "id": 311802,
+        "name": "Before the Light Fades"
+      },
+      {
+        "id": 311803,
+        "name": "The Deathless Quiet"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.7",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3120,
+    "name": "Nautika",
+    "aliases": [],
+    "name_cn": "诺谛卡",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Reality",
+    "order": 106,
+    "default_skin": 312001,
+    "skins": [
+      {
+        "id": 312001,
+        "name": "Default"
+      },
+      {
+        "id": 312002,
+        "name": "Behind the \"Unknown\""
+      },
+      {
+        "id": 312003,
+        "name": "From Darkness, Light"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.8",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3121,
+    "name": "Moldir",
+    "aliases": [],
+    "name_cn": "莫莉德尔",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 107,
+    "default_skin": 312101,
+    "skins": [
+      {
+        "id": 312101,
+        "name": "Default"
+      },
+      {
+        "id": 312102,
+        "name": "Things Never Forgotten"
+      },
+      {
+        "id": 312103,
+        "name": "Idyll of the Luberon"
+      },
+      {
+        "id": 312104,
+        "name": "Repose Amidst the Roses"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.8",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": false,
+        "patch": null
+      }
+    ]
+  },
+  {
+    "id": 3122,
+    "name": "Alexios",
+    "aliases": [],
+    "name_cn": "阿利克西欧斯",
+    "stars": 5,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 110,
+    "default_skin": 312201,
+    "skins": [
+      {
+        "id": 312201,
+        "name": "Default"
+      },
+      {
+        "id": 312202,
+        "name": "Second Conquest"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.0",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3123,
+    "name": "Ezio Auditore",
+    "aliases": [],
+    "name_cn": "艾吉奥·奥迪托雷",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 111,
+    "default_skin": 312301,
+    "skins": [
+      {
+        "id": 312301,
+        "name": "Default"
+      },
+      {
+        "id": 312302,
+        "name": "Leap of Faith"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.9",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3124,
+    "name": "Kassandra",
+    "aliases": [],
+    "name_cn": "卡珊德拉",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 112,
+    "default_skin": 312401,
+    "skins": [
+      {
+        "id": 312401,
+        "name": "Default"
+      },
+      {
+        "id": 312402,
+        "name": "Radiant in Blue"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "2.9",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3125,
+    "name": "Rubuska",
+    "aliases": [],
+    "name_cn": "野树莓",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 113,
+    "default_skin": 312501,
+    "skins": [
+      {
+        "id": 312501,
+        "name": "Default"
+      },
+      {
+        "id": 312502,
+        "name": "The Piper's Dream"
+      },
+      {
+        "id": 312503,
+        "name": "Song of the Shadow Dancer"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3126,
+    "name": "Sentinel",
+    "aliases": [],
+    "name_cn": "玛丽安娜",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 108,
+    "default_skin": 312601,
+    "skins": [
+      {
+        "id": 312601,
+        "name": "Default"
+      },
+      {
+        "id": 312602,
+        "name": "The Shackles of Sin"
+      },
+      {
+        "id": 312603,
+        "name": "By Reflections Witnessed"
+      },
+      {
+        "id": 312606,
+        "name": "Weighing Sin and Justice"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.0",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3127,
+    "name": "Marsha",
+    "aliases": [],
+    "name_cn": "玛尔纱",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 117,
+    "default_skin": 312701,
+    "skins": [
+      {
+        "id": 312701,
+        "name": "Default"
+      },
+      {
+        "id": 312702,
+        "name": "And This I Swear"
+      },
+      {
+        "id": 312703,
+        "name": "The Ever-Burning Embrace"
+      },
+      {
+        "id": 312704,
+        "name": "Solace for the Lost"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.3",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3128,
+    "name": "Charon",
+    "aliases": [],
+    "name_cn": "卡戎",
+    "stars": 6,
+    "afflatus": "Spirit",
+    "damage": "Mental",
+    "order": 109,
+    "default_skin": 312801,
+    "skins": [
+      {
+        "id": 312801,
+        "name": "Default"
+      },
+      {
+        "id": 312802,
+        "name": "Wailing Silence"
+      },
+      {
+        "id": 312803,
+        "name": "Gift of the Dead"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.0",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3132,
+    "name": "Corvus",
+    "aliases": [],
+    "name_cn": "告死鸟",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 114,
+    "default_skin": 313201,
+    "skins": [
+      {
+        "id": 313201,
+        "name": "Default"
+      },
+      {
+        "id": 313202,
+        "name": "The Warmth She Knitted"
+      },
+      {
+        "id": 313203,
+        "name": "Burning Away Tears"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3134,
+    "name": "Beryl",
+    "aliases": [],
+    "name_cn": "贝丽尔",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 115,
+    "default_skin": 313401,
+    "skins": [
+      {
+        "id": 313401,
+        "name": "Default"
+      },
+      {
+        "id": 313402,
+        "name": "The Flowing Stream's Luster"
+      },
+      {
+        "id": 313403,
+        "name": "Plucking the Strings of Fate"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.2",
+    "patch_inferred": false,
+    "euphorias": [
+      {
+        "e": 1,
+        "new": true,
+        "patch": "4.0"
+      }
+    ]
+  },
+  {
+    "id": 3135,
+    "name": "Brume",
+    "aliases": [],
+    "name_cn": "灰调蓝",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 116,
+    "default_skin": 313501,
+    "skins": [
+      {
+        "id": 313501,
+        "name": "Default"
+      },
+      {
+        "id": 313502,
+        "name": "A Wayward Intermission"
+      },
+      {
+        "id": 313503,
+        "name": "Full Quack Ahead"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.2",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3136,
+    "name": "Lady by the Lake",
+    "aliases": [],
+    "name_cn": "《湖边的女人》",
+    "stars": 4,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 124,
+    "default_skin": 313601,
+    "skins": [
+      {
+        "id": 313601,
+        "name": "Default"
+      },
+      {
+        "id": 313602,
+        "name": "Memories of Spring"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.5",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3137,
+    "name": "Cheng Heguang",
+    "aliases": [],
+    "name_cn": "程和光",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 120,
+    "default_skin": 313701,
+    "skins": [
+      {
+        "id": 313701,
+        "name": "Default"
+      },
+      {
+        "id": 313702,
+        "name": "Breaking Free from a Burning Cage"
+      },
+      {
+        "id": 313703,
+        "name": "The Third Second"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.4",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3138,
+    "name": "Reed",
+    "aliases": [],
+    "name_cn": "芦草结",
+    "stars": 4,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 121,
+    "default_skin": 313801,
+    "skins": [
+      {
+        "id": 313801,
+        "name": "Default"
+      },
+      {
+        "id": 313802,
+        "name": "The Everlasting Scribbler"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.4",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3139,
+    "name": "Lorentz Butterfly",
+    "aliases": [],
+    "name_cn": "洛伦兹蝴蝶",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Mental",
+    "order": 122,
+    "default_skin": 313901,
+    "skins": [
+      {
+        "id": 313901,
+        "name": "Default"
+      },
+      {
+        "id": 313902,
+        "name": "Rain, Chaos and Fluttering"
+      },
+      {
+        "id": 313903,
+        "name": "Finale in Silver"
+      },
+      {
+        "id": 313904,
+        "name": "The Beast Within Me"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.5",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3140,
+    "name": "Cornerstone",
+    "aliases": [],
+    "name_cn": "奠基石",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 131,
+    "default_skin": 314001,
+    "skins": [
+      {
+        "id": 314001,
+        "name": "Default"
+      },
+      {
+        "id": 314002,
+        "name": "Grounded in Imagination"
+      },
+      {
+        "id": 314003,
+        "name": "The Cabinet of Vivification"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.8",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3141,
+    "name": "Paper Heron",
+    "aliases": [],
+    "name_cn": "鹭鸶剪",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 119,
+    "default_skin": 314101,
+    "skins": [
+      {
+        "id": 314101,
+        "name": "Default"
+      },
+      {
+        "id": 314102,
+        "name": "Downstream of Letting Go"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.4",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3142,
+    "name": "Ramona",
+    "aliases": [],
+    "name_cn": "拉莫纳",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "Mental",
+    "order": 123,
+    "default_skin": 314201,
+    "skins": [
+      {
+        "id": 314201,
+        "name": "Default"
+      },
+      {
+        "id": 314202,
+        "name": "Between Spirits and Blossoms"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.5",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3143,
+    "name": "Enigma",
+    "aliases": [],
+    "name_cn": "哑谜",
+    "stars": 6,
+    "afflatus": "Intellect",
+    "damage": "Reality",
+    "order": 125,
+    "default_skin": 314301,
+    "skins": [
+      {
+        "id": 314301,
+        "name": "Default"
+      },
+      {
+        "id": 314302,
+        "name": "Cloze Testing"
+      },
+      {
+        "id": 314303,
+        "name": "To Fathom the Depths"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.6",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3144,
+    "name": "Coppélia",
+    "aliases": [],
+    "name_cn": "珐琅眼",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 129,
+    "default_skin": 314401,
+    "skins": [
+      {
+        "id": 314401,
+        "name": "Default"
+      },
+      {
+        "id": 314402,
+        "name": "Song of the Self-Playing Instrument"
+      },
+      {
+        "id": 314403,
+        "name": "Sounds that Wake Her"
+      },
+      {
+        "id": 314404,
+        "name": "A World Through the Porthole"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.8",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3145,
+    "name": "Everecho",
+    "aliases": [],
+    "name_cn": "回声谣",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 130,
+    "default_skin": 314501,
+    "skins": [
+      {
+        "id": 314501,
+        "name": "Default"
+      },
+      {
+        "id": 314502,
+        "name": "Silence and Light"
+      },
+      {
+        "id": 314503,
+        "name": "A Lullaby for the Spirits"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.8",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3146,
+    "name": "Rhiannon",
+    "aliases": [],
+    "name_cn": "小瑞安侬",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 126,
+    "default_skin": 314601,
+    "skins": [
+      {
+        "id": 314601,
+        "name": "Default"
+      },
+      {
+        "id": 314602,
+        "name": "The Migration of Her Heart"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.7",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3147,
+    "name": "Ms. Stranger",
+    "aliases": [],
+    "name_cn": "无名者",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Mental",
+    "order": 127,
+    "default_skin": 314701,
+    "skins": [
+      {
+        "id": 314701,
+        "name": "Default"
+      },
+      {
+        "id": 314702,
+        "name": "Down a Dark Path"
+      },
+      {
+        "id": 314704,
+        "name": "Waltz of the Depths"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.7",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3149,
+    "name": "The Twins",
+    "aliases": [],
+    "name_cn": "双生舞伶",
+    "stars": 6,
+    "afflatus": "Special",
+    "damage": "Reality",
+    "order": 132,
+    "default_skin": 314901,
+    "skins": [
+      {
+        "id": 314901,
+        "name": "Default"
+      },
+      {
+        "id": 314902,
+        "name": "Visitors from \"Utopia\""
+      },
+      {
+        "id": 314903,
+        "name": "Programmed Eulogy"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.8",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3151,
+    "name": "NORA",
+    "aliases": [],
+    "name_cn": "诺拉",
+    "stars": 4,
+    "afflatus": "Spirit",
+    "damage": "Reality",
+    "order": 133,
+    "default_skin": 315101,
+    "skins": [
+      {
+        "id": 315101,
+        "name": "Default"
+      },
+      {
+        "id": 315102,
+        "name": "Nest of Love"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.8",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3154,
+    "name": "Silverwing Eagle",
+    "aliases": [],
+    "name_cn": "银装小春雀儿",
+    "stars": 5,
+    "afflatus": "Plant",
+    "damage": "Reality",
+    "order": 128,
+    "default_skin": 315401,
+    "skins": [
+      {
+        "id": 315401,
+        "name": "Default"
+      },
+      {
+        "id": 315402,
+        "name": "Becoming a Scientist, Scientifically"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.7",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3155,
+    "name": "Huntsworn Lilya",
+    "aliases": [],
+    "name_cn": "狩勋女巫红弩箭",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 136,
+    "default_skin": 315501,
+    "skins": [
+      {
+        "id": 315501,
+        "name": "Default"
+      },
+      {
+        "id": 315502,
+        "name": "The Arrow That Sunders the Tempest"
+      },
+      {
+        "id": 315503,
+        "name": "Rainbow-Colored Crown"
+      }
+    ],
+    "released": true,
+    "released_global": false,
+    "cn_only": true,
+    "patch": "4.0",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3156,
+    "name": "Hedone",
+    "aliases": [],
+    "name_cn": "赫多涅",
+    "stars": 6,
+    "afflatus": "Mineral",
+    "damage": "Reality",
+    "order": 134,
+    "default_skin": 315601,
+    "skins": [
+      {
+        "id": 315601,
+        "name": "Default"
+      },
+      {
+        "id": 315602,
+        "name": "A Cheers to the Past"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.9",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3157,
+    "name": "Narcissus",
+    "aliases": [],
+    "name_cn": "纳西索斯",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 135,
+    "default_skin": 315701,
+    "skins": [
+      {
+        "id": 315701,
+        "name": "Default"
+      },
+      {
+        "id": 315702,
+        "name": "Ripples Yet to Bloom"
+      }
+    ],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": "3.9",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3158,
+    "name": "Drake",
+    "aliases": [],
+    "name_cn": "德雷克",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Mental",
+    "order": 137,
+    "default_skin": 315801,
+    "skins": [
+      {
+        "id": 315801,
+        "name": "Default"
+      },
+      {
+        "id": 315802,
+        "name": "Idylls of the Knight"
+      }
+    ],
+    "released": true,
+    "released_global": false,
+    "cn_only": true,
+    "patch": "4.0",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3159,
+    "name": "Perchta",
+    "aliases": [],
+    "name_cn": "佩施塔",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 140,
+    "default_skin": 315901,
+    "skins": [
+      {
+        "id": 315901,
+        "name": "Default"
+      },
+      {
+        "id": 315902,
+        "name": "Once Upon a Runaway"
+      }
+    ],
+    "released": true,
+    "released_global": false,
+    "cn_only": true,
+    "patch": "4.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3160,
+    "name": "Evelyn",
+    "aliases": [],
+    "name_cn": "伊芙琳",
+    "stars": 6,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 141,
+    "default_skin": 316001,
+    "skins": [
+      {
+        "id": 316001,
+        "name": "Default"
+      },
+      {
+        "id": 316002,
+        "name": "Mad as a Riddle"
+      }
+    ],
+    "released": true,
+    "released_global": false,
+    "cn_only": true,
+    "patch": "4.1",
+    "patch_inferred": false,
+    "euphorias": []
+  },
+  {
+    "id": 3163,
+    "name": "Glyndŵr",
+    "aliases": [],
+    "name_cn": "格林杜尔",
+    "stars": 4,
+    "afflatus": "Beast",
+    "damage": "Reality",
+    "order": 138,
+    "default_skin": 316301,
+    "skins": [
+      {
+        "id": 316301,
+        "name": "Default"
+      },
+      {
+        "id": 316302,
+        "name": "Till the Wind Ceases"
+      }
+    ],
+    "released": true,
+    "released_global": false,
+    "cn_only": true,
+    "patch": "4.0",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 3999,
+    "name": "APPLe",
+    "aliases": [],
+    "name_cn": "残留影像",
+    "stars": 4,
+    "afflatus": "Star",
+    "damage": "Mental",
+    "order": 139,
+    "default_skin": 399901,
+    "skins": [
+      {
+        "id": 399901,
+        "name": "Default"
+      },
+      {
+        "id": 399902,
+        "name": "Erudite and Juicy"
+      }
+    ],
+    "released": false,
+    "released_global": false,
+    "cn_only": false,
+    "patch": "4.0",
+    "patch_inferred": true,
+    "euphorias": []
+  },
+  {
+    "id": 9998,
+    "name": "???",
+    "aliases": [
+      "Machine D III"
+    ],
+    "name_cn": "???",
+    "stars": 5,
+    "afflatus": "Star",
+    "damage": "Reality",
+    "order": 59,
+    "default_skin": 999801,
+    "skins": [
+      {
+        "id": 999801,
+        "name": "Default"
+      }
+    ],
+    "released": false,
+    "released_global": false,
+    "cn_only": false,
+    "patch": "1.1",
+    "patch_inferred": true,
+    "euphorias": []
+  }
+]

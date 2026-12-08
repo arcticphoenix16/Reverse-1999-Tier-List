@@ -9,24 +9,51 @@
 #   - "A / B" in a slot means either A or B (shown as a dashed group).
 #   - Names are case-insensitive; ids (e.g. 3003) also work. Add other
 #     spellings under "aliases" in data/overrides.json.
-#   show_roster: no  hides the "All characters" roster under the tiers.
 #   blackout_cn: yes  blacks out CN-only characters by default (visitors can toggle it).
 #   Chinese names (e.g. 露西) work as well as English ones.
 #
 # The teams below are PLACEHOLDERS that only show the format. Replace them.
 # ─────────────────────────────────────────────────────────────────────────────
 
-title: Reverse: 1999 Team Tier List
-subtitle: Global server
-intro: Characters are only as strong as the team around them, so this list ranks teams. Hover or tap a character for details.
-show_roster: yes
+title: Reverse: 1999 P0 Tier List
+patch: 4.1
+blackout_cn: yes
 
-[S | #e8573f | Clears all current content]
-Example Team A: Lucy, Aleph, Sotheby / A Knight, Druvis III | Notes about the team go here and show under the members.
-Example Team B: Lilya, Eagle, Sonetto
+[S | #e8573f | The Top Dogs]
+The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E1, Perchta | shill shill shill\n\nCan't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
+BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
+Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | The Twins automatically deal AoE damage, which makes the team very strong.
+The Highest Earning Employee: Beryl E1, Drake / Isolde E1, Lorentz Butterfly, Marsha / J E1 | $$$ BP has to treat this team well $$$
 
-[A | #ec8a3a]
-Example Team C: Zima, Yenisei, X | Teams have up to 4 slots; empty ones show as dashed boxes.
+[S- | #ec8a3a | Could Be With The Previous Tier On A Good Day]
+Dancin' Shifters: Evelyn, Centurion E1, Shamane E1, J E1 | This team actually has the highest theoretical DPT.\n\nHowever, it's a lot of single target, and multiple euphorias are expensive. The playstyle (no auto) can also be a turn-off for a lot of people.
+The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nAnd BP seems to have a Mineral shill streak recently.
 
-[B | #e2b84a]
-Druvis III, Nick Bottom, Sonetto
+[A | #e2b84a | Solid All Around]
+Finally Fell Out Of S Tier: Liang Yue E1, Flutterpage, Rhiannon, Lopera E1 | The new Mane mechanics in 4.1 and beyond are unfriendly to Liang Yue.\n\nAlso only the Lopera version can output competitive DPT with the top dogs. If you are using another sustain, performance is much lower.
+Family: Igor, Lopera E1, Moldir E1, Narcissus / J E1 | Solid performance. Not as good as the Shift archetype if you want to focus on a Beast team.
+Back On The Wheelchair: Ms. Stranger, Ulrich E1, Rhiannon, Enigma | New wheelchair. Still weaker than Recoleta.
+Really Need Some Multi Targeting Here: Coppélia, Hedone, Rhiannon, Everecho | Single target performance is on par with the top dogs. But it's single target.
+Still Got It: Windsong E1, 6 E1, Flutterpage, Rhiannon / J E1 | Very high ceiling, capable of using 6 as a faux sustain.\n\nVery single target, and DPT drops if you need to use a real sustain.
+Mother Daughter: Beryl E1, Matilda E2, Flutterpage, Marsha | This team is really fun.
+
+[A- | #8fbf5a | Still Okay]
+The Anti-shill: Noire E1, 6 E1 / Hissabeth E1 / Silverwing Eagle, Moldir E1 / Ulrich E1 / Rhiannon, Narcissus | This team does great damage on paper. BP simply doesn't shill for this team outside of one FF stage.
+I've Fallen Off: Brume, Ulrich E1, Rhiannon / Charon, Enigma | While this team technically still clears the Beast FF stage, Igor's team is clearly better, and the Shift team is even stronger.\n\nAlso it's Ulrich that's holding the line here, not Brume.
+Slowly Fading Away: Ms. Stranger, Rhiannon, Moldir E1, Narcissus | Weaker than the dynamo wheelchair version.
+
+[B | #4fa3a5 | Overall Performance Seems To Be Stuck In The Past]
+Where's My Sustain: Ramona, Willow E1 / Ezio Auditore, Tuesday E1, Perchta / Marsha | While very strong in Mane when the condition is right, FF performance isn't great
+Could Use A Euphoria Right Now: Paper Heron, Tooth Fairy E1, Rhiannon / An-an Lee E2, Kiperina | Waiting for 4.3
+FF = Screw You: Corvus, Ulrich E1, Rhiannon / Charon, Enigma | FF is basically a giant middle finger to Corvus.
+Hello? Where Are My Numbers?: Cornerstone, Flutterpage, Lopera E1, J E1 | The weakest P0 since a long time.
+
+[C | #6f7fc9 | Should Be Getting Upgraded Soon, Maybe]
+What Happened To Us?: Nautika E1, Semmelweis E1, Rhiannon / Sentinel, Rubuska / Fatutu | Waiting for 4.2
+Could REALLY Use A Euphoria Right Now: Barcarola, Aleph / 37 E1, Rhiannon, Kiperina | Waiting for 4.3
+I Guess...: Anjo Nala E1, -, -, J E1 | Variations of Anjo and J are doing alright. But unlike the previous two, they are probably not getting upgrades
+
+[D | #8a6fb8 | They Work, Kinda]
+FuA Wheelchair: -, Flutterpage, Rhiannon, Lopera E1 | Outside of LiangYue, none of the Extra Actions damage dealer is strong enough these days.
+Dynamo Wheelchair: -, Ulrich E1, Rhiannon, Enigma | Ultimate damage dealers can still use the dynamo wheelchair. Other than a select few characters already mentioned previously, the rest are nowhere near the top.\n\nUlrich himself out damages a whole lot of them. You're better off adding Charon here and letting Ulrich do the damage.
+Old Rank-Up: Marcus E1 / Argus E1, Druvis III E2, Argus E1 / Mercuria E1, Vila E1 | This is a relatively complete archetype that has been abandoned. In fact Mercuria is better off running the dynamo wheelchair.

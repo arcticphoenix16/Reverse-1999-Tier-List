@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse: 1999 P0 Tier List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --card: #2c251d; --line: #3a3128;
+    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #d9b26a;
+    --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+    --tile: 64px; --tile-h: 64px; --ar: 1;
+  }
+  body.alt { --tile: 78px; --tile-h: 182px; --ar: 78 / 182; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 Inter, system-ui, sans-serif;
+    background-image: radial-gradient(ellipse at top, #2a2219 0%, transparent 60%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
+           border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+  h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+  .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  /* about / disclaimer panel under the title */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px 28px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+  .about p { margin: 0 0 6px; }
+  .about p:last-child { margin-bottom: 0; }
+  .about strong { color: var(--ink); font-weight: 600; }
+  .about h2 { font: 700 12px/1.2 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
+  .about ul { margin: 0; padding-left: 18px; }
+  .about li { margin: 0 0 4px; }
+  .about .patch-note { margin-top: 10px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 18px; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-right: 2px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip[aria-pressed="true"] .aff-ico { background: #2b241c; }
+  .aff-ico { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .aff-ico img { width: 15px; height: 15px; object-fit: contain; display: block; }
+  .aff-ico.dot { width: 10px; height: 10px; }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
+                       padding: 6px 10px; font: inherit; min-width: 210px; }
+  input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .clear { background: none; border: 0; color: var(--ink-dim); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
+
+  /* each tier is its own box: a full-width colored header (letter + description), teams below */
+  .tiers { display: flex; flex-direction: column; gap: 18px; }
+  .tier { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .label { display: flex; align-items: baseline; gap: 14px; padding: 10px 16px; color: #1a1410; }
+  .label b { font: 800 30px/1 Inter, system-ui, sans-serif; flex: none; }
+  .label small { font: 600 16px/1.35 Inter, system-ui, sans-serif; opacity: .9; }
+  /* teams are equal-width grid cells; JS also gives every team card the same height (see equalizeTeams) */
+  .row { --card-w: calc(var(--tile) * 4 + 76px);  /* 4 slots + gaps + padding */
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--card-w), 100%), 1fr)); gap: 10px; padding: 10px; background: var(--panel); align-content: start; }
+  .tier .row:empty { display: none; }
+  .empty { padding: 28px; text-align: center; color: var(--ink-dim); }
+
+  .team { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 10px; min-width: 0; }
+  .team h2 { font: 600 15px/1.3 Inter, system-ui, sans-serif; margin: 0 0 7px; }
+  .team .members { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: start; }
+  .members { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+  /* every slot reserves room for the main pick plus one row of alternatives, so all teams are the same height;
+     2+ alternatives sit side by side in that row */
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid transparent; border-radius: 7px; padding: 3px;
+          height: calc(var(--tile-h) * 1.72 + 28px); }
+  .alt-row { display: flex; gap: 4px; max-width: 100%; justify-content: center; }
+  .team .slot { min-width: 0; }
+  .slot.alts { border: 1px dashed #6b5b47; }
+  .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
+  /* alternatives shrink to share the slot's width when there are several */
+  .tile.alt { width: calc(var(--tile) * .72); height: auto; aspect-ratio: var(--ar); flex: 0 1 calc(var(--tile) * .72); min-width: 0; }
+  .tile.alt .aff-ico { display: none; }  /* small alternative portraits: icon would cover the face */
+  .empty-tile { width: var(--tile); height: var(--tile-h); border: 1px dashed #4a3f33; border-radius: 6px; }
+  .team .note { margin: 7px 0 0; font-size: 12.5px; color: var(--ink-dim); white-space: pre-line; overflow-wrap: anywhere; }
+
+  .tile { position: relative; width: var(--tile); height: var(--tile-h); border-radius: 6px; overflow: hidden; cursor: pointer;
+          background: #0d0b09; border: 2px solid transparent; padding: 0; flex: none; transition: transform .15s, border-color .15s; }
+  .tile:hover, .tile:focus-visible { transform: translateY(-2px); outline: none; border-color: var(--accent); }
+  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a33; }
+  .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
+              font-size: 10.5px; color: var(--ink-dim); padding: 4px; line-height: 1.2; }
+  .tile .aff-ico { position: absolute; left: 3px; top: 3px; background: rgba(13,11,9,.8); width: 21px; height: 21px; }
+  .tile .aff-ico img { width: 17px; height: 17px; }
+  .tile .aff-ico.dot { width: 10px; height: 10px; left: 4px; top: 4px; box-shadow: 0 0 0 2px rgba(0,0,0,.6); }
+  body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px; font-size: 11px; text-align: center;
+                         background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
+  body:not(.alt) .tile .name { display: none; }
+  .tile .cn-tag { position: absolute; left: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .04em;
+                  padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
+  .tile .bo { display: none; }
+  /* euphoria on CN that Global doesn't have yet, e.g. "E2 4.1" */
+  .tile .e-tag { position: absolute; right: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .02em;
+                 padding: 2px 3px; border-radius: 3px; background: #6b3fa0; color: #fff; white-space: nowrap; }
+  .tile.alt .e-tag { font-size: 7px; padding: 1px 2px; right: 2px; top: 2px; }
+  body.blackout .tile.cn { background: #000; border-color: #000; }
+  body.blackout .tile.cn > :not(.bo) { display: none !important; }
+  body.blackout .tile.cn .bo { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
+                               font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .1em; color: #5a5048; }
+  #tip .cn-name { color: var(--ink-dim); font-size: 13px; margin: -2px 0 3px; }
+
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: #0d0b09f2; border: 1px solid var(--line);
+         border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
+  #tip.show { opacity: 1; }
+  #tip h3 { margin: 0 0 3px; font: 600 15px/1.2 Inter, system-ui, sans-serif; }
+  #tip .meta { color: var(--ink-dim); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  #tip .meta .aff-ico { background: #2b241c; }
+
+  footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--ink-dim); }
+  @media (max-width: 640px) {
+    .label { padding: 8px 12px; gap: 10px; }
+    .label b { font-size: 24px; } .label small { font-size: 14px; }
+    :root { --tile: 54px; --tile-h: 54px; } body.alt { --tile: 64px; --tile-h: 150px; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title"></h1>
+    </div>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section class="about" aria-label="About this tier list">
+    <div>
+      <h2>About</h2>
+      <p><strong>Ranking teams, not single characters.</strong> In Reverse: 1999 a character is only as strong as the team around them, so an individual character tier list doesn't make sense for this game.</p>
+      <p><strong>P0 tier list:</strong> every character is rated at Portrait 0, with no duplicate copies.</p>
+      <p>Usually updated twice per patch, as new characters are released.</p>
+    </div>
+    <div>
+      <h2>How teams are judged</h2>
+      <ul>
+        <li><strong>Mostly</strong> on the team's performance in Mane's Bulletin and Focused Flashback.</li>
+        <li><strong>A small part</strong> on cost and future expandability.</li>
+      </ul>
+      <p class="patch-note">Mane's Bulletin and Focused Flashback "shill" different teams every patch, and the rankings take these different shill environments into account.</p>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search (EN / 中文)" aria-label="Search teams or characters">
+    <div class="group" id="f-view"><span>View</span></div>
+  </div>
+
+  <div class="tiers" id="tiers"></div>
+  <div class="empty" id="empty" hidden>No teams match these filters.</div>
+
+  <footer>
+    Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
+    Art via datamined client assets (<a href="https://github.com/myssal/Reverse-1999-CN-Asset">myssal/Reverse-1999-CN-Asset</a>),
+    character data from <a href="https://github.com/St-Pavlov-Foundation/re1999-data">St-Pavlov-Foundation/re1999-data</a> and <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">re1999-data-global</a>,
+    with reference from <a href="https://uttu.merui.net">UTTU</a>.
+    Rankings are opinions.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">{"title":"Reverse: 1999 P0 Tier List","updated":"2026-12-07","patch":"4.1","has_alt":true,"team_size":4,"blackout_cn":true,"afflatus_icons":{"Beast":"assets/afflatus/Beast.png","Intellect":"assets/afflatus/Intellect.png","Mineral":"assets/afflatus/Mineral.png","Plant":"assets/afflatus/Plant.png","Spirit":"assets/afflatus/Spirit.png","Star":"assets/afflatus/Star.png"},"tiers":[{"label":"S","color":"#e8573f","desc":"The Top Dogs","teams":[{"name":"The Newest Shill","note":"shill shill shill\n\nCan't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.","slots":[["3155"],["3066e1"],["3146","3072e1"],["3159"]]},{"name":"BP Will Never Abandon Lucy","note":"We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.","slots":[["3086e1"],["3107e1"],["3146","3128"],["3143"]]},{"name":"Self Explanatory","note":"The Twins automatically deal AoE damage, which makes the team very strong.","slots":[["3149"],["3156"],["3144","3146"],["3145"]]},{"name":"The Highest Earning Employee","note":"$$$ BP has to treat this team well $$$","slots":[["3134e1"],["3158","3081e1"],["3139"],["3127","3094e1"]]}]},{"label":"S-","color":"#ec8a3a","desc":"Could Be With The Previous Tier On A Good Day","teams":[{"name":"Dancin' Shifters","note":"This team actually has the highest theoretical DPT.\n\nHowever, it's a lot of single target, and multiple euphorias are expensive. The playstyle (no auto) can also be a turn-off for a lot of people.","slots":[["3160"],["3032e1"],["3072e1"],["3094e1"]]},{"name":"The Best Ult Team","note":"Narcissus and Moldir breathe new life into Recoleta.\n\nAnd BP seems to have a Mineral shill streak recently.","slots":[["3114e1"],["3121e1"],["3146","3107e1"],["3157"]]}]},{"label":"A","color":"#e2b84a","desc":"Solid All Around","teams":[{"name":"Finally Fell Out Of S Tier","note":"The new Mane mechanics in 4.1 and beyond are unfriendly to Liang Yue.\n\nAlso only the Lopera version can output competitive DPT with the top dogs. If you are using another sustain, performance is much lower.","slots":[["3110e1"],["3105"],["3146"],["3102e1"]]},{"name":"Family","note":"Solid performance. Not as good as the Shift archetype if you want to focus on a Beast team.","slots":[["3092"],["3102e1"],["3121e1"],["3157","3094e1"]]},{"name":"Back On The Wheelchair","note":"New wheelchair. Still weaker than Recoleta.","slots":[["3147"],["3107e1"],["3146"],["3143"]]},{"name":"Really Need Some Multi Targeting Here","note":"Single target performance is on par with the top dogs. But it's single target.","slots":[["3144"],["3156"],["3146"],["3145"]]},{"name":"Still Got It","note":"Very high ceiling, capable of using 6 as a faux sustain.\n\nVery single target, and DPT drops if you need to use a real sustain.","slots":[["3077e1"],["3079e1"],["3105"],["3146","3094e1"]]},{"name":"Mother Daughter","note":"This team is really fun.","slots":[["3134e1"],["3041e2"],["3105"],["3127"]]}]},{"label":"A-","color":"#8fbf5a","desc":"Still Okay","teams":[{"name":"The Anti-shill","note":"This team does great damage on paper. BP simply doesn't shill for this team outside of one FF stage.","slots":[["3111e1"],["3079e1","3116e1","3154"],["3121e1","3107e1","3146"],["3157"]]},{"name":"I've Fallen Off","note":"While this team technically still clears the Beast FF stage, Igor's team is clearly better, and the Shift team is even stronger.\n\nAlso it's Ulrich that's holding the line here, not Brume.","slots":[["3135"],["3107e1"],["3146","3128"],["3143"]]},{"name":"Slowly Fading Away","note":"Weaker than the dynamo wheelchair version.","slots":[["3147"],["3146"],["3121e1"],["3157"]]}]},{"label":"B","color":"#4fa3a5","desc":"Overall Performance Seems To Be Stuck In The Past","teams":[{"name":"Where's My Sustain","note":"While very strong in Mane when the condition is right, FF performance isn't great","slots":[["3142"],["3104e1","3123"],["3098e1"],["3159","3127"]]},{"name":"Could Use A Euphoria Right Now","note":"Waiting for 4.3","slots":[["3141"],["3053e1"],["3146","3039e2"],["3117"]]},{"name":"FF = Screw You","note":"FF is basically a giant middle finger to Corvus.","slots":[["3132"],["3107e1"],["3146","3128"],["3143"]]},{"name":"Hello? Where Are My Numbers?","note":"The weakest P0 since a long time.","slots":[["3140"],["3105"],["3102e1"],["3094e1"]]}]},{"label":"C","color":"#6f7fc9","desc":"Should Be Getting Upgraded Soon, Maybe","teams":[{"name":"What Happened To Us?","note":"Waiting for 4.2","slots":[["3120e1"],["3088e1"],["3146","3126"],["3125","3109"]]},{"name":"Could REALLY Use A Euphoria Right Now","note":"Waiting for 4.3","slots":[["3108"],["3113","3066e1"],["3146"],["3117"]]},{"name":"I Guess...","note":"Variations of Anjo and J are doing alright. But unlike the previous two, they are probably not getting upgrades","slots":[["3100e1"],[],[],["3094e1"]]}]},{"label":"D","color":"#8a6fb8","desc":"They Work, Kinda","teams":[{"name":"FuA Wheelchair","note":"Outside of LiangYue, none of the Extra Actions damage dealer is strong enough these days.","slots":[[],["3105"],["3146"],["3102e1"]]},{"name":"Dynamo Wheelchair","note":"Ultimate damage dealers can still use the dynamo wheelchair. Other than a select few characters already mentioned previously, the rest are nowhere near the top.\n\nUlrich himself out damages a whole lot of them. You're better off adding Charon here and letting Ulrich do the damage.","slots":[[],["3107e1"],["3146"],["3143"]]},{"name":"Old Rank-Up","note":"This is a relatively complete archetype that has been abandoned. In fact Mercuria is better off running the dynamo wheelchair.","slots":[["3065e1","3097e1"],["3003e2"],["3097e1","3095e1"],["3087e1"]]}]}],"chars":{"3003e2":{"name":"Druvis III","name_cn":"槲寄生","cn_only":false,"patch":"1.1","e":2,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/300301.png","alt":"assets/art/portrait/300301.png"},"3032e1":{"name":"Centurion","name_cn":"百夫长","cn_only":false,"patch":"1.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/303201.png","alt":"assets/art/portrait/303201.png"},"3039e2":{"name":"An-an Lee","name_cn":"泥鯭的士","cn_only":false,"patch":"1.2","e":2,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Reality","tile":"assets/art/icon/303901.png","alt":"assets/art/portrait/303901.png"},"3041e2":{"name":"Matilda","name_cn":"玛蒂尔达","cn_only":false,"patch":"1.2","e":2,"e_new":true,"e_patch":"4.0","stars":5,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/304101.png","alt":"assets/art/portrait/304101.png"},"3053e1":{"name":"Tooth Fairy","name_cn":"牙仙","cn_only":false,"patch":"1.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/305301.png","alt":"assets/art/portrait/305301.png"},"3065e1":{"name":"Marcus","name_cn":"马库斯","cn_only":false,"patch":"1.7","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/306501.png","alt":"assets/art/portrait/306501.png"},"3066e1":{"name":"37","name_cn":"37","cn_only":false,"patch":"1.4","e":1,"e_new":true,"e_patch":"4.0","stars":6,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/306601.png","alt":"assets/art/portrait/306601.png"},"3072e1":{"name":"Shamane","name_cn":"鬃毛沙砾","cn_only":false,"patch":"1.3","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/307201.png","alt":"assets/art/portrait/307201.png"},"3077e1":{"name":"Windsong","name_cn":"北方哨歌","cn_only":false,"patch":"1.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/307701.png","alt":"assets/art/portrait/307701.png"},"3079e1":{"name":"6","name_cn":"6","cn_only":false,"patch":"1.4","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Mental","tile":"assets/art/icon/307901.png","alt":"assets/art/portrait/307901.png"},"3081e1":{"name":"Isolde","name_cn":"伊索尔德","cn_only":false,"patch":"1.7","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","damage":"Reality","tile":"assets/art/icon/308101.png","alt":"assets/art/portrait/308101.png"},"3086e1":{"name":"Lucy","name_cn":"露西","cn_only":false,"patch":"1.9","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Reality","tile":"assets/art/icon/308601.png","alt":"assets/art/portrait/308601.png"},"3087e1":{"name":"Vila","name_cn":"维拉","cn_only":false,"patch":"1.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/308701.png","alt":"assets/art/portrait/308701.png"},"3088e1":{"name":"Semmelweis","name_cn":"塞梅尔维斯","cn_only":false,"patch":"1.9","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/308801.png","alt":"assets/art/portrait/308801.png"},"3092":{"name":"Igor","name_cn":"伊戈尔","cn_only":false,"patch":"3.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/309201.png","alt":"assets/art/portrait/309201.png"},"3094e1":{"name":"J","name_cn":"J","cn_only":false,"patch":"2.0","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/309401.png","alt":"assets/art/portrait/309401.png"},"3095e1":{"name":"Mercuria","name_cn":"环状水星","cn_only":false,"patch":"2.0","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","damage":"Mental","tile":"assets/art/icon/309501.png","alt":"assets/art/portrait/309501.png"},"3097e1":{"name":"Argus","name_cn":"阿尔古斯","cn_only":false,"patch":"2.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Reality","tile":"assets/art/icon/309701.png","alt":"assets/art/portrait/309701.png"},"3098e1":{"name":"Tuesday","name_cn":"蓝手帕","cn_only":false,"patch":"2.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","damage":"Mental","tile":"assets/art/icon/309801.png","alt":"assets/art/portrait/309801.png"},"3100e1":{"name":"Anjo Nala","name_cn":"天使娜娜","cn_only":false,"patch":"2.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Mental","tile":"assets/art/icon/310001.png","alt":"assets/art/portrait/310001.png"},"3102e1":{"name":"Lopera","name_cn":"洛佩拉","cn_only":false,"patch":"2.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/310201.png","alt":"assets/art/portrait/310201.png"},"3104e1":{"name":"Willow","name_cn":"笃笃骨","cn_only":false,"patch":"2.3","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/310401.png","alt":"assets/art/portrait/310401.png"},"3105":{"name":"Flutterpage","name_cn":"纸信圈儿","cn_only":false,"patch":"2.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Reality","tile":"assets/art/icon/310501.png","alt":"assets/art/portrait/310501.png"},"3107e1":{"name":"Ulrich","name_cn":"乌尔里希","cn_only":false,"patch":"3.2","e":1,"e_new":true,"e_patch":"4.1","stars":6,"afflatus":"Intellect","damage":"Reality","tile":"assets/art/icon/310701.png","alt":"assets/art/portrait/310701.png"},"3108":{"name":"Barcarola","name_cn":"芭卡洛儿","cn_only":false,"patch":"2.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/310801.png","alt":"assets/art/portrait/310801.png"},"3109":{"name":"Fatutu","name_cn":"图图石子","cn_only":false,"patch":"2.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Mental","tile":"assets/art/icon/310901.png","alt":"assets/art/portrait/310901.png"},"3110e1":{"name":"Liang Yue","name_cn":"梁月","cn_only":false,"patch":"2.5","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Reality","tile":"assets/art/icon/311001.png","alt":"assets/art/portrait/311001.png"},"3111e1":{"name":"Noire","name_cn":"菲林士多","cn_only":false,"patch":"2.5","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/311101.png","alt":"assets/art/portrait/311101.png"},"3113":{"name":"Aleph","name_cn":"阿莱夫","cn_only":false,"patch":"2.6","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Mental","tile":"assets/art/icon/311301.png","alt":"assets/art/portrait/311301.png"},"3114e1":{"name":"Recoleta","name_cn":"虚构集","cn_only":false,"patch":"2.6","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/311401.png","alt":"assets/art/portrait/311401.png"},"3116e1":{"name":"Hissabeth","name_cn":"冷周六","cn_only":false,"patch":"2.7","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/311601.png","alt":"assets/art/portrait/311601.png"},"3117":{"name":"Kiperina","name_cn":"库珀花环","cn_only":false,"patch":"2.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Mental","tile":"assets/art/icon/311701.png","alt":"assets/art/portrait/311701.png"},"3120e1":{"name":"Nautika","name_cn":"诺谛卡","cn_only":false,"patch":"2.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","damage":"Reality","tile":"assets/art/icon/312001.png","alt":"assets/art/portrait/312001.png"},"3121e1":{"name":"Moldir","name_cn":"莫莉德尔","cn_only":false,"patch":"2.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/312101.png","alt":"assets/art/portrait/312101.png"},"3123":{"name":"Ezio Auditore","name_cn":"艾吉奥·奥迪托雷","cn_only":false,"patch":"2.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Reality","tile":"assets/art/icon/312301.png","alt":"assets/art/portrait/312301.png"},"3125":{"name":"Rubuska","name_cn":"野树莓","cn_only":false,"patch":"3.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/312501.png","alt":"assets/art/portrait/312501.png"},"3126":{"name":"Sentinel","name_cn":"玛丽安娜","cn_only":false,"patch":"3.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/312601.png","alt":"assets/art/portrait/312601.png"},"3127":{"name":"Marsha","name_cn":"玛尔纱","cn_only":false,"patch":"3.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/312701.png","alt":"assets/art/portrait/312701.png"},"3128":{"name":"Charon","name_cn":"卡戎","cn_only":false,"patch":"3.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","damage":"Mental","tile":"assets/art/icon/312801.png","alt":"assets/art/portrait/312801.png"},"3132":{"name":"Corvus","name_cn":"告死鸟","cn_only":false,"patch":"3.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Mental","tile":"assets/art/icon/313201.png","alt":"assets/art/portrait/313201.png"},"3134e1":{"name":"Beryl","name_cn":"贝丽尔","cn_only":false,"patch":"3.2","e":1,"e_new":true,"e_patch":"4.0","stars":6,"afflatus":"Intellect","damage":"Mental","tile":"assets/art/icon/313401.png","alt":"assets/art/portrait/313401.png"},"3135":{"name":"Brume","name_cn":"灰调蓝","cn_only":false,"patch":"3.2","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Mental","tile":"assets/art/icon/313501.png","alt":"assets/art/portrait/313501.png"},"3139":{"name":"Lorentz Butterfly","name_cn":"洛伦兹蝴蝶","cn_only":false,"patch":"3.5","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Mental","tile":"assets/art/icon/313901.png","alt":"assets/art/portrait/313901.png"},"3140":{"name":"Cornerstone","name_cn":"奠基石","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/314001.png","alt":"assets/art/portrait/314001.png"},"3141":{"name":"Paper Heron","name_cn":"鹭鸶剪","cn_only":false,"patch":"3.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Reality","tile":"assets/art/icon/314101.png","alt":"assets/art/portrait/314101.png"},"3142":{"name":"Ramona","name_cn":"拉莫纳","cn_only":false,"patch":"3.5","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","damage":"Mental","tile":"assets/art/icon/314201.png","alt":"assets/art/portrait/314201.png"},"3143":{"name":"Enigma","name_cn":"哑谜","cn_only":false,"patch":"3.6","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","damage":"Reality","tile":"assets/art/icon/314301.png","alt":"assets/art/portrait/314301.png"},"3144":{"name":"Coppélia","name_cn":"珐琅眼","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/314401.png","alt":"assets/art/portrait/314401.png"},"3145":{"name":"Everecho","name_cn":"回声谣","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/314501.png","alt":"assets/art/portrait/314501.png"},"3146":{"name":"Rhiannon","name_cn":"小瑞安侬","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Mental","tile":"assets/art/icon/314601.png","alt":"assets/art/portrait/314601.png"},"3147":{"name":"Ms. Stranger","name_cn":"无名者","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Mental","tile":"assets/art/icon/314701.png","alt":"assets/art/portrait/314701.png"},"3149":{"name":"The Twins","name_cn":"双生舞伶","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Special","damage":"Reality","tile":"assets/art/icon/314901.png","alt":"assets/art/portrait/314901.png"},"3154":{"name":"Silverwing Eagle","name_cn":"银装小春雀儿","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":5,"afflatus":"Plant","damage":"Reality","tile":"assets/art/icon/315401.png","alt":"assets/art/portrait/315401.png"},"3155":{"name":"Huntsworn Lilya","name_cn":"狩勋女巫红弩箭","cn_only":true,"patch":"4.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Reality","tile":"assets/art/icon/315501.png","alt":"assets/art/portrait/315501.png"},"3156":{"name":"Hedone","name_cn":"赫多涅","cn_only":false,"patch":"3.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","damage":"Reality","tile":"assets/art/icon/315601.png","alt":"assets/art/portrait/315601.png"},"3157":{"name":"Narcissus","name_cn":"纳西索斯","cn_only":false,"patch":"3.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Mental","tile":"assets/art/icon/315701.png","alt":"assets/art/portrait/315701.png"},"3158":{"name":"Drake","name_cn":"德雷克","cn_only":true,"patch":"4.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Mental","tile":"assets/art/icon/315801.png","alt":"assets/art/portrait/315801.png"},"3159":{"name":"Perchta","name_cn":"佩施塔","cn_only":true,"patch":"4.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","damage":"Reality","tile":"assets/art/icon/315901.png","alt":"assets/art/portrait/315901.png"},"3160":{"name":"Evelyn","name_cn":"伊芙琳","cn_only":true,"patch":"4.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","damage":"Reality","tile":"assets/art/icon/316001.png","alt":"assets/art/portrait/316001.png"}}}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
+
+  const fullTitle = D.title + (D.patch ? `\u00a0- Patch ${D.patch}` : '');  // no-break space keeps the dash with the title on narrow screens
+  $('#title').textContent = fullTitle; document.title = fullTitle;
+  $('#updated').textContent = 'Updated ' + D.updated;
+
+  function affIcon(name) {
+    const src = D.afflatus_icons[name];
+    const s = el('span', 'aff-ico' + (src ? '' : ' dot'));
+    s.title = name;
+    if (src) { const i = el('img'); i.src = src; i.alt = name; s.append(i); }
+    else s.style.background = `var(--${name})`;
+    return s;
+  }
+
+  const tiles = [];
+  function tile(id) {
+    const c = D.chars[id];
+    const b = el('button', 'tile'); b.type = 'button';
+    b.setAttribute('aria-label', `${c.name}${c.e ? ' E' + c.e : ''}, ${c.stars} star ${c.afflatus}`);
+    const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
+    const ph = el('div', 'ph', c.name);
+    b.append(img, ph, el('span', 'name', c.name));
+    if (c.e) b.append(el('span', 'e-tag', `E${c.e}${c.e_new && c.e_patch ? ' ' + c.e_patch : ''}`));  // euphoria picked; patch if not on Global yet
+    if (c.cn_only) { const tag = c.patch || 'CN'; b.classList.add('cn'); b.append(el('span', 'cn-tag', tag), el('span', 'bo', tag)); }
+    b._c = c; b._img = img; b._ph = ph;
+    tiles.push(b);
+    return b;
+  }
+
+  function setArt() {
+    const alt = document.body.classList.contains('alt');
+    for (const t of tiles) {
+      const src = (alt && t._c.alt) || t._c.tile;
+      t._img.hidden = !src; t._ph.hidden = !!src;
+      if (src && t._img.getAttribute('src') !== src) t._img.src = src;
+    }
+  }
+
+  // Build tiers -> team cards
+  const tierEls = [];
+  const root = $('#tiers');
+  D.tiers.forEach((t) => {
+    const tier = el('section', 'tier');
+    const label = el('div', 'label'); label.style.background = t.color;
+    label.append(el('b', null, t.label));
+    if (t.desc) label.append(el('small', null, t.desc));
+    const row = el('div', 'row');
+    const teams = t.teams.map((tm) => {
+      const card = el('article', 'team');
+      if (tm.name) card.append(el('h2', null, tm.name));
+      const members = el('div', 'members');
+      const memberTiles = [];
+      for (let k = 0; k < D.team_size; k++) {
+        const slot = tm.slots[k] || [];
+        const s = el('div', 'slot' + (slot.length > 1 ? ' alts' : ''));
+        if (!slot.length) s.append(el('div', 'empty-tile'));
+        let altRow = null;
+        slot.forEach((id, i) => {
+          if (i === 1) { s.append(el('span', 'or', 'or')); altRow = el('div', 'alt-row'); s.append(altRow); }
+          const tl = tile(id); if (i) tl.classList.add('alt');
+          memberTiles.push(tl); (i ? altRow : s).append(tl);
+        });
+        members.append(s);
+      }
+      card.append(members);
+      if (tm.note) card.append(el('p', 'note', tm.note));
+      row.append(card);
+      return { card, tiles: memberTiles, name: (tm.name || '').toLowerCase() };
+    });
+    tier.append(label, row);
+    root.append(tier);
+    tierEls.push({ tier, teams });
+  });
+
+  // Filters
+  const state = { aff: new Set(), star: new Set(), q: '' };  // search is the only filter on the public site
+  function chips(container, values, set, render) {
+    for (const v of values) {
+      const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(set.has(v)));
+      render(b, v);
+      b.onclick = () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); apply(); };
+      $(container).append(b);
+    }
+  }
+
+  // Black out characters that aren't on Global yet (spoiler-free view for Global players)
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only);
+  let blackout = false;
+  function setBlackout(on) {
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    for (const t of tiles) if (t._c.cn_only) t.setAttribute('aria-label', on ? 'CN-only character (hidden)' : `${t._c.name}, ${t._c.stars} star ${t._c.afflatus}`);
+  }
+  const boBtn = el('button', 'chip', 'Black out CN'); boBtn.type = 'button';
+  boBtn.title = 'Hide characters that are not on the Global server yet';
+  // remember the visitor's choice only when they click (the site default applies until then)
+  const BO_KEY = 'r1999-blackout-cn-choice';
+  boBtn.onclick = () => {
+    setBlackout(!blackout); apply();
+    try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  };
+  if (hasCN) $('#f-view').append(boBtn);
+  if (D.has_alt) {
+    const btn = el('button', 'chip', 'Tall art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    btn.onclick = () => { const on = document.body.classList.toggle('alt'); btn.setAttribute('aria-pressed', on); setArt(); equalizeTeams(); };
+    $('#f-view').append(btn);
+  }
+  $('#f-view').hidden = $('#f-view').children.length <= 1;
+
+  const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
+  function charMatches(c, q) {
+    const hidden = blackout && c.cn_only;
+    return (!state.aff.size || (!hidden && state.aff.has(c.afflatus)))
+      && (!state.star.size || (!hidden && state.star.has(starKey(c.stars))))
+      && (!q || (!hidden && (c.name.toLowerCase().includes(q) || (c.name_cn || '').includes(q))));
+  }
+  // Every team card gets the height of the tallest one (notes vary in length), recomputed on layout changes.
+  function equalizeTeams() {
+    const cards = [...document.querySelectorAll('.team')];
+    cards.forEach((c) => { c.style.height = ''; });
+    const h = Math.max(0, ...cards.filter((c) => !c.hidden).map((c) => c.offsetHeight));
+    if (h) cards.forEach((c) => { c.style.height = h + 'px'; });
+  }
+  let eqTimer;
+  window.addEventListener('resize', () => { clearTimeout(eqTimer); eqTimer = setTimeout(equalizeTeams, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeTeams);
+
+  function apply() {
+    const q = state.q.trim().toLowerCase();
+    const active = state.aff.size || state.star.size || q;
+    let anyVisible = false, first = true;
+    for (const { tier, teams } of tierEls) {
+      let tierVisible = false;
+      for (const t of teams) {
+        const nameHit = q && t.name.includes(q);
+        let hit = false;
+        for (const tl of t.tiles) {
+          const m = charMatches(tl._c, nameHit ? '' : q);
+          tl.classList.toggle('hit', !!active && m);
+          hit = hit || m;
+        }
+        const show = !active || hit;
+        t.card.hidden = !show;
+        tierVisible = tierVisible || show;
+      }
+      tier.hidden = !tierVisible;
+      tier.classList.toggle('first', tierVisible && first);
+      if (tierVisible) first = false;
+      anyVisible = anyVisible || tierVisible;
+    }
+    $('#empty').hidden = anyVisible;
+    $('#tiers').hidden = !anyVisible;
+    equalizeTeams();
+  }
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; apply(); });
+
+  // Tooltip
+  const tip = $('#tip');
+  function showTip(t) {
+    const c = t._c; tip.replaceChildren();
+    const meta = el('div', 'meta');
+    if (blackout && c.cn_only) {
+      meta.append(c.patch ? `Released on CN in ${c.patch}; not on Global yet` : 'Not on the Global server yet');
+      tip.append(el('h3', null, 'CN-only character'), meta);
+    } else {
+      meta.append(el('span', null, '★'.repeat(c.stars)), el('span', null, '· ' + c.afflatus));
+      if (c.cn_only) meta.append(el('span', null, c.patch ? `· CN ${c.patch}, not on Global yet` : '· CN only'));
+      tip.append(el('h3', null, c.name));
+      if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
+      tip.append(meta);
+      if (c.e) {
+        const em = el('div', 'meta', `Euphoria ${c.e}` + (c.e_new ? ` · added on CN${c.e_patch ? ' in ' + c.e_patch : ''}, not on Global yet` : ''));
+        em.style.marginTop = '3px'; tip.append(em);
+      }
+    }
+    const r = t.getBoundingClientRect();
+    tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2));
+    let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hide = () => tip.classList.remove('show');
+  for (const t of tiles) {
+    t.addEventListener('mouseenter', () => showTip(t));
+    t.addEventListener('focus', () => showTip(t));
+    t.addEventListener('click', () => showTip(t));
+    t.addEventListener('mouseleave', hide);
+    t.addEventListener('blur', hide);
+  }
+  window.addEventListener('scroll', hide, { passive: true });
+
+  let saved = null;
+  try { saved = localStorage.getItem(BO_KEY); localStorage.removeItem('r1999-blackout-cn'); } catch (e) { /* storage unavailable */ }
+  if (hasCN) setBlackout(saved != null ? saved === '1' : !!D.blackout_cn);
+  setArt();
+  apply();
+})();
+</script>
+</body>
+</html>
