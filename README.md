@@ -37,7 +37,7 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
    [S | #e8573f | Clears all current content]
    Team name: Member, Member, Member / Alternative, Member | optional note
    ```
-   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill. A `-` marks an empty slot so positions are kept: `Lucy, -, -, Aleph` puts Aleph in slot 4. In a note, `\n` starts a new line (the editor writes this for you when you press Enter in a note).
+   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill. A `-` marks an empty slot so positions are kept: `Lucy, -, -, Aleph` puts Aleph in slot 4. Characters with euphorias are picked as a euphoria version: `Druvis III E2`. A name without `E1`/`E2` means E1, and the editor always writes the euphoria out. In a note, `\n` starts a new line (the editor writes this for you when you press Enter in a note).
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 
@@ -86,7 +86,7 @@ The site follows the **CN server**. A character is included once the CN data fla
 
 - **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. To make blacked-out the default, set `blackout_cn: yes` at the top of `tiers.txt` (or `no` to start with everyone visible).
 - **Patch badges:** CN-only characters show the CN patch they debuted in (e.g. **4.1**), taken from the earliest CN banner featuring them. Characters that never had a banner get the patch of the character released just before them.
-- **Euphoria badges:** characters with a euphoria that's on CN but not Global yet show **E1** or **E2** plus the patch it arrived in (e.g. **E2 4.1**). The update finds these by comparing the CN and Global euphoria tables. The euphoria data has no patch field, so the patch comes from the data repo's update history, and the result is cached in `data/euphoria_patches.json`.
+- **Euphoria badges:** every euphoria pick shows **E1** or **E2**. If that euphoria is on CN but not Global yet, the badge adds the patch it arrived in (e.g. **E2 4.1**). The update finds these by comparing the CN and Global euphoria tables. The euphoria data has no patch field, so the patch comes from the data repo's update history, and the result is cached in `data/euphoria_patches.json`.
 - **Badges update themselves:** once Global catches up (say, to 4.0), the next update drops every 4.0 badge, because those characters and euphorias are no longer ahead of Global.
 - **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.
 - Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.

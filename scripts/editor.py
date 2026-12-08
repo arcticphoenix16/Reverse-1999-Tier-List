@@ -25,7 +25,9 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from build_site import AFFLATUS_ICON_DIR, TEAM_SIZE, escape_note, make_lookup, parse_tiers, resolve_tiers
+from build_site import (
+    AFFLATUS_ICON_DIR, TEAM_SIZE, escape_note, make_lookup, member_key, parse_tiers, resolve_tiers, split_key,
+)
 from common import (
     ART_MANIFEST_JSON, CHARACTERS_JSON, SITE_DIR, TIERS_TXT, load_art_sources,
     load_json, load_overrides,
@@ -73,23 +75,28 @@ def load_state() -> dict:
     text = TIERS_TXT.read_text(encoding="utf-8") if TIERS_TXT.exists() else ""
     meta, tiers = parse_tiers(text)
     _placed, errors = resolve_tiers(tiers, make_lookup(chars, load_overrides()))
-    used = {i for t in tiers for tm in t["teams"] for s in tm["slots"] for i in s}
+    used = {split_key(k)[0] for t in tiers for tm in t["teams"] for s in tm["slots"] for k in s}
+
+    # One pick per character, or one per euphoria for characters that have them ("Druvis III E1", "... E2").
+    picks = {}
+    for c in chars:
+        if not (c["released"] or c["id"] in used):
+            continue
+        base = {
+            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
+            "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
+            "released": c["released"],
+            "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
+        }
+        for eu in (c.get("euphorias") or [{"e": 0, "new": False, "patch": None}]):
+            picks[member_key(c["id"], eu["e"])] = {**base, "e": eu["e"], "e_new": eu["new"], "e_patch": eu["patch"]}
     return {
         "meta": meta,
         "tiers": tiers,
         "warnings": errors,
         "restart_needed": code_changed(),
         "team_size": TEAM_SIZE,
-        "chars": {
-            c["id"]: {
-                "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
-                "euph": max(c.get("new_euphorias") or [], key=lambda e: e["e"], default=None),
-                "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
-                "released": c["released"],
-                "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
-            }
-            for c in chars if c["released"] or c["id"] in used
-        },
+        "chars": picks,
         "afflatus_icons": {p.stem: p.relative_to(SITE_DIR).as_posix() for p in sorted(AFFLATUS_ICON_DIR.glob("*.png"))},
     }
 
@@ -128,17 +135,19 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
     for c in chars:
         names.setdefault(c["name"].casefold(), []).append(c["id"])
 
-    def ref(cid: int) -> str:
-        c = by_id.get(int(cid))
+    def ref(key) -> str:
+        cid, e = split_key(key)
+        suffix = f" E{e}" if e else ""
+        c = by_id.get(cid)
         if not c:
             raise ValueError(f"unknown character id {cid}")
         n = c["name"]
         if not n.isascii() and c["id"] in latin_alias:
-            return latin_alias[c["id"]]
+            return latin_alias[c["id"]] + suffix
         # fall back to the id if the name is ambiguous or contains syntax characters
         if len(names[n.casefold()]) > 1 or any(ch in n for ch in ",/|:[]#"):
-            return str(c["id"])
-        return n
+            return str(c["id"]) + suffix
+        return n + suffix
 
     lines = [header, ""] if header else []
     keys = [k for k in META_ORDER if k in meta] + [k for k in meta if k not in META_ORDER]

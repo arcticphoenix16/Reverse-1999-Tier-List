@@ -108,7 +108,7 @@
   .tile .aff.dot { width: 9px; height: 9px; left: 4px; top: 4px; }
   .tile .cn-tag { position: absolute; right: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
   .tile.alt .cn-tag { font-size: 7px; padding: 1px 2px; }
-  .tile .e-tag { position: absolute; right: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #6b3fa0; color: #fff; white-space: nowrap; }
+  .tile .e-tag { position: absolute; left: 2px; bottom: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; background: #6b3fa0; color: #fff; white-space: nowrap; }
   .tile.alt .e-tag { font-size: 7px; padding: 1px 2px; }
   .tile.alt .aff { transform: scale(.8); transform-origin: top left; }
   .member { cursor: grab; }
@@ -229,11 +229,11 @@
   function charTile(id, cls) {
     const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
     const t = el('div', 'tile ' + (cls || ''));
-    t.title = `${c.name}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}${!c.cn_only && c.euph ? ` · Euphoria ${c.euph.e} on CN${c.euph.patch ? ' ' + c.euph.patch : ''}, not on Global yet` : ''}`;
+    t.title = `${c.name}${c.e ? ' E' + c.e : ''}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}${c.e_new ? ` · Euphoria ${c.e} on CN${c.e_patch ? ' ' + c.e_patch : ''}, not on Global yet` : ''}`;
     if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
     else t.append(el('div', 'ph', c.name));
     if (c.cn_only) t.append(el('span', 'cn-tag', c.patch || 'CN'));
-    else if (c.euph) t.append(el('span', 'e-tag', `E${c.euph.e}${c.euph.patch ? ' ' + c.euph.patch : ''}`));
+    if (c.e) t.append(el('span', 'e-tag', `E${c.e}${c.e_new && c.e_patch ? ' ' + c.e_patch : ''}`));
     return t;
   }
 
@@ -388,7 +388,7 @@
         if (ai === 1) { s.append(el('span', 'or', 'or')); altRow = el('div', 'alt-row'); s.append(altRow); }
         const t = charTile(id, 'member' + (ai ? ' alt' : '')); t.draggable = true; t.tabIndex = 0;
         t.addEventListener('dragstart', (e) => { e.stopPropagation(); drag = { id, slot }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(id)); dragBegin(); });
-        t.append(btn('rm', '×', `Remove ${CH[id] ? CH[id].name : id}`, (e) => { e.stopPropagation(); commit(() => removeMember(slot, id)); }));
+        t.append(btn('rm', '×', `Remove ${CH[id] ? CH[id].name + (CH[id].e ? ' E' + CH[id].e : '') : id}`, (e) => { e.stopPropagation(); commit(() => removeMember(slot, id)); }));
         // drop another character from this same slot onto this one = swap their places
         // (e.g. drag an alternative onto the main character to make it the main pick)
         setDropTarget(t, () => isChar() && drag.slot === slot && drag.id !== id, (d) => commit(() => {
@@ -434,15 +434,15 @@
   function renderPicker() {
     const q = pf.q.trim().toLowerCase();
     const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
-    const ids = Object.keys(CH).map(Number).filter((id) => CH[id].released)
-      // newest first: position in the CN data (tracks release order), then internal id
-      .sort((a, b) => (CH[b].order ?? -1) - (CH[a].order ?? -1) || b - a);
+    // picks are "3003" or "3003e2" (character + euphoria); newest characters first, then E1 before E2
+    const ids = Object.keys(CH).filter((k) => CH[k].released)
+      .sort((a, b) => (CH[b].order ?? -1) - (CH[a].order ?? -1) || parseInt(b, 10) - parseInt(a, 10) || (CH[a].e || 0) - (CH[b].e || 0));
     const pk = $('#picker'); pk.replaceChildren();
     for (const id of ids) {
       const c = CH[id];
       if (pf.aff.size && !pf.aff.has(c.afflatus)) continue;
       if (pf.star.size && !pf.star.has(starKey(c.stars))) continue;
-      if (q && !c.name.toLowerCase().includes(q) && !(c.name_cn || '').includes(q)) continue;
+      if (q && !`${c.name}${c.e ? ' e' + c.e : ''}`.toLowerCase().includes(q) && !(c.name_cn || '').includes(q)) continue;
       const t = charTile(id, 'pick'); t.draggable = true; t.tabIndex = 0; t.setAttribute('role', 'button');
       t.addEventListener('click', () => pickCharacter(id));
       t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCharacter(id); } });

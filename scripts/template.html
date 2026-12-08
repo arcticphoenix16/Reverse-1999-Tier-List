@@ -100,7 +100,7 @@
   body.alt .tile .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 4px; font-size: 11px; text-align: center;
                          background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; }
   body:not(.alt) .tile .name { display: none; }
-  .tile .cn-tag { position: absolute; right: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .04em;
+  .tile .cn-tag { position: absolute; left: 3px; top: 3px; font: 700 9px/1 Inter, system-ui, sans-serif; letter-spacing: .04em;
                   padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; }
   .tile .bo { display: none; }
   /* euphoria on CN that Global doesn't have yet, e.g. "E2 4.1" */
@@ -199,11 +199,11 @@
   function tile(id) {
     const c = D.chars[id];
     const b = el('button', 'tile'); b.type = 'button';
-    b.setAttribute('aria-label', `${c.name}, ${c.stars} star ${c.afflatus}`);
+    b.setAttribute('aria-label', `${c.name}${c.e ? ' E' + c.e : ''}, ${c.stars} star ${c.afflatus}`);
     const img = el('img', 'art'); img.alt = ''; img.loading = 'lazy';
     const ph = el('div', 'ph', c.name);
     b.append(img, ph, el('span', 'name', c.name));
-    if (c.euph && !c.cn_only) b.append(el('span', 'e-tag', `E${c.euph.e}${c.euph.patch ? ' ' + c.euph.patch : ''}`));
+    if (c.e) b.append(el('span', 'e-tag', `E${c.e}${c.e_new && c.e_patch ? ' ' + c.e_patch : ''}`));  // euphoria picked; patch if not on Global yet
     if (c.cn_only) { const tag = c.patch || 'CN'; b.classList.add('cn'); b.append(el('span', 'cn-tag', tag), el('span', 'bo', tag)); }
     b._c = c; b._img = img; b._ph = ph;
     tiles.push(b);
@@ -350,8 +350,8 @@
       tip.append(el('h3', null, c.name));
       if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
       tip.append(meta);
-      if (c.euph && !c.cn_only) {
-        const em = el('div', 'meta', `Euphoria ${c.euph.e} added on CN${c.euph.patch ? ' in ' + c.euph.patch : ''}; not on Global yet`);
+      if (c.e) {
+        const em = el('div', 'meta', `Euphoria ${c.e}` + (c.e_new ? ` · added on CN${c.e_patch ? ' in ' + c.e_patch : ''}, not on Global yet` : ''));
         em.style.marginTop = '3px'; tip.append(em);
       }
     }

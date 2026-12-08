@@ -109,24 +109,54 @@ def make_lookup(chars: list, overrides: dict) -> dict:
     return lookup
 
 
+EUPH_SUFFIX_RE = re.compile(r"^(.*?)\s+[Ee]([1-9])$")
+
+
+def member_key(cid: int, e: int = 0) -> str:
+    """A pick is a character, or a character with a specific euphoria: "3003" or "3003e2"."""
+    return f"{cid}e{e}" if e else str(cid)
+
+
+def split_key(key) -> tuple:
+    m = re.fullmatch(r"(\d+)(?:e(\d+))?", str(key))
+    return int(m.group(1)), int(m.group(2) or 0)
+
+
 def resolve_tiers(tiers: list, lookup: dict):
-    """Replace member names with character ids. Returns (placed_ids, errors)."""
+    """Replace member names with pick keys ("3003e2"). Returns (placed_keys, errors).
+
+    Characters with euphorias are only picked as a euphoria version: "Druvis III E2".
+    A name without "E1"/"E2" for such a character means E1.
+    """
     errors, placed = [], set()
 
     def resolve(name: str, lineno: int):
-        c = lookup.get(fold(name)) or lookup.get(name)
-        if c:
-            return c
-        hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
-        sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
-        errors.append(f"line {lineno}: unknown character '{name}'{sug}")
-        return None
+        c, e = lookup.get(fold(name)) or lookup.get(name), 0
+        if not c:
+            m = EUPH_SUFFIX_RE.match(name)
+            if m:
+                c, e = lookup.get(fold(m.group(1))) or lookup.get(m.group(1)), int(m.group(2))
+        if not c:
+            hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
+            sug = f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else ""
+            errors.append(f"line {lineno}: unknown character '{name}'{sug}")
+            return None
+        count = len(c.get("euphorias") or [])
+        if count and not e:
+            e = 1
+        if e and not count:
+            errors.append(f"line {lineno}: {c['name']} has no euphoria (remove 'E{e}')")
+            return None
+        if e > count:
+            errors.append(f"line {lineno}: {c['name']} only has {count} euphoria{'s' if count > 1 else ''} (got 'E{e}')")
+            return None
+        return member_key(c["id"], e)
 
     for tier in tiers:
         for team in tier["teams"]:
             slots = []
             for slot in team["slots"]:
-                ids = [c["id"] for c in (resolve(n, team["line"]) for n in slot) if c]
+                ids = [k for k in (resolve(n, team["line"]) for n in slot) if k]
                 placed.update(ids)
                 slots.append(ids)  # may be empty: keeps the slot's position
             team["slots"] = slots
@@ -151,6 +181,7 @@ def main() -> None:
         die(str(e))
     placed, errors = resolve_tiers(tiers, lookup)
     names = {c["id"]: c["name"] for c in chars}
+    names = {k: names[split_key(k)[0]] + (f" E{split_key(k)[1]}" if split_key(k)[1] else "") for k in placed} | names
     for tier in tiers:
         for team in tier["teams"]:
             if len(team["slots"]) > TEAM_SIZE:
@@ -161,15 +192,17 @@ def main() -> None:
         print("tiers.txt has problems:\n  " + "\n  ".join(errors), file=sys.stderr)
         sys.exit(1)
 
-    used = placed
+    by_id = {c["id"]: c for c in chars}
     payload_chars = {}
-    for c in chars:
-        if c["id"] not in used:
-            continue
-        art = manifest.get(str(c["id"]), {})
-        payload_chars[c["id"]] = {
+    for key in sorted(placed):
+        cid, e = split_key(key)
+        c = by_id[cid]
+        art = manifest.get(str(cid), {})
+        eu = next((x for x in c.get("euphorias") or [] if x["e"] == e), None)
+        payload_chars[key] = {
             "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
-            "euph": max(c.get("new_euphorias") or [], key=lambda e: e["e"], default=None),
+            "e": e,                                               # euphoria picked (0 = character has none)
+            "e_new": bool(eu and eu["new"]), "e_patch": eu["patch"] if eu and eu["new"] else None,
             "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
             "tile": art.get(site_cfg["tile"]),
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
@@ -200,7 +233,7 @@ def main() -> None:
     n_teams = sum(len(t["teams"]) for t in tiers)
     log(f"Built docs/index.html: {len(tiers)} tiers, {n_teams} teams, {len(placed)} characters used"
         + ".")
-    no_art = sorted(payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"])
+    no_art = sorted({payload_chars[i]["name"] for i in placed if not payload_chars[i]["tile"]})
     if no_art:
         log("No art yet for: " + ", ".join(no_art) + "  (run scripts/fetch_art.py)")
     if not afflatus_icons:

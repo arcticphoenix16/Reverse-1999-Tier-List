@@ -126,15 +126,21 @@ def euphoria_patches(new_facets: set, offline: bool) -> dict:
     return cache
 
 
-def new_euphorias(cn_destiny: list, gl_destiny: list, offline: bool) -> dict:
-    """character id -> [{"e": 1|2, "patch": "4.1"}] for euphorias on CN that Global doesn't have yet."""
+def all_euphorias(cn_destiny: list, gl_destiny: list, offline: bool) -> dict:
+    """character id -> [{"e": 1, "new": bool, "patch": "4.1"|None}, ...] for every euphoria on CN.
+
+    "new" marks euphorias Global doesn't have yet; only those get a patch.
+    """
     facets = lambda rows: {(row["heroId"], f) for row in rows or [] for f in str(row.get("facetsId", "")).split("#") if f}
     gl = {f for _h, f in facets(gl_destiny)}
-    new = [(h, f) for h, f in sorted(facets(cn_destiny)) if f not in gl]
-    patches = euphoria_patches({f for _h, f in new}, offline) if new else {}
+    cn = sorted(facets(cn_destiny))
+    new = {f for _h, f in cn if f not in gl}
+    patches = euphoria_patches(new, offline) if new else {}
     out: dict[int, list] = {}
-    for h, f in new:
-        out.setdefault(h, []).append({"e": int(f) % 100, "patch": patches.get(f)})  # 306601 -> E1, 304102 -> E2
+    for h, f in cn:
+        out.setdefault(h, []).append({"e": int(f) % 100, "new": f in new, "patch": patches.get(f) if f in new else None})
+    for lst in out.values():
+        lst.sort(key=lambda x: x["e"])  # 306601 -> E1, 304102 -> E2
     return out
 
 
@@ -209,7 +215,7 @@ def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, ov
             "cn_only": released and not released_global,
             "patch": patches.get(cid, (None, False))[0],          # CN debut patch, e.g. "4.1"
             "patch_inferred": patches.get(cid, (None, False))[1],
-            "new_euphorias": euphorias.get(cid, []),                # euphorias on CN that Global doesn't have yet
+            "euphorias": euphorias.get(cid, []),                    # every euphoria on CN; "new" = not on Global yet
         })
     return out
 
@@ -230,7 +236,7 @@ def main() -> None:
     before = {c["id"]: c for c in (load_json(CHARACTERS_JSON, []) or [])}
     en_names = load_english_names(raw["global"]["character.json"])
     patches = debut_patches(load_json(CACHE_DIR / "cn" / "summon_pool.json", []), raw["cn"]["character.json"])
-    euphorias = new_euphorias(load_json(CACHE_DIR / "cn" / DESTINY_FILE, []), load_json(CACHE_DIR / "global" / DESTINY_FILE, []),
+    euphorias = all_euphorias(load_json(CACHE_DIR / "cn" / DESTINY_FILE, []), load_json(CACHE_DIR / "global" / DESTINY_FILE, []),
                               args.offline)
     data = normalize(raw["cn"]["character.json"], raw["cn"]["skin.json"],
                      raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names, patches, euphorias)
@@ -242,7 +248,7 @@ def main() -> None:
     if cn_only:
         log("CN-only, by debut patch: " + ", ".join(
             f"{c['name']} {c['patch'] or '?'}{' (inferred)' if c.get('patch_inferred') else ''}" for c in cn_only))
-    euph = [f"{c['name']} E{e['e']} {e['patch'] or '?'}" for c in released if not c["cn_only"] for e in c["new_euphorias"]]
+    euph = [f"{c['name']} E{e['e']} {e['patch'] or '?'}" for c in released for e in c["euphorias"] if e["new"]]
     if euph:
         log("Euphorias on CN, not on Global yet: " + ", ".join(euph))
     if not en_names:
