@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
+  :root {
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
+    --mini: 30px; --col: 150px; --carry: 210px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 28px 20px 48px; }
+  /* top bar: site navigation tabs and theme toggle, the same on every page and screen size */
+  .side { display: flex; align-items: stretch; gap: 0 22px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .side .brand { display: flex; flex-direction: column; justify-content: center; font: 800 16px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em; padding: 10px 0; white-space: nowrap; }
+  .side .brand small { margin-top: 2px; font: 600 10px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+  .side nav { display: flex; align-items: stretch; gap: 4px; }
+  .side nav a { display: flex; align-items: center; padding: 0 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; font-size: 14px;
+                border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .side nav a:hover { color: var(--ink); background: var(--hover); }
+  .side nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+  .side .theme-btn { margin: auto 0 auto auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .side .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .side { flex-wrap: wrap; padding: 0 12px; gap: 0 10px; }
+    .side .brand { padding: 8px 0 4px; }
+    .side .theme-btn { margin: 8px 0 4px auto; padding: 3px 10px; font-size: 12px; }
+    .side nav { order: 3; width: 100%; }
+    .side nav a { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; }
+  }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
+           border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+  h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+  .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+  .about.one { grid-template-columns: 1fr; }
+  .about h2 { font: 700 12px/1.2 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
+  .about .txt { white-space: pre-line; margin: 0; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-right: 2px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.boss { padding: 2px 10px 2px 2px; }
+  .chip.boss img { width: 30px; height: 22px; object-fit: cover; border-radius: 999px; }
+  .chip.boss[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+  .eras button { border: 1px solid var(--line); background: var(--panel); color: var(--ink-dim); font: inherit; font-size: 13px; padding: 5px 13px; cursor: pointer; border-radius: 8px; }
+  .eras button:hover { border-color: var(--accent); color: var(--ink); }
+  .eras button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .linkbtn { background: none; border: 0; color: var(--ink-dim); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
+                       padding: 6px 10px; font: inherit; min-width: 210px; }
+  input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .hint { color: var(--ink-dim); font-size: 12px; margin: 0 0 10px; }
+
+  /* the table scrolls sideways; the carry column and the boss header stay put */
+  .scroller { width: fit-content; max-width: 100%; overflow: auto; max-height: calc(100vh - 40px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: separate; border-spacing: 0; }
+  th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; vertical-align: top; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--panel-2); font-weight: 600; text-align: center; }
+  thead th.carry-h { left: 0; z-index: 4; text-align: left; vertical-align: bottom; padding: 10px 12px; }
+  thead th.total-h { vertical-align: bottom; padding: 10px; }
+  .sortable { cursor: pointer; user-select: none; }
+  .sortable:hover { background: var(--hover); }
+  .sort-mark { color: var(--accent); font-size: 11px; margin-left: 4px; }
+  th.boss { width: var(--col); min-width: var(--col); }
+  th.boss .art { display: block; width: 100%; height: 92px; object-fit: cover; object-position: center 30%; background: var(--tile-bg); }
+  th.boss .art.none { display: flex; align-items: center; justify-content: center; color: var(--ink-dim); font-size: 11px; }
+  th.boss .bn { padding: 6px 8px 7px; line-height: 1.25; }
+  th.boss .bn b { display: block; font-size: 12.5px; font-weight: 600; }
+  th.boss .bn small { display: block; color: var(--ink-dim); font-size: 11px; font-weight: 400; }
+  .ptag { display: inline-block; font: 700 9px/1 Inter, system-ui, sans-serif; padding: 2px 4px; border-radius: 3px; background: var(--chip-bg); color: var(--ink-dim); margin-left: 4px; vertical-align: 1px; }
+  .ptag.cn { background: #b3261e; color: #fff; }
+
+  tbody th { position: sticky; left: 0; z-index: 2; background: var(--panel-2); text-align: left; font-weight: 400; }
+  .carry { display: flex; align-items: center; gap: 9px; padding: 7px 10px 7px 8px; width: var(--carry); }
+  .rank { width: 24px; text-align: right; font: 800 15px/1 Inter, system-ui, sans-serif; color: var(--ink-dim); flex: none; }
+  tr.top1 .rank { color: var(--gold); }
+  .carry .nm { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
+  .carry .nm .ast { color: var(--accent); cursor: help; margin-left: 1px; }
+  .carry .sub { color: var(--ink-dim); font-size: 11.5px; }
+  td.total { text-align: right; padding: 10px 12px; font: 700 15px/1 Inter, system-ui, sans-serif; white-space: nowrap; background: var(--total-bg); }
+  td.total small { display: block; color: var(--ink-dim); font-size: 11px; font-weight: 500; margin-top: 4px; }
+  td.cell { position: relative; padding: 6px 7px 7px; }
+  td.cell .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--dash); }
+  td.cell.best .bar { background: var(--gold); }
+  td.cell .sc { font: 700 14px/1 Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+  td.cell.best .sc { color: var(--gold); }
+  td.cell .sc .crown { font-size: 11px; }
+  td.cell .sc .cn { color: var(--ink-dim); font-weight: 500; font-size: 11px; cursor: help; }
+  td.cell.empty { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--stripe) 6px 12px); }
+  body.noteams .team { display: none; }
+  body.noteams td.cell .sc { margin-bottom: 0; }
+  .team { display: flex; gap: 3px; }
+  tr.dim td.cell, tr.dim th { opacity: .35; }
+
+  .tile { position: relative; width: var(--mini); height: var(--mini); border-radius: 5px; overflow: hidden; background: var(--tile-bg);
+          border: 1.5px solid transparent; padding: 0; flex: none; cursor: pointer; }
+  .tile.big { width: 44px; height: 44px; border-radius: 7px; }
+  .tile.none { background: none; border: 1px dashed var(--dash-2); cursor: default; }
+  .tile:hover, .tile:focus-visible { border-color: var(--accent); outline: none; }
+  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 33%, transparent); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8px; color: var(--ink-dim); line-height: 1.1; padding: 1px; }
+  .tile .e-tag { position: absolute; right: 1px; top: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #6b3fa0; color: #fff; }
+  .tile.big .e-tag { font-size: 8px; padding: 2px 3px; }
+  .tile .cn-tag { position: absolute; left: 1px; top: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #b3261e; color: #fff; }
+  .tile .bo { display: none; }
+  body.blackout .tile.cn { background: #000; border-color: #000; }
+  body.blackout .tile.cn > :not(.bo) { display: none !important; }
+  body.blackout .tile.cn .bo { display: block; width: 100%; height: 100%; }
+  /* bosses not on Global yet: black out their art too */
+  body.blackout .boss-cn img { background: #000; filter: brightness(0); }
+
+  .footnotes { margin-top: 14px; color: var(--ink-dim); font-size: 13px; }
+  .footnotes p { margin: 0 0 4px; white-space: pre-line; }
+  .footnotes b { color: var(--ink); }
+  .empty-msg { padding: 28px; text-align: center; color: var(--ink-dim); }
+
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--card); box-shadow: 0 6px 20px var(--shadow); border: 1px solid var(--line);
+         border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
+  #tip.show { opacity: 1; }
+  #tip h3 { margin: 0 0 3px; font: 600 15px/1.2 Inter, system-ui, sans-serif; }
+  #tip .meta { color: var(--ink-dim); font-size: 12px; }
+  footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 640px) { :root { --col: 128px; --carry: 150px; --mini: 25px; } h1 { font-size: 26px; } .carry .sub { display: none; } }
+</style>
+</head>
+<body>
+<div class="side" role="banner">
+  <div class="brand">Reverse: 1999</div>
+  <nav><a href="../">Team Tier List</a><a href="./" aria-current="page">Mane's Bulletin Scores</a></nav>
+  <button class="theme-btn" id="theme-btn" type="button"></button>
+</div>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section class="about" id="about" aria-label="About these scores">
+    <div id="rules-box"><h2>Rules</h2><p class="txt" id="rules"></p></div>
+    <div id="disclaimer-box"><h2>Disclaimer</h2><p class="txt" id="disclaimer"></p></div>
+  </section>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Find a Character" aria-label="Find a character">
+    <div class="group" id="f-view"><span>View</span></div>
+  </div>
+  <div class="controls" id="era-row">
+    <div class="group eras" id="f-era" role="tablist" aria-label="Boss era"><span>Era</span></div>
+  </div>
+  <div class="controls">
+    <div class="group" id="f-boss"><span>Bosses</span></div>
+    <button class="linkbtn" id="all-bosses" type="button">Show All</button>
+  </div>
+  <p class="hint">Scores are each carry's best on every boss, in millions. Each boss era is scored separately; totals and ranks count only the bosses shown. Click a column header to sort by it.</p>
+
+  <div class="scroller"><table id="table"><thead></thead><tbody></tbody></table>
+    <div class="empty-msg" id="empty" hidden>No carries match this search.</div>
+  </div>
+  <div class="footnotes" id="footnotes"></div>
+
+  <footer>
+    Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const M = (v) => (v / 100).toFixed(2) + 'M';   // scores are stored in units of 10,000: 2773.1 = 27.73M
+
+  $('#title').textContent = D.title; document.title = D.title;
+  $('#updated').textContent = 'Updated ' + D.updated;
+  $('#rules').textContent = D.rules; $('#disclaimer').textContent = D.disclaimer;
+  $('#rules-box').hidden = !D.rules; $('#disclaimer-box').hidden = !D.disclaimer;
+  $('#about').hidden = !D.rules && !D.disclaimer;
+  $('#about').classList.toggle('one', !D.rules || !D.disclaimer);
+
+  // ---- view state (bosses shown, sort, teams, blackout), remembered per visitor ----
+  const KEY = 'r1999-mane-view';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* storage unavailable */ }
+  const hiddenBosses = new Set((saved.hidden || []).filter((n) => D.bosses.some((b) => b.name === n)));
+  let sort = saved.sort && (saved.sort === 'total' || D.bosses.some((b) => b.name === saved.sort)) ? saved.sort : 'total';
+  let showTeams = saved.teams !== false;
+  // eras with at least one boss on the page; default to the newest one that has scores
+  const eras = (D.eras || []).filter((e) => D.bosses.some((b) => b.era === e.era));
+  const hasScores = (e) => D.bosses.some((b, i) => b.era === e && D.rows.some((r) => r.cells[i]));
+  let era = eras.some((e) => e.era === saved.era) ? saved.era
+    : (([...eras].reverse().find((e) => hasScores(e.era)) || eras[eras.length - 1] || { era: 1 }).era);
+  const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({ hidden: [...hiddenBosses], sort, teams: showTeams, era })); } catch (e) { /* ignore */ } };
+
+  const BO_KEY = 'r1999-blackout-cn-choice';   // shared with the tier list page
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only) || D.bosses.some((b) => !b.on_global);
+  let blackout = false;
+
+  // names of CN-only characters and bosses, swapped for a neutral label while blacked out
+  const maskedEls = [];
+  function masked(real, label) { const s = el('span', null, real); s.dataset.real = real; s.dataset.masked = label; maskedEls.push(s); return s; }
+
+  // ---- tiles ----
+  const tiles = [];
+  function tile(key, big) {
+    if (!key) return el('span', 'tile none');
+    const c = D.chars[key];
+    const b = el('button', 'tile' + (big ? ' big' : '')); b.type = 'button'; b._c = c;
+    b.setAttribute('aria-label', c.name + (c.e ? ' E' + c.e : ''));
+    if (c.tile) { const i = el('img'); i.src = c.tile; i.alt = ''; i.loading = 'lazy'; b.append(i); }
+    else b.append(el('span', 'ph', c.name));
+    if (c.e) b.append(el('span', 'e-tag', 'E' + c.e));
+    if (c.cn_only) { b.classList.add('cn'); b.append(el('span', 'cn-tag', c.patch || 'CN'), el('span', 'bo')); }
+    b.addEventListener('mouseenter', () => showTip(b)); b.addEventListener('focus', () => showTip(b)); b.addEventListener('click', () => showTip(b));
+    b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip);
+    tiles.push(b);
+    return b;
+  }
+  const tip = $('#tip');
+  function showTip(t) {
+    const c = t._c; tip.replaceChildren();
+    if (blackout && c.cn_only) {
+      tip.append(el('h3', null, 'CN-Only Character'), el('div', 'meta', c.patch ? `Released on CN in ${c.patch}; not on Global yet` : 'Not on Global yet'));
+    } else {
+      tip.append(el('h3', null, c.name + (c.e ? ` E${c.e}` : '')));
+      tip.append(el('div', 'meta', '★'.repeat(c.stars) + ' · ' + c.afflatus + (c.cn_only ? ` · CN ${c.patch || ''}, not on Global yet` : '')));
+      if (c.e_new) tip.append(el('div', 'meta', `Euphoria ${c.e} added on CN${c.e_patch ? ' in ' + c.e_patch : ''}, not on Global yet`));
+    }
+    const r = t.getBoundingClientRect(); tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + 'px';
+    let y = r.top - h - 8; if (y < 8) y = r.bottom + 8; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.classList.remove('show'); }
+  document.querySelector('.scroller').addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  // ---- rows (built once, re-ordered and re-filled on every change) ----
+  const best = D.bosses.map((_, i) => Math.max(0, ...D.rows.map((r) => (r.cells[i] ? r.cells[i].s : 0))));
+  const rows = D.rows.map((r) => {
+    const tr = el('tr');
+    const th = el('th'); const carry = el('div', 'carry');
+    const rank = el('span', 'rank');
+    const info = el('div'); const nm = el('div', 'nm');
+    const base = r.name.replace(/\*+$/, ''); const c0 = D.chars[r.icon];
+    nm.append(c0 && c0.cn_only ? masked(base, 'CN-Only Character') : base);
+    if (r.note || /\*$/.test(r.name)) { const a = el('span', 'ast', '*'); a.title = r.note || ''; nm.append(a); }
+    info.append(nm);
+    const c = D.chars[r.icon];
+    const icon = tile(r.icon, true);
+    carry.append(rank, icon, info); th.append(carry); tr.append(th);
+    const total = el('td', 'total'); tr.append(total);
+    const cells = D.bosses.map((b, i) => {
+      const cell = r.cells[i]; const td = el('td', 'cell' + (cell ? '' : ' empty'));
+      const ts = [];
+      if (cell) {
+        const sc = el('div', 'sc');
+        if (cell.s >= best[i]) { td.classList.add('best'); sc.append(el('span', 'crown', '♛')); }
+        sc.append(M(cell.s));
+        if (cell.n) { const nt = el('span', 'cn', 'ⓘ'); nt.title = cell.n; sc.append(nt); }
+        const team = el('div', 'team');
+        for (let k = 0; k < D.team_size; k++) { const t = tile(cell.t[k], false); team.append(t); if (cell.t[k]) ts.push(t); }
+        const bar = el('div', 'bar'); bar.style.width = (100 * cell.s / (best[i] || 1)).toFixed(1) + '%';
+        td.append(sc, team, bar);
+      }
+      tr.append(td);
+      return { td, tiles: ts };
+    });
+    return { r, tr, rank, total, cells, icon, names: [r.name, c ? c.name : ''].join(' ').toLowerCase() };
+  });
+
+  // ---- header ----
+  const thead = $('#table thead'); const htr = el('tr'); thead.append(htr);
+  const carryH = el('th', 'carry-h', 'Main Carry'); htr.append(carryH);
+  const totalH = el('th', 'total-h sortable', 'Total'); htr.append(totalH);
+  totalH.onclick = () => { sort = 'total'; remember(); apply(); };
+  const bossHs = D.bosses.map((b) => {
+    const th = el('th', 'boss sortable' + (b.on_global ? '' : ' boss-cn')); th.title = 'Sort by this boss';
+    if (b.art) { const i = el('img', 'art'); i.src = b.art; i.alt = ''; i.loading = 'lazy'; th.append(i); }
+    else th.append(el('div', 'art none', 'no art'));
+    const bn = el('div', 'bn'); const nb = el('b'); nb.append(b.on_global ? b.name : masked(b.name, 'CN Boss'));
+    if (b.patch) nb.append(el('span', 'ptag' + (b.on_global ? '' : ' cn'), b.on_global ? b.patch : 'CN ' + b.patch));
+    bn.append(nb);
+    th.append(bn);
+    th.onclick = () => { sort = b.name; remember(); apply(); };
+    htr.append(th);
+    return th;
+  });
+
+  // ---- controls ----
+  const bossChips = D.bosses.map((b) => {
+    const ch = el('button', 'chip boss' + (b.on_global ? '' : ' boss-cn')); ch.type = 'button';
+    if (b.art) { const i = el('img'); i.src = b.art; i.alt = ''; ch.append(i); }
+    ch.append(b.on_global ? b.name.replace(/^The /, '') : masked(b.name.replace(/^The /, ''), 'CN Boss'));
+    ch.title = (hiddenBosses.has(b.name) ? 'Show ' : 'Hide ') + b.name;
+    ch.onclick = () => { hiddenBosses.has(b.name) ? hiddenBosses.delete(b.name) : hiddenBosses.add(b.name); if (sort === b.name && hiddenBosses.has(b.name)) sort = 'total'; remember(); apply(); };
+    $('#f-boss').append(ch);
+    return ch;
+  });
+  const eraTabs = eras.map((e) => {
+    const t = el('button', null, e.label); t.type = 'button'; t.setAttribute('role', 'tab');
+    t.onclick = () => { era = e.era; if (sort !== 'total' && !D.bosses.some((b) => b.name === sort && b.era === era)) sort = 'total'; remember(); apply(); };
+    $('#f-era').append(t);
+    return { t, era: e.era };
+  });
+  $('#era-row').hidden = eras.length < 2;
+  $('#all-bosses').onclick = () => { hiddenBosses.clear(); remember(); apply(); };
+  const teamBtn = el('button', 'chip', 'Show Team Composition'); teamBtn.type = 'button'; teamBtn.title = 'Show the team under each score';
+  teamBtn.onclick = () => { showTeams = !showTeams; remember(); apply(); };
+  $('#f-view').append(teamBtn);
+  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button'; boBtn.title = 'Hide characters that are not on the Global server yet';
+  boBtn.onclick = () => { setBlackout(!blackout); try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* ignore */ } apply(); };
+  if (hasCN) $('#f-view').append(boBtn);
+  function setBlackout(on) {
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    for (const m of maskedEls) m.textContent = on ? m.dataset.masked : m.dataset.real;
+  }
+  let q = '';
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
+
+  // footnotes for rows with a note (e.g. "Ramona*")
+  for (const r of D.rows.filter((r) => r.note)) {
+    const c0 = D.chars[r.icon]; const label = r.name.replace(/\*?$/, '*') + ' ';
+    const p = el('p'); const bl = el('b'); bl.append(c0 && c0.cn_only ? masked(label, 'CN-Only Character* ') : label); p.append(bl, r.note); $('#footnotes').append(p);
+  }
+
+  function matches(c) {
+    if (!c || (blackout && c.cn_only)) return false;
+    return c.name.toLowerCase().includes(q);
+  }
+
+  function apply() {
+    const shown = D.bosses.map((b) => b.era === era && !hiddenBosses.has(b.name));
+    eraTabs.forEach(({ t, era: e }) => t.setAttribute('aria-selected', String(e === era)));
+    if (sort !== 'total' && !D.bosses.some((b) => b.name === sort && b.era === era)) sort = 'total';
+    document.body.classList.toggle('noteams', !showTeams); teamBtn.setAttribute('aria-pressed', showTeams);
+    bossChips.forEach((ch, i) => { ch.hidden = D.bosses[i].era !== era; ch.setAttribute('aria-pressed', shown[i]); ch.title = (shown[i] ? 'Hide ' : 'Show ') + (blackout && !D.bosses[i].on_global ? 'this CN boss' : D.bosses[i].name); });
+    bossHs.forEach((th, i) => { th.hidden = !shown[i]; th.querySelector('.sort-mark')?.remove(); });
+    totalH.querySelector('.sort-mark')?.remove();
+    const markOn = sort === 'total' ? totalH : bossHs[D.bosses.findIndex((b) => b.name === sort)];
+    if (markOn) markOn.append(el('span', 'sort-mark', '▼'));
+
+    if (!q) for (const t of tiles) t.classList.remove('hit');
+    for (const row of rows) {
+      let sum = 0, n = 0;
+      row.cells.forEach((c, i) => { c.td.hidden = !shown[i]; if (shown[i] && row.r.cells[i]) { sum += row.r.cells[i].s; n++; } });
+      row.sum = sum; row.n = n;
+      row.total.replaceChildren(M(sum), el('small', null, `${n} of ${shown.filter(Boolean).length} bosses`));
+      row.inEra = row.r.era === era && D.bosses.some((b, i) => b.era === era && row.r.cells[i]);
+      // search: keep carries whose own character or any shown team has a match; highlight the hits
+      let hit = !q;
+      if (q) {
+        row.icon.classList.toggle('hit', !!row.icon._c && matches(row.icon._c));
+        hit = row.names.includes(q) && !(blackout && row.icon._c && row.icon._c.cn_only) || row.icon.classList.contains('hit');
+        row.cells.forEach((c, i) => c.tiles.forEach((t) => { const m = shown[i] && matches(t._c); t.classList.toggle('hit', m); hit = hit || m; }));
+      }
+      row.hit = hit;
+    }
+    const bi = D.bosses.findIndex((b) => b.name === sort);
+    const key = (row) => (bi >= 0 ? (row.r.cells[bi] ? row.r.cells[bi].s : -1) : row.sum);
+    const order = rows.slice().sort((a, b) => key(b) - key(a) || b.sum - a.sum);
+    // ranks always follow the total of the shown bosses; ties share a rank
+    const byTotal = rows.slice().sort((a, b) => b.sum - a.sum);
+    let prev = null, rk = 0;
+    byTotal.forEach((row, i) => { if (row.sum !== prev) { rk = i + 1; prev = row.sum; } row.rankN = rk; });
+    const tbody = $('#table tbody');
+    let any = false;
+    for (const row of order) {
+      row.rank.textContent = row.rankN; row.tr.classList.toggle('top1', row.rankN === 1 && row.sum > 0);
+      const vis = row.hit && row.inEra;
+      row.tr.hidden = !vis; any = any || vis;
+      tbody.append(row.tr);
+    }
+    $('#empty').hidden = any;
+    $('#empty').textContent = q ? 'No carries match this search.' : 'No scores for this era yet.';
+    $('#table').hidden = !any;
+  }
+
+  let bo = null;
+  try { bo = localStorage.getItem(BO_KEY); } catch (e) { /* ignore */ }
+  if (hasCN) setBlackout(bo != null ? bo === '1' : !!D.blackout_cn);
+  apply();
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
+})();
+</script>
+</body>
+</html>

@@ -6,3 +6,4 @@
 - `tiers.txt` is the user's content (the tier list itself). Don't rewrite it except through the editor or when asked.
 - Python standard library only (Pillow optional). Pipeline: `fetch_data.py` → `fetch_art.py` → `build_site.py`, all run by `scripts/update.py`. Public site output: `docs/`.
 - Art is © Bluepoch. Keep the footer credit in `scripts/template.html`.
+- **Importing scores into `mane.txt` (from a sheet or screenshot):** when a team member has euphorias, always pick their **latest** one (the highest E number in `data/characters.json` → `euphorias`), e.g. `Shamane E2`, not E1. Sources don't say which euphoria was used, and the newest one is almost always the one being played. Write it out explicitly (`Name E2`) instead of leaving the plain name, since a plain name means E1. Mention in your reply which characters this affected so the user can check.

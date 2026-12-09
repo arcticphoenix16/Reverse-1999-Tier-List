@@ -3,13 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team editor · R1999 tier list</title>
+<title>Team Tier List Editor · R1999</title>
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
   :root {
-    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --card: #2c251d; --line: #3a3128;
-    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #d9b26a; --danger: #e0664f;
-    --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
     --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
     --tile: 58px;
   }
   * { box-sizing: border-box; }
@@ -18,7 +34,7 @@
   button, input, textarea, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 10px 18px;
-         background: #120f0ce8; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+         background: var(--bar-bg); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .bar h1 { font: 700 22px/1 Georgia, serif; margin: 0 12px 0 0; }
   .bar .status { color: var(--ink-dim); font-size: 13px; margin-right: auto; }
   .bar .status.dirty { color: var(--accent); }
@@ -26,9 +42,10 @@
   .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 6px 12px; }
   .btn:hover:not(:disabled) { border-color: var(--accent); }
   .btn:disabled { opacity: .4; cursor: default; }
-  .btn.primary { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 600; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
   .btn.small { padding: 2px 8px; font-size: 12px; border-radius: 6px; }
   a.btn { text-decoration: none; color: var(--ink); }
+  .btn.current { border-color: var(--accent); color: var(--accent); cursor: default; }
   .icon-btn { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--ink-dim); padding: 2px 6px; line-height: 1.2; }
   .icon-btn:hover:not(:disabled) { border-color: var(--line); color: var(--ink); }
   .icon-btn:disabled { opacity: .3; cursor: default; }
@@ -36,14 +53,14 @@
 
   /* tier dock: drop targets for every tier, shown while dragging a team */
   .dock { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 7; display: flex; gap: 6px; align-items: center;
-          background: #0d0b09f2; border: 1px solid var(--accent); border-radius: 10px; padding: 8px 10px; box-shadow: 0 8px 30px #000a; }
+          background: var(--card); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 10px; box-shadow: 0 8px 30px var(--shadow); }
   .dock span { color: var(--ink-dim); font-size: 12px; margin-right: 4px; }
   .dock .dock-tier { min-width: 44px; padding: 8px 12px; border-radius: 7px; color: #1a1410; font: 700 18px Georgia, serif; border: 2px solid transparent; }
   .dock .dock-tier.drop-over { border-color: #fff; transform: scale(1.08); }
 
   .layout { display: grid; grid-template-columns: 1fr 360px; gap: 18px; padding: 18px; align-items: start; }
-  .banner.restart { border-color: var(--danger); background: #3a1410; color: #ffd5cc; font-weight: 600; }
-  .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid #7a4a2a; background: #2a1a12; border-radius: 8px; color: #f0c9a8; }
+  .banner.restart { border-color: var(--danger); background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+  .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid var(--banner-line); background: var(--banner-bg); border-radius: 8px; color: var(--banner-ink); }
   input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
   input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
 
@@ -58,7 +75,7 @@
 
   .tier { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
   .tier-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-  .tier-head.drop-over { background: #3a2f20; }
+  .tier-head.drop-over { background: var(--drop); }
   .tier-head .swatch { width: 34px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
   .tier-head .label-in { width: 70px; font: 700 18px Georgia, serif; text-align: center; }
   .tier-head .desc-in { flex: 1; min-width: 120px; }
@@ -83,22 +100,22 @@
   .slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px; border-radius: 7px;
           border: 1px solid transparent; min-width: calc(var(--tile) + 8px); height: calc(var(--tile) * 1.72 + 26px); }
   .alt-row { display: flex; gap: 3px; }
-  .slot.alts { border: 1px dashed #6b5b47; }
-  .slot.target { border: 1px solid var(--accent); box-shadow: 0 0 0 2px #d9b26a44; }
-  .slot.drop-over { border: 1px dashed var(--accent); background: #d9b26a1a; }
+  .slot.alts { border: 1px dashed var(--dash); }
+  .slot.target { border: 1px solid var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 27%, transparent); }
+  .slot.drop-over { border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
-  .empty-slot { width: var(--tile); height: var(--tile); border: 1px dashed #6b5b47; border-radius: 6px; background: none; color: var(--ink-dim); font-size: 22px; }
+  .empty-slot { width: var(--tile); height: var(--tile); border: 1px dashed var(--dash); border-radius: 6px; background: none; color: var(--ink-dim); font-size: 22px; }
   .empty-slot:hover, .slot.target .empty-slot { border-color: var(--accent); color: var(--accent); }
   /* while dragging, text fields must not swallow drops (they'd paste the drag text) */
   body.is-dragging input, body.is-dragging textarea { pointer-events: none; }
-  .member.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a66; }
+  .member.drop-over { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
   .team textarea { width: 100%; height: 100%; min-height: 50px; resize: none; font-size: 13px; }
-  .new-team { width: 100%; border: 1px dashed #6b5b47; border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
+  .new-team { width: 100%; border: 1px dashed var(--dash); border-radius: 9px; background: none; color: var(--ink-dim); padding: 18px; }
   .new-team:hover { border-color: var(--accent); color: var(--accent); }
   .add-tier { width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; background: none; color: var(--ink-dim); }
   .add-tier:hover { border-color: var(--accent); color: var(--accent); }
 
-  .tile { position: relative; width: var(--tile); height: var(--tile); border-radius: 6px; overflow: hidden; background: #0d0b09;
+  .tile { position: relative; width: var(--tile); height: var(--tile); border-radius: 6px; overflow: hidden; background: var(--tile-bg);
           border: 2px solid transparent; flex: none; padding: 0; }
   .tile.alt { width: calc(var(--tile) * .72); height: calc(var(--tile) * .72); }
   .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
@@ -131,17 +148,20 @@
   .pick:hover { border-color: var(--accent); }
   .hint { font-size: 12px; color: var(--ink-dim); margin-top: 8px; }
   kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 11px; }
-  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 8; background: #0d0b09f2; border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; max-width: 80vw; white-space: pre-wrap; font-size: 13px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 8; background: var(--card); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; max-width: 80vw; white-space: pre-wrap; font-size: 13px; }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; max-height: none; } }
 </style>
 </head>
 <body>
 <div class="bar">
-  <h1>Team editor</h1>
+  <h1>Team Tier List Editor</h1>
   <span class="status" id="status">Loading…</span>
+  <button class="btn" id="theme-btn" type="button"></button>
   <button class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
   <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
-  <a class="btn" href="/" target="_blank" rel="noopener">View site ↗</a>
+  <span class="btn current" aria-current="page">Team Tier List Editor</span>
+  <a class="btn" href="/mane-editor">Mane Score Editor</a>
+  <a class="btn" href="/" target="_blank" rel="noopener">View Site ↗</a>
 </div>
 <div class="dock" id="dock" hidden><span>Drop into tier</span></div>
 <div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page. Until then it keeps running the old version.</div>
@@ -151,9 +171,10 @@
     <div class="page-head">
       <input type="text" id="m-title" class="title-in" data-meta="title" placeholder="Page title" aria-label="Page title" title="Click to edit the page title">
       <label class="patch">Patch <input type="text" id="m-patch" data-meta="patch" placeholder="e.g. 4.1" aria-label="Patch this list is updated for"></label>
+      <label class="patch" title="Characters, euphorias and bosses from this patch or earlier are no longer treated as CN spoilers, on both public pages. Leave empty to use the datamined Global data.">Global is on <input type="text" id="m-global" data-meta="global_patch" placeholder="auto" aria-label="Patch the Global server is on"></label>
     </div>
     <div id="tiers"></div>
-    <button class="add-tier" id="add-tier">+ Add tier</button>
+    <button class="add-tier" id="add-tier">+ Add Tier</button>
   </main>
   <aside>
     <h2>Characters</h2>
@@ -340,7 +361,7 @@
 
     const body = el('div', 'tier-body'); body.style.setProperty('--tc', tier.color || COLORS[ti % COLORS.length]);
     tier.teams.forEach((team, mi) => body.append(renderTeam(tier, ti, team, mi)));
-    body.append(btn('new-team', '+ New team', 'Add a team to this tier', () => commit(() => {
+    body.append(btn('new-team', '+ New Team', 'Add a team to this tier', () => commit(() => {
       const team = padTeam({ name: '', note: '', slots: [] }); tier.teams.push(team); target = { team, slot: team.slots[0] };
     })));
     setDropTarget(body, isTeam, (d) => moveTeam(d, tier, tier.teams.length));
@@ -543,6 +564,15 @@
   });
 
   load().catch((e) => { $('#status').className = 'status err'; $('#status').textContent = 'Could not reach the editor server: ' + e.message; });
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
 })();
 </script>
 </body>

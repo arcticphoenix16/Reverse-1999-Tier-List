@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mane Score Editor · R1999</title>
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
+  :root {
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
+    --tile: 52px; --mini: 32px; --col: 160px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+         background: var(--bar-bg); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar h1 { font: 700 22px/1 Georgia, serif; margin: 0 12px 0 0; }
+  .bar .status { color: var(--ink-dim); font-size: 13px; margin-right: auto; }
+  .bar .status.dirty { color: var(--accent); }
+  .bar .status.err { color: var(--danger); }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 6px 12px; }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.small { padding: 2px 8px; font-size: 12px; border-radius: 6px; }
+  a.btn { text-decoration: none; color: var(--ink); }
+  .btn.current { border-color: var(--accent); color: var(--accent); cursor: default; }
+  .icon-btn { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--ink-dim); padding: 1px 5px; line-height: 1.2; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--line); color: var(--ink); }
+  .icon-btn:disabled { opacity: .3; cursor: default; }
+  .icon-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
+  .icon-btn.on { color: var(--accent); }
+  .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid var(--banner-line); background: var(--banner-bg); border-radius: 8px; color: var(--banner-ink); }
+  .banner.restart { border-color: var(--danger); background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+  input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; padding: 18px; align-items: start; }
+  .title-in { width: 100%; font: 700 30px/1.15 Georgia, serif; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 2px 8px; margin: 0 0 10px -9px; }
+  .title-in:hover { border-color: var(--line); }
+  .title-in:focus { border-color: var(--accent); background: var(--panel); }
+  .texts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .texts label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .texts textarea { min-height: 110px; resize: vertical; font-size: 13.5px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+
+  .boss-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 4px; margin-bottom: 14px; }
+  .boss-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+  .boss-head h2 { font: 700 18px Georgia, serif; margin: 0; }
+  .boss-head select { margin-left: auto; }
+  .eras { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .eras button { border: 0; background: var(--panel-2); padding: 5px 12px; font-size: 13px; color: var(--ink-dim); }
+  .eras button + button { border-left: 1px solid var(--line); }
+  .eras button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .boss-cards { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+  .boss-cards .none { color: var(--ink-dim); font-size: 13px; padding: 8px 2px; }
+  .bcard { position: relative; width: 132px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; cursor: grab; user-select: none; }
+  .bcard img { display: block; width: 100%; height: 58px; object-fit: cover; object-position: center 30%; pointer-events: none; }
+  .bcard .bt { padding: 4px 7px 6px; font-size: 12px; line-height: 1.25; font-weight: 600; }
+  .bcard .bt small { display: block; color: var(--ink-dim); font-weight: 400; font-size: 11px; }
+  .bcard .num { position: absolute; left: 4px; top: 4px; background: #1d1914d0; color: #fff8f0; font: 700 11px/1 Inter, system-ui, sans-serif; padding: 3px 5px; border-radius: 4px; }
+  .bcard .icon-btn { position: absolute; right: 3px; top: 3px; background: #1d1914d0; color: #fff8f0; padding: 0 5px; font-size: 12px; }
+  .bcard.dragging { opacity: .35; }
+  .bcard.drop-before::before, .bcard.drop-after::after { content: ''; position: absolute; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; background: var(--accent); z-index: 1; }
+  .bcard.drop-before::before { left: 0; } .bcard.drop-after::after { right: 0; }
+  .tools { display: flex; gap: 8px; margin: 0 0 10px; align-items: center; color: var(--ink-dim); font-size: 12.5px; }
+
+  .scroller { overflow: auto; max-height: calc(100vh - 120px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: separate; border-spacing: 0; }
+  th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; padding: 0; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--panel-2); font-weight: 600; font-size: 12px; text-align: left; padding: 6px 8px; }
+  thead th.carry-h { left: 0; z-index: 4; }
+  thead th.boss { width: var(--col); min-width: var(--col); }
+  thead th.boss img { display: block; width: 100%; height: 46px; object-fit: cover; object-position: center 30%; border-radius: 4px; margin-bottom: 4px; }
+  thead th small { display: block; color: var(--ink-dim); font-weight: 400; }
+  tbody th { position: sticky; left: 0; z-index: 2; background: var(--panel-2); font-weight: 400; text-align: left; }
+  .carry { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; gap: 4px 8px; padding: 7px 8px; width: 240px; }
+  .carry .tile { grid-row: 1 / span 2; }
+  .carry .nm::placeholder { color: var(--ink-dim); font-weight: 400; opacity: .8; }
+  .carry .nm { font-weight: 600; width: 100%; min-width: 0; }
+  .carry > * { min-width: 0; }
+  .carry .note-in { grid-column: 1 / -1; font-size: 12px; padding: 3px 6px; }
+  .carry .row-btns { display: flex; gap: 2px; }
+  .carry.target-icon .tile { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 33%, transparent); }
+  td.total { padding: 8px 10px; text-align: right; white-space: nowrap; font-weight: 700; background: var(--total-bg); }
+  td.total small { display: block; color: var(--ink-dim); font-weight: 400; font-size: 11px; }
+  td.cell { padding: 5px 6px 6px; width: var(--col); }
+  td.cell.has { background: var(--card); }
+  .score-line { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+  .score-line input { width: 74px; padding: 3px 6px; font-weight: 600; text-align: right; }
+  .score-line .m { color: var(--ink-dim); font-size: 11.5px; flex: 1; white-space: nowrap; }
+  .score-line .icon-btn { padding: 0 3px; font-size: 12px; }
+  .team { display: flex; gap: 3px; }
+  .mslot { position: relative; width: var(--mini); height: var(--mini); border-radius: 5px; border: 1px dashed var(--dash); background: none; padding: 0; color: var(--ink-dim); font-size: 15px; flex: none; }
+  .mslot:hover { border-color: var(--accent); color: var(--accent); }
+  .mslot.target { border: 1.5px solid var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 33%, transparent); color: var(--accent); }
+  .mslot.drop-over, .carry .tile.drop-over { border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  .mslot.filled { border-style: solid; border-color: transparent; }
+  .mslot .tile { width: 100%; height: 100%; border: 0; }
+  .mslot .rm { position: absolute; right: -4px; top: -4px; width: 15px; height: 15px; border-radius: 50%; border: 0; background: rgba(13,11,9,.9);
+               color: #fff; font-size: 10px; line-height: 15px; padding: 0; display: none; z-index: 1; }
+  .mslot:hover .rm { display: block; }
+  .mslot .rm:hover { background: var(--danger); }
+  .add-row { margin-top: 10px; width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; background: none; color: var(--ink-dim); }
+  .add-row:hover { border-color: var(--accent); color: var(--accent); }
+
+  .tile { position: relative; width: var(--tile); height: var(--tile); border-radius: 6px; overflow: hidden; background: var(--tile-bg); border: 2px solid transparent; flex: none; padding: 0; }
+  .tile.mini { width: var(--mini); height: var(--mini); border-radius: 5px; border-width: 1px; }
+  .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9px; color: var(--ink-dim); padding: 2px; line-height: 1.1; }
+  .tile .cn-tag { position: absolute; right: 1px; bottom: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #b3261e; color: #fff; }
+  .tile .e-tag { position: absolute; left: 1px; bottom: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #6b3fa0; color: #fff; }
+  .tile.empty-icon { border: 1px dashed var(--dash); background: none; color: var(--ink-dim); font-size: 20px; cursor: pointer; }
+  .carry .tile { cursor: pointer; }
+
+  aside { position: sticky; top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: calc(100vh - 82px); display: flex; flex-direction: column; }
+  aside h2 { font: 700 18px Georgia, serif; margin: 0 0 6px; }
+  .target-info { font-size: 13px; color: var(--ink-dim); margin-bottom: 8px; min-height: 38px; }
+  .target-info b { color: var(--accent); font-weight: 600; }
+  .filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 2px 9px; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip img { width: 13px; height: 13px; }
+  aside input[type=search] { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; color: var(--ink); }
+  .picker { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, var(--tile)); gap: 6px; padding: 2px; }
+  .pick { cursor: pointer; }
+  .pick:hover { border-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--ink-dim); margin-top: 8px; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 8; background: var(--card); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; max-width: 80vw; white-space: pre-wrap; font-size: 13px; }
+  body.is-dragging input, body.is-dragging textarea { pointer-events: none; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } aside { position: static; max-height: none; } .texts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Mane Score Editor</h1>
+  <span class="status" id="status">Loading…</span>
+  <button class="btn" id="theme-btn" type="button"></button>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+  <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+  <a class="btn" href="/editor">Team Tier List Editor</a>
+  <span class="btn current" aria-current="page">Mane Score Editor</span>
+  <a class="btn" href="/mane/" target="_blank" rel="noopener">View Page ↗</a>
+</div>
+<div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page.</div>
+<div class="banner" id="banner" hidden></div>
+<div class="layout">
+  <main>
+    <input type="text" id="m-title" class="title-in" placeholder="Page title" aria-label="Page title">
+    <div class="texts">
+      <label>Rules <textarea id="m-rules" placeholder="Which scores count, e.g. the main carry deals 50%+ of the damage…"></textarea></label>
+      <label>Disclaimer <textarea id="m-disclaimer" placeholder="Where the scores come from, and how to read them"></textarea></label>
+    </div>
+    <section class="boss-panel">
+      <div class="boss-head">
+        <h2>Bosses</h2>
+        <div class="eras" id="eras" role="tablist" aria-label="Boss era"></div>
+        <select id="add-boss" aria-label="Add a boss"></select>
+      </div>
+      <div class="boss-cards" id="bosses"></div>
+      <p class="hint">Drag a boss to change its column. Each era has its own bosses, totals and ranks; the switch shows one era at a time.</p>
+    </section>
+    <div class="tools">
+      <button class="btn small" id="add-row-top" type="button">+ Add Row</button>
+      <button class="btn small" id="sort-total" type="button">Sort Rows by Total</button>
+      <span>Scores are in 万 (2773.1 = 27.73M). Clear a score to remove that entry. Totals count this era's bosses.</span>
+    </div>
+    <div class="scroller"><table id="table"><thead></thead><tbody></tbody></table></div>
+    <button class="add-row" id="add-row" type="button">+ Add Row</button>
+  </main>
+  <aside>
+    <h2>Characters</h2>
+    <div class="target-info" id="target-info"></div>
+    <input type="search" id="q" placeholder="Search (EN / 中文)">
+    <div class="filters" id="f-aff"></div>
+    <div class="filters" id="f-star"></div>
+    <div class="picker" id="picker"></div>
+    <p class="hint">Click an empty team slot (or a carry's portrait), then click characters to fill it; the next empty slot is picked automatically. You can also drag characters onto slots, or drag a team member onto another slot to swap. <kbd>Esc</kbd> stops adding.</p>
+  </aside>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const TOKEN = '__TOKEN__';
+  const AFF = ['Beast', 'Plant', 'Star', 'Mineral', 'Spirit', 'Intellect', 'Special'];
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const btn = (cls, text, title, onclick) => { const b = el('button', cls, text); b.type = 'button'; if (title) { b.title = title; b.setAttribute('aria-label', title); } if (onclick) b.onclick = onclick; return b; };
+  const M = (wan) => (wan / 100).toFixed(2) + 'M';
+  const num = (v) => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+
+  let S = null, CH = {}, ICONS = {}, CATALOG = [], SIZE = 4;
+  let past = [], future = [], dirty = false;
+  let target = null;   // {row, icon: true} or {row, boss, i}
+  const pf = { aff: new Set(), star: new Set(['6★']), q: '' };
+
+  // ---------- state ----------
+  const snap = () => JSON.stringify(S);
+  function commit(fn, { rerender = true } = {}) {
+    past.push(snap()); if (past.length > 200) past.shift(); future = [];
+    fn(); setDirty(true); if (rerender) render();
+  }
+  function targetPath() { return target ? { r: S.rows.indexOf(target.row), icon: target.icon, boss: target.boss, i: target.i } : null; }
+  function restore(json) {
+    const p = targetPath(); S = JSON.parse(json);
+    target = p && S.rows[p.r] ? { ...p, row: S.rows[p.r] } : null; setDirty(true); render();
+  }
+  function undo() { if (!past.length) return; future.push(snap()); restore(past.pop()); }
+  function redo() { if (!future.length) return; past.push(snap()); restore(future.pop()); }
+  function setStatus(text, cls) { const st = $('#status'); st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = text; }
+  function setDirty(d, { pending = false } = {}) {
+    dirty = d;
+    if (d && pending) setStatus('Editing…', 'dirty');
+    else if (d) save();
+    $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  }
+  const cellOf = (row, boss, create) => {
+    let c = row.cells[boss];
+    if (!c && create) c = row.cells[boss] = { score: '', team: Array(SIZE).fill(null), note: '' };
+    if (c) while (c.team.length < SIZE) c.team.push(null);
+    return c;
+  };
+  // ---------- eras: bosses come in eras (3.2-4.0, 4.1+, ...); the editor shows one era at a time ----------
+  let era = null;
+  const ERA_KEY = 'r1999-mane-editor-era';
+  const eraOf = (name) => { const b = CATALOG.find((x) => x.name === name); return b && b.era ? b.era : 1; };
+  const eraBosses = () => S.bosses.filter((b) => eraOf(b) === era);
+  function eraList() {
+    const eras = [...new Set([...CATALOG.map((b) => b.era || 1), ...S.bosses.map(eraOf)])].sort((a, b) => a - b);
+    const last = eras[eras.length - 1];
+    return eras.map((e) => {
+      const ps = CATALOG.filter((b) => (b.era || 1) === e && b.patch).map((b) => b.patch).sort((a, b) => parseFloat(a) - parseFloat(b));
+      const range = ps.length ? (e === last ? `${ps[0]}+` : `${ps[0]}–${ps[ps.length - 1]}`) : '';
+      return { era: e, label: `Era ${e}${range ? ' · ' + range : ''}` };
+    });
+  }
+  const defaultName = (row) => (row.icon && CH[row.icon] ? CH[row.icon].name : '');
+  // Each era keeps its own row order, sorted by that era's total, so sorting one era never reorders the other.
+  // Rows carry a session-only _id (ignored when saving) so the order survives undo/redo.
+  let nextId = 1; const eraOrder = {};
+  const ensureIds = () => S.rows.forEach((r) => { if (r._id == null) r._id = nextId++; else nextId = Math.max(nextId, r._id + 1); });
+  const totalIn = (row, e) => S.bosses.filter((b) => eraOf(b) === e).reduce((a, b) => a + (row.cells[b] ? num(row.cells[b].score) || 0 : 0), 0);
+  function sortEra(e) { eraOrder[e] = S.rows.filter((r) => (r.era || 1) === e).sort((a, b) => totalIn(b, e) - totalIn(a, e)).map((r) => r._id); }
+  function viewRows() {
+    ensureIds();
+    if (!eraOrder[era]) sortEra(era);
+    const byId = new Map(S.rows.map((r) => [r._id, r]));
+    const ids = eraOrder[era].filter((id) => byId.has(id));
+    for (const r of S.rows) if ((r.era || 1) === era && !ids.includes(r._id)) ids.push(r._id);
+    eraOrder[era] = ids.filter((id) => (byId.get(id).era || 1) === era);
+    return eraOrder[era].map((id) => byId.get(id));
+  }
+  const rowTotal = (row) => eraBosses().reduce((a, b) => a + (row.cells[b] ? num(row.cells[b].score) || 0 : 0), 0);
+
+  // ---------- tiles ----------
+  function charTile(id, cls) {
+    const c = CH[id] || { name: `#${id}`, afflatus: 'Special', stars: 0 };
+    const t = el('div', 'tile ' + (cls || ''));
+    t.title = `${c.name}${c.e ? ' E' + c.e : ''}${c.name_cn ? ' · ' + c.name_cn : ''} · ${c.stars}★ ${c.afflatus}${c.cn_only ? ` · CN-only (${c.patch || '?'})` : ''}`;
+    if (c.tile) { const i = el('img', 'art'); i.src = '/' + c.tile; i.alt = c.name; i.loading = 'lazy'; i.draggable = false; t.append(i); }
+    else t.append(el('div', 'ph', c.name));
+    if (c.cn_only) t.append(el('span', 'cn-tag', c.patch || 'CN'));
+    if (c.e) t.append(el('span', 'e-tag', 'E' + c.e));
+    return t;
+  }
+
+  // ---------- drag & drop ----------
+  let drag = null;  // {id, from?: {row, boss, i}}
+  function dropTarget(node, onDrop) {
+    node.addEventListener('dragover', (e) => { if (!drag) return; e.preventDefault(); node.classList.add('drop-over'); });
+    node.addEventListener('dragleave', (e) => { if (!node.contains(e.relatedTarget)) node.classList.remove('drop-over'); });
+    node.addEventListener('drop', (e) => { if (!drag) return; e.preventDefault(); e.stopPropagation(); const d = drag; dragEnd(); onDrop(d); });
+  }
+  function dragStart(e, d) { drag = d; e.dataTransfer.effectAllowed = 'copyMove'; e.dataTransfer.setData('text/plain', String(d.id)); document.body.classList.add('is-dragging'); }
+  function dragEnd() { drag = null; document.body.classList.remove('is-dragging'); document.querySelectorAll('.drop-over').forEach((n) => n.classList.remove('drop-over')); }
+  document.addEventListener('dragend', dragEnd);
+
+  // ---------- rendering ----------
+  function render() {
+    $('#m-title').value = document.activeElement === $('#m-title') ? $('#m-title').value : (S.meta.title || '');
+    for (const k of ['rules', 'disclaimer']) { const t = $('#m-' + k); if (document.activeElement !== t) t.value = S.meta[k] || ''; }
+    renderBosses(); renderTable(); renderTargetInfo(); renderPicker();
+    $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  }
+  const bossInfo = (name) => CATALOG.find((b) => b.name === name) || { name };
+
+  let dragBoss = null;
+  function renderBosses() {
+    const tabs = $('#eras'); tabs.replaceChildren();
+    for (const e of eraList()) {
+      const n = S.bosses.filter((x) => eraOf(x) === e.era).length;
+      const t = btn(null, `${e.label} (${n})`, null, () => { era = e.era; try { localStorage.setItem(ERA_KEY, String(era)); } catch (err) { /* ignore */ } target = null; render(); });
+      t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', String(e.era === era));
+      tabs.append(t);
+    }
+    const list = eraBosses();
+    const box = $('#bosses'); box.replaceChildren();
+    if (!list.length) box.append(el('div', 'none', 'No bosses in this era yet. Add one with the menu above.'));
+    list.forEach((name, i) => {
+      const b = bossInfo(name); const card = el('div', 'bcard'); card.draggable = true; card.title = 'Drag to reorder';
+      if (b.art) { const img = el('img'); img.src = '/' + b.art; img.alt = ''; card.append(img); }
+      const bt = el('div', 'bt', name); bt.append(el('small', null, [b.name_cn, b.patch].filter(Boolean).join(' · ')));
+      card.append(el('span', 'num', String(i + 1)), bt);
+      const n = S.rows.filter((row) => row.cells[name]).length;
+      card.append(btn('icon-btn danger', '✕', `Remove ${name}`, () => {
+        if (n && !confirm(`Remove ${name} and its ${n} score(s)?`)) return;
+        commit(() => { S.bosses.splice(S.bosses.indexOf(name), 1); S.rows.forEach((row) => delete row.cells[name]); if (target && target.boss === name) target = null; });
+      }));
+      card.addEventListener('dragstart', (e) => { dragBoss = name; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', name); requestAnimationFrame(() => card.classList.add('dragging')); });
+      card.addEventListener('dragend', () => { dragBoss = null; box.querySelectorAll('.bcard').forEach((c) => c.classList.remove('dragging', 'drop-before', 'drop-after')); });
+      const after = (e) => { const r = card.getBoundingClientRect(); return e.clientX > r.left + r.width / 2; };
+      card.addEventListener('dragover', (e) => {
+        if (!dragBoss || dragBoss === name) return;
+        e.preventDefault(); const a = after(e); card.classList.toggle('drop-after', a); card.classList.toggle('drop-before', !a);
+      });
+      card.addEventListener('dragleave', (e) => { if (!card.contains(e.relatedTarget)) card.classList.remove('drop-before', 'drop-after'); });
+      card.addEventListener('drop', (e) => {
+        if (!dragBoss || dragBoss === name) return;
+        e.preventDefault(); const moving = dragBoss; const a = after(e); dragBoss = null;
+        commit(() => {
+          const order = eraBosses().filter((x) => x !== moving);
+          order.splice(order.indexOf(name) + (a ? 1 : 0), 0, moving);
+          S.bosses = [...S.bosses.filter((x) => eraOf(x) !== era), ...order];
+        });
+      });
+      box.append(card);
+    });
+    const sel = $('#add-boss'); sel.replaceChildren(new Option('+ Add Boss…', ''));
+    const rest = CATALOG.filter((b) => (b.era || 1) === era && !S.bosses.includes(b.name));
+    for (const b of rest) sel.append(new Option(`${b.name} · ${b.name_cn || ''} (${b.patch}${b.on_global ? '' : ', CN'}${b.special ? ', special' : ''})`, b.name));
+    sel.disabled = !rest.length;
+  }
+
+  function renderTable() {
+    const thead = $('#table thead'); const tbody = $('#table tbody');
+    const hr = el('tr'); hr.append(el('th', 'carry-h', 'Main Carry'), el('th', null, 'Total'));
+    for (const name of eraBosses()) {
+      const b = bossInfo(name); const th = el('th', 'boss');
+      if (b.art) { const img = el('img'); img.src = '/' + b.art; img.alt = ''; th.append(img); }
+      th.append(name); if (b.name_cn) th.append(el('small', null, `${b.name_cn} · ${b.patch}`));
+      hr.append(th);
+    }
+    thead.replaceChildren(hr);
+    tbody.replaceChildren(...viewRows().map((row, ri) => renderRow(row, ri)));
+  }
+
+  function textField(obj, key, attrs) {
+    const i = el(attrs.multiline ? 'textarea' : 'input', attrs.cls);
+    if (!attrs.multiline) i.type = 'text';
+    i.value = obj[key] || ''; if (attrs.placeholder) i.placeholder = attrs.placeholder; if (attrs.label) i.setAttribute('aria-label', attrs.label);
+    let before = null;
+    i.addEventListener('focus', () => { before = snap(); });
+    i.addEventListener('input', () => { obj[key] = i.value; setDirty(true, { pending: true }); if (attrs.onInput) attrs.onInput(); });
+    i.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); if (attrs.onChange) attrs.onChange(); });
+    if (!attrs.multiline) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') i.blur(); });
+    return i;
+  }
+
+  function renderRow(row, ri) {
+    const tr = el('tr');
+    const th = el('th'); const carry = el('div', 'carry' + (target && target.row === row && target.icon ? ' target-icon' : ''));
+    const icon = row.icon ? charTile(row.icon) : el('div', 'tile empty-icon', '+');
+    icon.title = (row.icon ? icon.title + '\n' : '') + 'Click, then pick a character to set the carry\'s portrait';
+    icon.onclick = () => { target = (target && target.row === row && target.icon) ? null : { row, icon: true }; render(); };
+    dropTarget(icon, (d) => commit(() => { row.icon = d.id; }));
+    // empty name = the character's English name, shown as lighter placeholder text
+    const nm = textField(row, 'name', { cls: 'nm', placeholder: defaultName(row) || 'Row name', label: 'Row name (leave empty to use the character name)' });
+    const btns = el('div', 'row-btns');
+    btns.append(btn('icon-btn danger', '🗑', 'Delete this carry', () => {
+      if (Object.keys(row.cells).length && !confirm(`Delete ${row.name || 'this row'} and its scores?`)) return;
+      commit(() => { if (target && target.row === row) target = null; S.rows.splice(S.rows.indexOf(row), 1); });
+    }));
+    const note = textField(row, 'note', { cls: 'note-in', placeholder: 'Footnote (optional; shown as *)', label: 'Row footnote' });
+    carry.append(icon, nm, btns, note); th.append(carry); tr.append(th);
+
+    const total = el('td', 'total');
+    const setTotal = () => { const eb = eraBosses(); const n = eb.filter((b) => row.cells[b] && num(row.cells[b].score) != null).length; total.replaceChildren(M(rowTotal(row)), el('small', null, `${n}/${eb.length} bosses`)); };
+    setTotal(); tr.append(total);
+
+    for (const boss of eraBosses()) {
+      const td = el('td', 'cell'); const cell = cellOf(row, boss, false);
+      td.classList.toggle('has', !!cell);
+      const line = el('div', 'score-line');
+      const inp = el('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '万'; inp.value = cell ? cell.score : '';
+      inp.setAttribute('aria-label', `${row.name} score on ${boss} (万)`);
+      const m = el('span', 'm', cell && num(cell.score) != null ? '= ' + M(num(cell.score)) : '');
+      let before = null;
+      inp.addEventListener('focus', () => { before = snap(); });
+      inp.addEventListener('input', () => {
+        const c = cellOf(row, boss, true); c.score = inp.value.trim();
+        m.textContent = num(c.score) != null ? '= ' + M(num(c.score)) : (c.score ? 'not a number' : '');
+        setTotal(); setDirty(true, { pending: true });
+      });
+      inp.addEventListener('change', () => {
+        const c = cellOf(row, boss, true);
+        if (c.score === '') delete row.cells[boss];   // clearing the score removes the entry
+        if (before && before !== snap()) { past.push(before); future = []; } before = snap();
+        setDirty(true); render();
+      });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+      const nb = btn('icon-btn' + (cell && cell.note ? ' on' : ''), '✎', cell && cell.note ? 'Note: ' + cell.note : 'Add a note to this score', () => {
+        const v = prompt(`Note for ${row.name} on ${boss}:`, cell && cell.note || '');
+        if (v == null) return; commit(() => { cellOf(row, boss, true).note = v.trim(); });
+      });
+      line.append(inp, m, nb);
+      const team = el('div', 'team');
+      for (let i = 0; i < SIZE; i++) {
+        const id = cell ? cell.team[i] : null;
+        const isT = target && target.row === row && target.boss === boss && target.i === i;
+        const s = el('button', 'mslot' + (id ? ' filled' : '') + (isT ? ' target' : '')); s.type = 'button';
+        if (id) {
+          const t = charTile(id, 'mini'); s.append(t); s.title = t.title;
+          s.draggable = true;
+          s.addEventListener('dragstart', (e) => dragStart(e, { id, from: { row, boss, i } }));
+          const rm = btn('rm', '×', 'Remove', (e) => { e.stopPropagation(); commit(() => { cellOf(row, boss, true).team[i] = null; }); });
+          s.append(rm);
+        } else s.textContent = '+';
+        s.onclick = () => { target = isT ? null : { row, boss, i }; render(); };
+        dropTarget(s, (d) => commit(() => {
+          const c = cellOf(row, boss, true);
+          if (d.from) { const fc = cellOf(d.from.row, d.from.boss, true); const prev = c.team[i]; c.team[i] = d.id; fc.team[d.from.i] = (d.from.row === row && d.from.boss === boss && d.from.i === i) ? d.id : prev; }
+          else c.team[i] = d.id;
+        }));
+        team.append(s);
+      }
+      td.append(line, team); tr.append(td);
+    }
+    return tr;
+  }
+
+  function renderTargetInfo() {
+    const box = $('#target-info'); box.replaceChildren();
+    if (!target) { box.append('Click an empty ', el('b', null, '+'), ' slot in a team, or a carry\'s portrait, then pick characters.'); return; }
+    if (target.icon) box.append('Setting the portrait for ', el('b', null, target.row.name || 'new row'), '.');
+    else box.append('Filling ', el('b', null, `slot ${target.i + 1}`), ` of ${target.row.name || 'this row'} on ${target.boss}.`);
+    box.append(' ', btn('btn small', 'Done', 'Stop adding (Esc)', () => { target = null; render(); }));
+  }
+
+  function pickCharacter(id) {
+    if (!target) { toast('Click an empty team slot or a carry\'s portrait first, or drag the character onto a slot.'); return; }
+    commit(() => {
+      if (target.icon) {
+        const row = target.row; row.icon = id;
+        target = null; return;
+      }
+      const c = cellOf(target.row, target.boss, true); c.team[target.i] = id;
+      const next = c.team.findIndex((x, k) => !x && k > target.i);
+      const wrap = next < 0 ? c.team.findIndex((x) => !x) : next;
+      target = wrap >= 0 ? { ...target, i: wrap } : null;
+    });
+  }
+
+  function renderPicker() {
+    const q = pf.q.trim().toLowerCase();
+    const starKey = (s) => s >= 6 ? '6★' : s === 5 ? '5★' : '≤4★';
+    const ids = Object.keys(CH).filter((k) => CH[k].released)
+      .sort((a, b) => (CH[b].order ?? -1) - (CH[a].order ?? -1) || parseInt(b, 10) - parseInt(a, 10) || (CH[a].e || 0) - (CH[b].e || 0));
+    const pk = $('#picker'); pk.replaceChildren();
+    for (const id of ids) {
+      const c = CH[id];
+      if (pf.aff.size && !pf.aff.has(c.afflatus)) continue;
+      if (pf.star.size && !pf.star.has(starKey(c.stars))) continue;
+      if (q && !`${c.name}${c.e ? ' e' + c.e : ''}`.toLowerCase().includes(q) && !(c.name_cn || '').includes(q)) continue;
+      const t = charTile(id, 'pick'); t.draggable = true; t.tabIndex = 0; t.setAttribute('role', 'button');
+      t.addEventListener('click', () => pickCharacter(id));
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCharacter(id); } });
+      t.addEventListener('dragstart', (e) => dragStart(e, { id }));
+      pk.append(t);
+    }
+  }
+  function buildFilters() {
+    const chip = (container, v, set, label) => {
+      const b = btn('chip', null, null, () => { set.has(v) ? set.delete(v) : set.add(v); b.setAttribute('aria-pressed', set.has(v)); renderPicker(); });
+      b.setAttribute('aria-pressed', String(set.has(v))); b.append(label); $(container).append(b);
+    };
+    const present = new Set(Object.values(CH).map((c) => c.afflatus));
+    for (const a of AFF.filter((a) => present.has(a))) {
+      const f = document.createDocumentFragment();
+      if (ICONS[a]) { const i = el('img'); i.src = '/' + ICONS[a]; i.alt = ''; f.append(i); }
+      f.append(a); chip('#f-aff', a, pf.aff, f);
+    }
+    for (const s of ['6★', '5★', '≤4★']) chip('#f-star', s, pf.star, s);
+    $('#q').addEventListener('input', (e) => { pf.q = e.target.value; renderPicker(); });
+  }
+
+  // ---------- save / load ----------
+  let toastTimer;
+  function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
+  let saveTimer = null, saving = false, again = false, retryDelay = 2000;
+  const body = () => JSON.stringify({ meta: S.meta, bosses: S.bosses, rows: S.rows });
+  async function save() {
+    clearTimeout(saveTimer);
+    if (saving) { again = true; return; }
+    saving = true; again = false;
+    const sent = snap();
+    setStatus('Saving…', 'dirty');
+    try {
+      const r = await fetch('/api/mane/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: body() });
+      const res = await r.json();
+      if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
+      if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
+      retryDelay = 2000;
+      if (res.restart_needed) $('#restart').hidden = false;
+      if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the page build failed', res.ok ? '' : 'err'); }
+      if (!res.ok) toast(res.build_log, 8000);
+    } catch (e) {
+      if (e.permanent) { setStatus('Not saved: ' + e.message, 'err'); toast('Could not save: ' + e.message, 8000); }
+      else { setStatus('Not saved yet, retrying… (is the editor window still running?)', 'err'); saveTimer = setTimeout(save, retryDelay); retryDelay = Math.min(retryDelay * 2, 30000); }
+    } finally {
+      saving = false;
+      if (again) save();
+    }
+  }
+  async function load() {
+    const r = await fetch('/api/mane/state', { headers: { 'X-Editor-Token': TOKEN } });
+    const data = await r.json();
+    if (!r.ok) { setStatus(data.error || 'Could not load', 'err'); return; }
+    CH = data.chars; ICONS = data.afflatus_icons; CATALOG = data.catalog || []; SIZE = data.team_size || 4;
+    $('#restart').hidden = !data.restart_needed;
+    S = { meta: data.meta || {}, bosses: data.bosses || [], rows: data.rows || [] };
+    if (data.warnings && data.warnings.length) {
+      $('#banner').hidden = false;
+      $('#banner').textContent = 'Some entries in mane.txt were not recognized and were left out: ' + data.warnings.join('; ') + '. Saving will drop them.';
+    }
+    const eras = eraList().map((e) => e.era);
+    let saved = null; try { saved = parseInt(localStorage.getItem(ERA_KEY), 10); } catch (err) { /* ignore */ }
+    era = eras.includes(saved) ? saved : ([...eras].reverse().find((e) => S.bosses.some((b) => eraOf(b) === e)) || eras[0] || 1);
+    // a name equal to the character's name is the default: keep it empty so it shows as the lighter placeholder
+    for (const row of S.rows) if (row.name && row.name === defaultName(row)) row.name = '';
+    // open with the rows in the same order as the public page (highest total first); no re-sorting while you edit
+    ensureIds();   // each era is sorted by its own total the first time it's shown
+    buildFilters(); render(); setDirty(false); setStatus('All changes saved');
+  }
+
+  // ---------- wiring ----------
+  for (const [id, key] of [['#m-title', 'title'], ['#m-rules', 'rules'], ['#m-disclaimer', 'disclaimer']]) {
+    const inp = $(id); let before = null;
+    inp.addEventListener('focus', () => { before = snap(); });
+    inp.addEventListener('input', () => { S.meta[key] = inp.value; setDirty(true, { pending: true }); });
+    inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    if (inp.tagName === 'INPUT') inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+  }
+  $('#add-boss').onchange = (e) => { const v = e.target.value; if (v) commit(() => S.bosses.push(v)); };
+  // a new row goes to the top of the table, ready for its portrait: pick a character next
+  function addRow() {
+    commit(() => { const row = { name: '', icon: null, note: '', cells: {}, era, _id: nextId++ }; S.rows.unshift(row); viewRows(); eraOrder[era].unshift(eraOrder[era].pop()); target = { row, icon: true }; });
+    const sc = document.querySelector('.scroller'); sc.scrollTop = 0; sc.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    toast('New row added at the top. Pick its character on the right.');
+  }
+  $('#add-row').onclick = addRow; $('#add-row-top').onclick = addRow;
+  $('#sort-total').onclick = () => { sortEra(era); render(); };   // sorts only the era you're looking at
+  $('#undo').onclick = undo; $('#redo').onclick = redo;
+  document.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+    else if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); }
+    else if (e.key === 'Escape' && target) { target = null; render(); }
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (!dirty) return;
+    try { fetch('/api/mane/save', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: body() }); } catch (err) { /* best effort */ }
+    e.preventDefault(); e.returnValue = '';
+  });
+  load().catch((e) => setStatus('Could not reach the editor server: ' + e.message, 'err'));
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
+})();
+</script>
+</body>
+</html>

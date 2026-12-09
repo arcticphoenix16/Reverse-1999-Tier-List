@@ -26,7 +26,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from build_site import (
-    AFFLATUS_ICON_DIR, TEAM_SIZE, escape_note, make_lookup, member_key, parse_tiers, resolve_tiers, split_key,
+    AFFLATUS_ICON_DIR, TEAM_SIZE, ahead_of_global, escape_note, make_lookup, member_key, parse_tiers, resolve_tiers, split_key,
 )
 from common import (
     ART_MANIFEST_JSON, CHARACTERS_JSON, SITE_DIR, TIERS_TXT, load_art_sources,
@@ -35,9 +35,10 @@ from common import (
 
 HERE = Path(__file__).resolve().parent
 EDITOR_HTML = HERE / "editor.html"
+MANE_EDITOR_HTML = HERE / "mane_editor.html"
 # Python only reads its code at startup; if these change while the editor runs,
 # the page shows a "restart the editor" banner instead of silently running old code.
-CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py")]
+CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py", "mane.py")]
 STARTED_WITH = {p: p.stat().st_mtime for p in CODE_FILES if p.exists()}
 
 
@@ -60,7 +61,7 @@ def _token() -> str:
 
 TOKEN = _token()
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
-META_ORDER = ["title", "patch", "blackout_cn", "updated"]
+META_ORDER = ["title", "patch", "global_patch", "blackout_cn", "updated"]
 DROPPED_META = {"subtitle", "intro", "show_roster"}  # no longer used by the site
 
 
@@ -83,13 +84,14 @@ def load_state() -> dict:
         if not (c["released"] or c["id"] in used):
             continue
         base = {
-            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
+            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False) and ahead_of_global(c.get("patch"), meta.get("global_patch")), "patch": c.get("patch"),
             "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
             "released": c["released"],
             "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
         }
         for eu in (c.get("euphorias") or [{"e": 0, "new": False, "patch": None}]):
-            picks[member_key(c["id"], eu["e"])] = {**base, "e": eu["e"], "e_new": eu["new"], "e_patch": eu["patch"]}
+            new = bool(eu["new"]) and ahead_of_global(eu["patch"], meta.get("global_patch"))
+            picks[member_key(c["id"], eu["e"])] = {**base, "e": eu["e"], "e_new": new, "e_patch": eu["patch"] if new else None}
     return {
         "meta": meta,
         "tiers": tiers,
@@ -193,6 +195,36 @@ def save_state(payload: dict) -> dict:
         raise ValueError("; ".join(errors))
     TIERS_TXT.write_text(text, encoding="utf-8", newline="\n")
     build = subprocess.run([sys.executable, str(HERE / "build_site.py")], capture_output=True, text=True)
+    # the scores page also reads tiers.txt (the "Global is on" patch, the black-out default), so rebuild it too
+    mane = subprocess.run([sys.executable, str(HERE / "mane.py")], capture_output=True, text=True)
+    log = "\n".join(x for x in ((build.stdout + build.stderr).strip(), (mane.stdout + mane.stderr).strip()) if x)
+    return {"ok": build.returncode == 0 and mane.returncode == 0, "build_log": log, "restart_needed": code_changed()}
+
+
+# --- Mane's Bulletin scores (mane.txt) ------------------------------------------
+
+def load_mane_state() -> dict:
+    import mane
+    base = load_state()  # characters for the picker, afflatus icons
+    chars = load_json(CHARACTERS_JSON) or []
+    state, errors = mane.load_mane(chars)
+    return {
+        **state, "warnings": errors, "restart_needed": code_changed(), "team_size": mane.TEAM_SIZE,
+        "chars": base["chars"], "afflatus_icons": base["afflatus_icons"], "catalog": mane.load_bosses(),
+    }
+
+
+def save_mane_state(payload: dict) -> dict:
+    import mane
+    chars = load_json(CHARACTERS_JSON) or []
+    old = mane.MANE_TXT.read_text(encoding="utf-8") if mane.MANE_TXT.exists() else ""
+    text = mane.serialize_mane(payload, chars, mane.header_comments(old))
+    meta, rows = mane.parse_mane(text)  # round-trip check before touching the file
+    _state, errors = mane.resolve_mane(meta, rows, chars)
+    if errors:
+        raise ValueError("; ".join(errors))
+    mane.MANE_TXT.write_text(text, encoding="utf-8", newline="\n")
+    build = subprocess.run([sys.executable, str(HERE / "mane.py")], capture_output=True, text=True)
     return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed()}
 
 
@@ -219,8 +251,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path in ("/editor", "/editor/"):
-            body = EDITOR_HTML.read_text(encoding="utf-8").replace("__TOKEN__", TOKEN).encode("utf-8")
+        if path in ("/editor", "/editor/", "/mane-editor", "/mane-editor/"):
+            page = MANE_EDITOR_HTML if path.startswith("/mane") else EDITOR_HTML
+            body = page.read_text(encoding="utf-8").replace("__TOKEN__", TOKEN).encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -228,6 +261,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/mane/state":
+            if not self._authorized():
+                return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+            try:
+                return self._json(load_mane_state())
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
         if path == "/api/state":
             if not self._authorized():
                 return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
@@ -238,14 +278,14 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if self.path != "/api/save":
+        if self.path not in ("/api/save", "/api/mane/save"):
             return self._json({"error": "not found"}, HTTPStatus.NOT_FOUND)
         if not self._authorized():
             return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            return self._json(save_state(payload))
+            return self._json(save_mane_state(payload) if self.path == "/api/mane/save" else save_state(payload))
         except Exception as e:  # noqa: BLE001
             return self._json({"ok": False, "error": str(e)}, HTTPStatus.BAD_REQUEST)
 
@@ -284,9 +324,12 @@ def main() -> None:
         backup = TIERS_TXT.parent / "cache" / "tiers.backup.txt"
         backup.parent.mkdir(exist_ok=True)
         backup.write_text(TIERS_TXT.read_text(encoding="utf-8"), encoding="utf-8")
+    mane_txt = TIERS_TXT.parent / "mane.txt"
+    if mane_txt.exists():
+        (TIERS_TXT.parent / "cache" / "mane.backup.txt").write_text(mane_txt.read_text(encoding="utf-8"), encoding="utf-8")
     server = Server(("127.0.0.1", free_port(args.port)), Handler)
     url = f"http://127.0.0.1:{server.server_address[1]}/editor"
-    print(f"Team editor running at {url}\nPress Ctrl+C to stop.", flush=True)
+    print(f"Team tier list editor: {url}\nMane score editor:     {url.replace('/editor', '/mane-editor')}\nPress Ctrl+C to stop.", flush=True)
     if not args.no_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

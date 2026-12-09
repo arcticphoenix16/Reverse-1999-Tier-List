@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mane&#x27;s Bulletin P0 High Scores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
+  :root {
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
+    --mini: 30px; --col: 150px; --carry: 210px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 28px 20px 48px; }
+  /* top bar: site navigation tabs and theme toggle, the same on every page and screen size */
+  .side { display: flex; align-items: stretch; gap: 0 22px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .side .brand { display: flex; flex-direction: column; justify-content: center; font: 800 16px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em; padding: 10px 0; white-space: nowrap; }
+  .side .brand small { margin-top: 2px; font: 600 10px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+  .side nav { display: flex; align-items: stretch; gap: 4px; }
+  .side nav a { display: flex; align-items: center; padding: 0 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; font-size: 14px;
+                border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .side nav a:hover { color: var(--ink); background: var(--hover); }
+  .side nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+  .side .theme-btn { margin: auto 0 auto auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .side .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .side { flex-wrap: wrap; padding: 0 12px; gap: 0 10px; }
+    .side .brand { padding: 8px 0 4px; }
+    .side .theme-btn { margin: 8px 0 4px auto; padding: 3px 10px; font-size: 12px; }
+    .side nav { order: 3; width: 100%; }
+    .side nav a { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; }
+  }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
+           border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+  h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+  .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-dim); }
+  .about.one { grid-template-columns: 1fr; }
+  .about h2 { font: 700 12px/1.2 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 8px; }
+  .about .txt { white-space: pre-line; margin: 0; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-right: 2px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.boss { padding: 2px 10px 2px 2px; }
+  .chip.boss img { width: 30px; height: 22px; object-fit: cover; border-radius: 999px; }
+  .chip.boss[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+  .eras button { border: 1px solid var(--line); background: var(--panel); color: var(--ink-dim); font: inherit; font-size: 13px; padding: 5px 13px; cursor: pointer; border-radius: 8px; }
+  .eras button:hover { border-color: var(--accent); color: var(--ink); }
+  .eras button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .linkbtn { background: none; border: 0; color: var(--ink-dim); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 8px;
+                       padding: 6px 10px; font: inherit; min-width: 210px; }
+  input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .hint { color: var(--ink-dim); font-size: 12px; margin: 0 0 10px; }
+
+  /* the table scrolls sideways; the carry column and the boss header stay put */
+  .scroller { width: fit-content; max-width: 100%; overflow: auto; max-height: calc(100vh - 40px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: separate; border-spacing: 0; }
+  th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; vertical-align: top; }
+  thead th { position: sticky; top: 0; z-index: 3; background: var(--panel-2); font-weight: 600; text-align: center; }
+  thead th.carry-h { left: 0; z-index: 4; text-align: left; vertical-align: bottom; padding: 10px 12px; }
+  thead th.total-h { vertical-align: bottom; padding: 10px; }
+  .sortable { cursor: pointer; user-select: none; }
+  .sortable:hover { background: var(--hover); }
+  .sort-mark { color: var(--accent); font-size: 11px; margin-left: 4px; }
+  th.boss { width: var(--col); min-width: var(--col); }
+  th.boss .art { display: block; width: 100%; height: 92px; object-fit: cover; object-position: center 30%; background: var(--tile-bg); }
+  th.boss .art.none { display: flex; align-items: center; justify-content: center; color: var(--ink-dim); font-size: 11px; }
+  th.boss .bn { padding: 6px 8px 7px; line-height: 1.25; }
+  th.boss .bn b { display: block; font-size: 12.5px; font-weight: 600; }
+  th.boss .bn small { display: block; color: var(--ink-dim); font-size: 11px; font-weight: 400; }
+  .ptag { display: inline-block; font: 700 9px/1 Inter, system-ui, sans-serif; padding: 2px 4px; border-radius: 3px; background: var(--chip-bg); color: var(--ink-dim); margin-left: 4px; vertical-align: 1px; }
+  .ptag.cn { background: #b3261e; color: #fff; }
+
+  tbody th { position: sticky; left: 0; z-index: 2; background: var(--panel-2); text-align: left; font-weight: 400; }
+  .carry { display: flex; align-items: center; gap: 9px; padding: 7px 10px 7px 8px; width: var(--carry); }
+  .rank { width: 24px; text-align: right; font: 800 15px/1 Inter, system-ui, sans-serif; color: var(--ink-dim); flex: none; }
+  tr.top1 .rank { color: var(--gold); }
+  .carry .nm { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
+  .carry .nm .ast { color: var(--accent); cursor: help; margin-left: 1px; }
+  .carry .sub { color: var(--ink-dim); font-size: 11.5px; }
+  td.total { text-align: right; padding: 10px 12px; font: 700 15px/1 Inter, system-ui, sans-serif; white-space: nowrap; background: var(--total-bg); }
+  td.total small { display: block; color: var(--ink-dim); font-size: 11px; font-weight: 500; margin-top: 4px; }
+  td.cell { position: relative; padding: 6px 7px 7px; }
+  td.cell .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--dash); }
+  td.cell.best .bar { background: var(--gold); }
+  td.cell .sc { font: 700 14px/1 Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+  td.cell.best .sc { color: var(--gold); }
+  td.cell .sc .crown { font-size: 11px; }
+  td.cell .sc .cn { color: var(--ink-dim); font-weight: 500; font-size: 11px; cursor: help; }
+  td.cell.empty { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--stripe) 6px 12px); }
+  body.noteams .team { display: none; }
+  body.noteams td.cell .sc { margin-bottom: 0; }
+  .team { display: flex; gap: 3px; }
+  tr.dim td.cell, tr.dim th { opacity: .35; }
+
+  .tile { position: relative; width: var(--mini); height: var(--mini); border-radius: 5px; overflow: hidden; background: var(--tile-bg);
+          border: 1.5px solid transparent; padding: 0; flex: none; cursor: pointer; }
+  .tile.big { width: 44px; height: 44px; border-radius: 7px; }
+  .tile.none { background: none; border: 1px dashed var(--dash-2); cursor: default; }
+  .tile:hover, .tile:focus-visible { border-color: var(--accent); outline: none; }
+  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 33%, transparent); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8px; color: var(--ink-dim); line-height: 1.1; padding: 1px; }
+  .tile .e-tag { position: absolute; right: 1px; top: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #6b3fa0; color: #fff; }
+  .tile.big .e-tag { font-size: 8px; padding: 2px 3px; }
+  .tile .cn-tag { position: absolute; left: 1px; top: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #b3261e; color: #fff; }
+  .tile .bo { display: none; }
+  body.blackout .tile.cn { background: #000; border-color: #000; }
+  body.blackout .tile.cn > :not(.bo) { display: none !important; }
+  body.blackout .tile.cn .bo { display: block; width: 100%; height: 100%; }
+  /* bosses not on Global yet: black out their art too */
+  body.blackout .boss-cn img { background: #000; filter: brightness(0); }
+
+  .footnotes { margin-top: 14px; color: var(--ink-dim); font-size: 13px; }
+  .footnotes p { margin: 0 0 4px; white-space: pre-line; }
+  .footnotes b { color: var(--ink); }
+  .empty-msg { padding: 28px; text-align: center; color: var(--ink-dim); }
+
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--card); box-shadow: 0 6px 20px var(--shadow); border: 1px solid var(--line);
+         border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
+  #tip.show { opacity: 1; }
+  #tip h3 { margin: 0 0 3px; font: 600 15px/1.2 Inter, system-ui, sans-serif; }
+  #tip .meta { color: var(--ink-dim); font-size: 12px; }
+  footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 640px) { :root { --col: 128px; --carry: 150px; --mini: 25px; } h1 { font-size: 26px; } .carry .sub { display: none; } }
+</style>
+</head>
+<body>
+<div class="side" role="banner">
+  <div class="brand">Reverse: 1999</div>
+  <nav><a href="../">Team Tier List</a><a href="./" aria-current="page">Mane's Bulletin Scores</a></nav>
+  <button class="theme-btn" id="theme-btn" type="button"></button>
+</div>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section class="about" id="about" aria-label="About these scores">
+    <div id="rules-box"><h2>Rules</h2><p class="txt" id="rules"></p></div>
+    <div id="disclaimer-box"><h2>Disclaimer</h2><p class="txt" id="disclaimer"></p></div>
+  </section>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Find a Character" aria-label="Find a character">
+    <div class="group" id="f-view"><span>View</span></div>
+  </div>
+  <div class="controls" id="era-row">
+    <div class="group eras" id="f-era" role="tablist" aria-label="Boss era"><span>Era</span></div>
+  </div>
+  <div class="controls">
+    <div class="group" id="f-boss"><span>Bosses</span></div>
+    <button class="linkbtn" id="all-bosses" type="button">Show All</button>
+  </div>
+  <p class="hint">Scores are each carry's best on every boss, in millions. Each boss era is scored separately; totals and ranks count only the bosses shown. Click a column header to sort by it.</p>
+
+  <div class="scroller"><table id="table"><thead></thead><tbody></tbody></table>
+    <div class="empty-msg" id="empty" hidden>No carries match this search.</div>
+  </div>
+  <div class="footnotes" id="footnotes"></div>
+
+  <footer>
+    Reverse: 1999 and all character artwork and icons &copy; Bluepoch Co., Ltd. This is an unofficial fan project, not affiliated with or endorsed by Bluepoch.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">{"title":"Mane's Bulletin P0 High Scores","rules":"• Every 6★ character is at Portrait 0 (P0). Highly encouraged to be Resonance 15, with a fully amplified Psychube.\n• Single-carry teams: the main carry deals at least 50% of the team's damage.\n• Dual-carry teams: the two carries deal at least 80% of the damage together, and each deals at least 35%.\n• Each score is the best one recorded for that main carry on that boss.","disclaimer":"• Scores are compiled from CN community records. I don't take credit for them; all credit goes to the players who achieved them.\n• These are the best scores recorded, out of many attempts. They aren't what a team usually scores: treat them as a ceiling, not an expected result.\n• Mane's Bulletin bosses favor (\"shill\") different teams. A team that scores poorly on one boss isn't necessarily weak, so look at how it does across all of them.\n• Scores as of December 7, 2026.","updated":"2026-12-09","blackout_cn":true,"bosses":[{"name":"The Bullet-Torn Winter","patch":"4.0","on_global":true,"era":1,"art":"../assets/boss/v4a0_bossrush_boss1_02.png"},{"name":"Insatiable Bloodsucker Type II","patch":"3.9","on_global":true,"era":1,"art":"../assets/boss/v3a9_bossrush_boss4_02.png"},{"name":"The Sun's Thrall","patch":"3.8","on_global":true,"era":1,"art":"../assets/boss/v3a8_bossrush_boss1_02.png"},{"name":"Glory Days Manifest","patch":"3.7","on_global":true,"era":1,"art":"../assets/boss/v3a7_bossrush_boss1_02.png"},{"name":"Captive of Transcendentality Type II","patch":"3.6","on_global":true,"era":1,"art":"../assets/boss/v3a6_bossrush_boss1_02.png"},{"name":"Distortion of Faith Type II","patch":"3.5","on_global":true,"era":1,"art":"../assets/boss/v3a5_bossrush_boss1_02.png"},{"name":"Caterpillar of Destruction","patch":"3.4","on_global":true,"era":1,"art":"../assets/boss/v3a4_bossrush_boss1_02.png"},{"name":"Insatiable Bloodsucker","patch":"3.3","on_global":true,"era":1,"art":"../assets/boss/v3a3_bossrush_boss1_02.png"},{"name":"Captive of Transcendentality","patch":"3.2","on_global":true,"era":1,"art":"../assets/boss/v3a2_bossrush_boss2_02.png"},{"name":"The Cocooned Lament","patch":"3.2","on_global":true,"era":1,"art":"../assets/boss/v3a2_bossrush_boss1_02.png"},{"name":"Distortion of Faith","patch":"3.2","on_global":true,"era":1,"art":"../assets/boss/v3a2_bossrush_boss3_02.png"},{"name":"Eidolon of Avarice","patch":"4.1","on_global":false,"era":2,"art":"../assets/boss/v4a1_bossrush_boss1_02.png"},{"name":"Manifestation of Thought","patch":"4.1","on_global":false,"era":2,"art":"../assets/boss/v4a1_bossrush_boss2_02.png"},{"name":"Coveter of Eternity","patch":"4.1","on_global":false,"era":2,"art":"../assets/boss/v4a1_bossrush_boss3_02.png"}],"rows":[{"name":"The Twins","icon":"3149","note":"","era":1,"cells":{"0":{"s":3735.8,"t":["3149","3156","3145","3146"],"n":""},"1":{"s":5870.3,"t":["3149","3156","3145","3144"],"n":""},"2":{"s":4697.0,"t":["3149","3156","3145","3144"],"n":""},"3":{"s":5460.5,"t":["3149","3156","3145","3146"],"n":""},"5":{"s":4673.9,"t":["3149","3156","3146","3145"],"n":""},"6":{"s":2202.8,"t":["3149","3144","3145","3146"],"n":""}}},{"name":"Beryl","icon":"3134e1","note":"","era":1,"cells":{"0":{"s":3022.4,"t":["3134e1","3041e1","3105","3127"],"n":""},"1":{"s":5214.4,"t":["3134e1","3158","3139","3094e1"],"n":""},"2":{"s":2616.3,"t":["3134e1","3041e1","3105","3159"],"n":""},"3":{"s":6366.9,"t":["3134e1","3081e1","3158","3146"],"n":""},"4":{"s":5290.7,"t":["3134e1","3081e1","3158","3159"],"n":""},"5":{"s":7479.0,"t":["3134e1","3158","3139","3094e1"],"n":""},"6":{"s":3241.4,"t":["3134e1","3041e1","3105","3127"],"n":""},"7":{"s":4547.4,"t":["3134e1","3041e1","3105","3127"],"n":""},"8":{"s":5097.5,"t":["3134e1","3158","3139","3094e1"],"n":""},"9":{"s":5053.3,"t":["3134e1","3158","3105","3127"],"n":""},"10":{"s":5838.2,"t":["3134e1","3158","3139","3094e1"],"n":""}}},{"name":"Lucy","icon":"3086e1","note":"","era":1,"cells":{"0":{"s":5173.2,"t":["3086e1","3146","3107e1","3143"],"n":""},"1":{"s":3760.8,"t":["3086e1","3146","3107e1","3143"],"n":""},"2":{"s":2515.9,"t":["3086e1","3146","3107e1","3143"],"n":""},"3":{"s":5782.5,"t":["3086e1","3146","3107e1","3143"],"n":""},"4":{"s":4976.7,"t":["3086e1","3146","3107e1","3143"],"n":""},"5":{"s":5954.3,"t":["3086e1","3146","3107e1","3143"],"n":""},"6":{"s":5235.3,"t":["3086e1","3146","3107e1","3143"],"n":""},"7":{"s":6442.5,"t":["3086e1","3146","3107e1","3143"],"n":""},"8":{"s":4325.3,"t":["3086e1","3146","3107e1","3143"],"n":""},"9":{"s":3017.8,"t":["3086e1","3146","3107e1","3143"],"n":""},"10":{"s":5987.4,"t":["3086e1","3146","3107e1","3143"],"n":""}}},{"name":"Huntsworn Lilya","icon":"3155","note":"","era":1,"cells":{"0":{"s":4456.5,"t":["3155","3066e1","3146","3094e1"],"n":""},"2":{"s":5141.0,"t":["3155","3066e1","3146","3159"],"n":""},"5":{"s":4616.9,"t":["3155","3066e1","3146","3094e1"],"n":""},"8":{"s":2789.9,"t":["3155","3066e1","3146","3159"],"n":""}}},{"name":"Recoleta","icon":"3114e1","note":"","era":1,"cells":{"0":{"s":2125.8,"t":["3114e1","3146","3121e1","3157"],"n":""},"1":{"s":5128.1,"t":["3114e1","3146","3121e1","3157"],"n":""},"2":{"s":4392.3,"t":["3114e1","3121e1","3146","3157"],"n":""},"3":{"s":5500.4,"t":["3114e1","3146","3121e1","3157"],"n":""},"4":{"s":3246.0,"t":["3114e1","3107e1","3121e1","3143"],"n":""},"5":{"s":4001.0,"t":["3114e1","3094e1","3146","3121e1"],"n":""},"6":{"s":1380.2,"t":["3114e1","3116e1","3121e1","3117"],"n":""},"7":{"s":1440.0,"t":["3114e1","3146","3128","3143"],"n":""},"9":{"s":2584.1,"t":["3114e1","3107e1","3121e1","3157"],"n":""}}},{"name":"Windsong","icon":"3077e1","note":"","era":1,"cells":{"0":{"s":4724.8,"t":["3077e1","3105","3079e1","3117"],"n":""},"1":{"s":4861.8,"t":["3077e1","3139","3105","3094e1"],"n":""},"2":{"s":5213.8,"t":["3077e1","3079e1","3105","3087e1"],"n":""},"3":{"s":7351.0,"t":["3077e1","3146","3105","3079e1"],"n":""},"4":{"s":2903.3,"t":["3077e1","3105","3066e1","3159"],"n":""},"5":{"s":4235.0,"t":["3077e1","3105","3139","3094e1"],"n":""},"6":{"s":3441.3,"t":["3077e1","3105","3066e1","3159"],"n":""},"7":{"s":2132.3,"t":["3077e1","3105","3066e1","3143"],"n":""},"8":{"s":2625.8,"t":["3077e1","3079e1","3105","3159"],"n":""},"9":{"s":3280.3,"t":["3077e1","3105","3079e1","3094e1"],"n":""},"10":{"s":2097.7,"t":["3077e1","3066e1","3105","3117"],"n":""}}},{"name":"Ramona*","icon":"3142","note":"Includes teams where Ramona and Ezio carry together. Their interaction is bugged, which inflates these scores.","era":1,"cells":{"0":{"s":10150.0,"t":["3142","3098e1","3123","3127"],"n":""},"1":{"s":2016.8,"t":["3142","3098e1","3146","3159"],"n":""},"2":{"s":2301.2,"t":["3142","3098e1","3104e1","3145"],"n":""},"3":{"s":4447.7,"t":["3142","3098e1","3123","3127"],"n":""},"4":{"s":2773.1,"t":["3142","3098e1","3104e1","3159"],"n":""},"5":{"s":2854.8,"t":["3142","3098e1","3146","3094e1"],"n":""},"6":{"s":10100.0,"t":["3142","3098e1","3123","3159"],"n":""},"7":{"s":10100.0,"t":["3142","3098e1","3123","3127"],"n":""},"8":{"s":3177.8,"t":["3142","3098e1","3104e1","3159"],"n":""},"9":{"s":3443.1,"t":["3142","3098e1","3104e1","3094e1"],"n":""},"10":{"s":3096.1,"t":["3142","3098e1","3146","3094e1"],"n":""}}},{"name":"Coppélia","icon":"3144","note":"","era":1,"cells":{"0":{"s":2145.3,"t":["3144","3156","3146","3145"],"n":""},"1":{"s":4957.2,"t":["3144","3156","3146","3145"],"n":""},"2":{"s":5329.1,"t":["3144","3156","3146","3145"],"n":""},"3":{"s":5962.3,"t":["3144","3156","3146","3145"],"n":""},"4":{"s":1386.5,"t":["3144","3146","3128","3143"],"n":""},"5":{"s":4068.2,"t":["3144","3156","3146","3145"],"n":""},"6":{"s":1087.2,"t":["3144","3081e1","3146","3145"],"n":""},"7":{"s":1275.0,"t":["3144","3081e1","3146","3145"],"n":""},"8":{"s":1882.6,"t":["3144","3156","3146","3145"],"n":""},"9":{"s":1235.8,"t":["3144","3146","3128","3143"],"n":""},"10":{"s":1806.8,"t":["3144","3156","3146","3145"],"n":""}}},{"name":"Liang Yue","icon":"3110e1","note":"","era":1,"cells":{"0":{"s":5511.0,"t":["3110e1","3105","3146","3102e1"],"n":""},"1":{"s":4611.5,"t":["3110e1","3105","3146","3102e1"],"n":""},"2":{"s":4955.7,"t":["3110e1","3146","3105","3087e1"],"n":""},"3":{"s":7020.5,"t":["3110e1","3146","3105","3102e1"],"n":""},"4":{"s":3218.3,"t":["3110e1","3146","3105","3102e1"],"n":""},"5":{"s":4855.7,"t":["3110e1","3134e1","3146","3094e1"],"n":""},"6":{"s":3305.4,"t":["3110e1","3146","3105","3102e1"],"n":""},"7":{"s":2924.5,"t":["3110e1","3146","3105","3094e1"],"n":""},"8":{"s":2232.6,"t":["3110e1","3105","3146","3159"],"n":""},"9":{"s":2886.4,"t":["3110e1","3146","3105","3094e1"],"n":""},"10":{"s":2116.8,"t":["3110e1","3105","3146","3127"],"n":""}}},{"name":"Igor","icon":"3092","note":"","era":1,"cells":{"0":{"s":2803.4,"t":["3092","3102e1","3105","3157"],"n":""},"1":{"s":5148.1,"t":["3092","3102e1","3121e1","3146"],"n":""},"2":{"s":2311.4,"t":["3092","3102e1","3121e1","3094e1"],"n":""},"3":{"s":4527.7,"t":["3092","3121e1","3146","3157"],"n":""},"4":{"s":2286.7,"t":["3092","3102e1","3121e1","3157"],"n":""},"5":{"s":5285.7,"t":["3092","3121e1","3146","3157"],"n":""},"6":{"s":2313.7,"t":["3092","3102e1","3121e1","3157"],"n":""},"7":{"s":4555.0,"t":["3092","3121e1","3146","3157"],"n":""},"8":{"s":2699.8,"t":["3092","3102e1","3121e1","3157"],"n":""},"9":{"s":3869.8,"t":["3092","3102e1","3121e1","3094e1"],"n":""},"10":{"s":2859.0,"t":["3092","3146","3121e1","3157"],"n":""}}},{"name":"Ulrich","icon":"3107e1","note":"","era":1,"cells":{"0":{"s":2853.9,"t":["3107e1","3128","3105","3143"],"n":""},"1":{"s":3342.0,"t":["3107e1","3128","3105","3143"],"n":""},"2":{"s":2193.4,"t":["3107e1","3128","3146","3143"],"n":""},"3":{"s":6320.7,"t":["3107e1","3128","3146","3143"],"n":""},"4":{"s":4561.8,"t":["3107e1","3135","3146","3143"],"n":""},"5":{"s":6617.9,"t":["3107e1","3132","3146","3143"],"n":""},"6":{"s":2595.0,"t":["3107e1","3116e1","3128","3143"],"n":""},"7":{"s":4241.0,"t":["3107e1","3128","3146","3143"],"n":""},"8":{"s":4992.7,"t":["3107e1","3128","3146","3143"],"n":""},"9":{"s":3059.8,"t":["3107e1","3128","3105","3143"],"n":""},"10":{"s":5976.6,"t":["3107e1","3128","3146","3143"],"n":""}}},{"name":"Ms. Stranger","icon":"3147","note":"","era":1,"cells":{"0":{"s":1968.2,"t":["3147","3121e1","3146","3157"],"n":""},"1":{"s":4946.7,"t":["3147","3121e1","3146","3157"],"n":""},"2":{"s":4163.5,"t":["3147","3146","3121e1","3157"],"n":""},"3":{"s":5525.7,"t":["3147","3107e1","3146","3143"],"n":""},"4":{"s":3308.6,"t":["3147","3146","3107e1","3143"],"n":""},"5":{"s":5055.8,"t":["3147","3146","3107e1","3143"],"n":""},"6":{"s":1865.6,"t":["3147","3146","3128","3143"],"n":""},"7":{"s":3332.4,"t":["3147","3107e1","3146","3143"],"n":""},"8":{"s":3712.7,"t":["3147","3107e1","3146","3143"],"n":""},"9":{"s":3171.7,"t":["3147","3135","3146","3143"],"n":""},"10":{"s":3709.8,"t":["3147","3107e1","3146","3143"],"n":""}}},{"name":"Corvus","icon":"3132","note":"","era":1,"cells":{"0":{"s":2769.5,"t":["3132","3146","3107e1","3143"],"n":""},"1":{"s":2728.7,"t":["3132","3135","3146","3143"],"n":""},"2":{"s":1984.5,"t":["3132","3146","3105","3143"],"n":""},"3":{"s":5598.1,"t":["3132","3146","3105","3143"],"n":""},"4":{"s":4563.8,"t":["3132","3107e1","3146","3143"],"n":""},"5":{"s":6617.9,"t":["3132","3107e1","3146","3143"],"n":""},"6":{"s":2165.4,"t":["3132","3128","3105","3143"],"n":""},"7":{"s":4619.2,"t":["3132","3107e1","3146","3143"],"n":""},"8":{"s":6284.3,"t":["3132","3107e1","3146","3143"],"n":""},"9":{"s":3635.2,"t":["3132","3135","3146","3143"],"n":""},"10":{"s":5580.3,"t":["3132","3107e1","3146","3143"],"n":""}}},{"name":"Noire","icon":"3111e1","note":"","era":1,"cells":{"0":{"s":1961.8,"t":["3111e1","3079e1","3146","3157"],"n":""},"1":{"s":3536.5,"t":["3111e1","3079e1","3121e1","3157"],"n":""},"2":{"s":3043.2,"t":["3111e1","3079e1","3121e1","3157"],"n":""},"3":{"s":4344.2,"t":["3111e1","3079e1","3146","3157"],"n":""},"4":{"s":2234.6,"t":["3111e1","3079e1","3121e1","3157"],"n":""},"5":{"s":3530.4,"t":["3111e1","3079e1","3146","3157"],"n":""},"6":{"s":5215.9,"t":["3111e1","3079e1","3146","3157"],"n":""},"7":{"s":2554.8,"t":["3111e1","3079e1","3121e1","3157"],"n":""}}},{"name":"Ramona","icon":"3142","note":"","era":1,"cells":{"0":{"s":3503.5,"t":["3142","3098e1","3104e1","3094e1"],"n":""},"1":{"s":2016.8,"t":["3142","3098e1","3146","3159"],"n":""},"2":{"s":2301.2,"t":["3142","3098e1","3104e1","3145"],"n":""},"3":{"s":2620.9,"t":["3142","3098e1","3104e1","3159"],"n":""},"4":{"s":2773.1,"t":["3142","3098e1","3104e1","3159"],"n":""},"5":{"s":2854.8,"t":["3142","3098e1","3146","3094e1"],"n":""},"6":{"s":5131.9,"t":["3142","3098e1","3104e1","3159"],"n":""},"7":{"s":3314.6,"t":["3142","3098e1","3104e1","3127"],"n":""},"8":{"s":3177.8,"t":["3142","3098e1","3104e1","3159"],"n":""},"9":{"s":3443.1,"t":["3142","3098e1","3104e1","3094e1"],"n":""},"10":{"s":3096.1,"t":["3142","3098e1","3146","3094e1"],"n":""}}},{"name":"Brume","icon":"3135","note":"","era":1,"cells":{"0":{"s":2070.2,"t":["3135","3107e1","3146","3143"],"n":""},"1":{"s":3485.4,"t":["3135","3094e1","3128","3146"],"n":""},"2":{"s":1643.4,"t":["3135","3146","3128","3145"],"n":""},"3":{"s":5327.3,"t":["3135","3146","3107e1","3143"],"n":""},"4":{"s":4561.8,"t":["3135","3107e1","3146","3143"],"n":""},"5":{"s":6309.8,"t":["3135","3107e1","3146","3143"],"n":""},"6":{"s":1620.5,"t":["3135","3105","3146","3143"],"n":""},"7":{"s":3202.3,"t":["3135","3146","3128","3143"],"n":""},"8":{"s":3637.0,"t":["3135","3107e1","3128","3143"],"n":""},"9":{"s":5024.0,"t":["3135","3146","3107e1","3143"],"n":""}}},{"name":"Nautika","icon":"3120e1","note":"","era":1,"cells":{"0":{"s":2044.3,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"1":{"s":3024.6,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"2":{"s":2601.9,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"3":{"s":4740.5,"t":["3120e1","3146","3088e1","3109"],"n":""},"4":{"s":3148.4,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"5":{"s":3087.8,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"6":{"s":1444.0,"t":["3120e1","3146","3088e1","3125"],"n":""},"7":{"s":2689.1,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"8":{"s":2724.8,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"9":{"s":2175.5,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"10":{"s":2386.3,"t":["3120e1","3088e1","3121e1","3157"],"n":""}}},{"name":"Plant Inspiration","icon":"3141","note":"","era":1,"cells":{"0":{"s":2340.0,"t":["3141","3053e1","3117","3146"],"n":""},"1":{"s":3031.4,"t":["3141","3053e1","3117","3146"],"n":""},"2":{"s":1911.9,"t":["3141","3053e1","3117","3146"],"n":""},"3":{"s":2180.1,"t":["3141","3053e1","3117","3146"],"n":""},"4":{"s":1186.0,"t":["3141","3053e1","3117","3146"],"n":""},"5":{"s":3755.8,"t":["3141","3053e1","3117","3146"],"n":""},"6":{"s":4033.4,"t":["3141","3053e1","3117","3146"],"n":""},"7":{"s":1525.5,"t":["3141","3053e1","3117","3146"],"n":""},"8":{"s":1272.7,"t":["3141","3053e1","3117","3146"],"n":""},"9":{"s":1421.3,"t":["3141","3053e1","3117","3146"],"n":""},"10":{"s":1939.6,"t":["3141","3053e1","3117","3146"],"n":""}}},{"name":"Drake","icon":"3158","note":"","era":1,"cells":{"0":{"s":2134.6,"t":["3158","3081e1","3146","3094e1"],"n":""},"2":{"s":1618.2,"t":["3158","3081e1","3146","3145"],"n":""},"5":{"s":5103.3,"t":["3158","3094e1","3081e1","3146"],"n":""},"6":{"s":1765.2,"t":["3158","3094e1","3081e1","3146"],"n":""},"7":{"s":3870.6,"t":["3158","3094e1","3081e1","3146"],"n":""},"8":{"s":2237.3,"t":["3158","3094e1","3081e1","3146"],"n":""},"9":{"s":5053.3,"t":["3158","3134e1","3105","3127"],"n":""},"10":{"s":2680.6,"t":["3158","3094e1","3081e1","3146"],"n":""}}},{"name":"Silverwing Eagle","icon":"3154","note":"","era":1,"cells":{"0":{"s":1493.3,"t":["3154","3146","3121e1","3157"],"n":""},"1":{"s":1757.4,"t":["3154","3146","3128","3143"],"n":""},"2":{"s":1727.6,"t":["3154","3146","3128","3143"],"n":""},"3":{"s":2683.0,"t":["3154","3146","3128","3143"],"n":""},"4":{"s":1591.7,"t":["3154","3146","3128","3143"],"n":""},"5":{"s":2125.3,"t":["3154","3146","3128","3143"],"n":""},"6":{"s":2245.7,"t":["3154","3146","3128","3143"],"n":""},"7":{"s":1517.0,"t":["3154","3146","3128","3143"],"n":""},"9":{"s":1506.2,"t":["3154","3146","3128","3143"],"n":""}}},{"name":"Mercuria","icon":"3095e1","note":"","era":1,"cells":{"0":{"s":1384.5,"t":["3095e1","3146","3121e1","3157"],"n":""},"2":{"s":2133.3,"t":["3095e1","3146","3121e1","3157"],"n":""},"3":{"s":4538.7,"t":["3095e1","3146","3128","3107e1"],"n":""},"4":{"s":2023.9,"t":["3095e1","3146","3128","3143"],"n":""},"5":{"s":2909.5,"t":["3095e1","3146","3121e1","3157"],"n":""},"6":{"s":1315.6,"t":["3095e1","3097e1","3128","3117"],"n":""},"7":{"s":1870.7,"t":["3095e1","3146","3128","3143"],"n":""},"9":{"s":1570.0,"t":["3095e1","3146","3128","3143"],"n":""}}},{"name":"A Knight","icon":"3007e1","note":"","era":1,"cells":{"0":{"s":1301.5,"t":["3007e1","3146","3121e1","3157"],"n":""},"1":{"s":1594.2,"t":["3007e1","3146","3121e1","3157"],"n":""},"2":{"s":1079.2,"t":["3007e1","3146","3121e1","3157"],"n":""},"3":{"s":2947.2,"t":["3007e1","3146","3107e1","3128"],"n":""},"4":{"s":1516.6,"t":["3007e1","3146","3128","3143"],"n":""},"5":{"s":1646.6,"t":["3007e1","3146","3121e1","3157"],"n":""},"6":{"s":1189.0,"t":["3007e1","3107e1","3128","3143"],"n":""},"7":{"s":1594.2,"t":["3007e1","3146","3128","3143"],"n":""},"8":{"s":1100.0,"t":["3007e1","3146","3121e1","3157"],"n":""},"9":{"s":1013.6,"t":["3007e1","3146","3121e1","3157"],"n":""},"10":{"s":1275.2,"t":["3007e1","3146","3128","3143"],"n":""}}},{"name":"Hissabeth","icon":"3116e1","note":"","era":1,"cells":{"0":{"s":1484.4,"t":["3116e1","3146","3121e1","3157"],"n":""},"1":{"s":2034.6,"t":["3116e1","3154","3121e1","3157"],"n":""},"2":{"s":2021.5,"t":["3116e1","3146","3094e1","3062e1"],"n":""},"3":{"s":3170.6,"t":["3116e1","3146","3121e1","3157"],"n":""},"4":{"s":1417.4,"t":["3116e1","3146","3128","3143"],"n":""},"5":{"s":2158.3,"t":["3116e1","3146","3128","3143"],"n":""},"6":{"s":3036.9,"t":["3116e1","3107e1","3146","3143"],"n":""},"7":{"s":1613.3,"t":["3116e1","3146","3128","3143"],"n":""},"8":{"s":1417.4,"t":["3116e1","3146","3128","3143"],"n":""},"9":{"s":1600.3,"t":["3116e1","3146","3121e1","3157"],"n":""},"10":{"s":1319.8,"t":["3116e1","3146","3121e1","3157"],"n":""}}},{"name":"Star Inspiration","icon":"3108","note":"","era":1,"cells":{"0":{"s":2729.2,"t":["3108","3066e1","3146","3117"],"n":""},"1":{"s":1750.8,"t":["3108","3113","3146","3117"],"n":""},"2":{"s":2550.1,"t":["3108","3053e1","3146","3117"],"n":""},"3":{"s":1895.7,"t":["3108","3113","3146","3117"],"n":""},"4":{"s":1279.1,"t":["3108","3113","3146","3117"],"n":""},"5":{"s":1724.4,"t":["3108","3146","3025e1","3117"],"n":""},"6":{"s":1137.1,"t":["3108","3113","3053e1","3117"],"n":""},"7":{"s":1271.6,"t":["3108","3113","3146","3117"],"n":""},"8":{"s":1286.8,"t":["3108","3113","3146","3117"],"n":""},"9":{"s":1034.8,"t":["3108","3113","3053e1","3117"],"n":""}}},{"name":"Spathodea","icon":"3073e1","note":"","era":1,"cells":{"0":{"s":1381.2,"t":["3073e1","3158","3094e1","3146"],"n":""},"1":{"s":2181.2,"t":["3073e1","3081e1","3094e1","3146"],"n":""},"2":{"s":1283.7,"t":["3073e1","3081e1","3139","3094e1"],"n":""},"3":{"s":2969.7,"t":["3073e1","3081e1","3139","3127"],"n":""},"4":{"s":1690.2,"t":["3073e1","3081e1","3139","3127"],"n":""},"5":{"s":3866.3,"t":["3073e1","3158","3146","3094e1"],"n":""},"6":{"s":1090.7,"t":["3073e1","3081e1","3146","3094e1"],"n":""},"7":{"s":2490.8,"t":["3073e1","3081e1","3146","3094e1"],"n":""},"9":{"s":1137.0,"t":["3073e1","3081e1","3139","3127"],"n":""}}},{"name":"Anjo Nala","icon":"3100e1","note":"","era":1,"cells":{"0":{"s":1721.7,"t":["3100e1","3066e1","3105","3117"],"n":""},"1":{"s":3054.0,"t":["3100e1","3135","3146","3094e1"],"n":""},"2":{"s":1540.4,"t":["3100e1","3146","3121e1","3157"],"n":""},"3":{"s":3963.0,"t":["3100e1","3094e1","3105","3146"],"n":""},"4":{"s":1405.4,"t":["3100e1","3143","3105","3146"],"n":""},"5":{"s":4645.1,"t":["3100e1","3094e1","3135","3146"],"n":""},"6":{"s":1685.8,"t":["3100e1","3094e1","3081e1","3146"],"n":""},"7":{"s":3170.9,"t":["3100e1","3135","3146","3143"],"n":""},"9":{"s":4423.0,"t":["3100e1","3135","3146","3143"],"n":""}}},{"name":"Ezio Auditore","icon":"3123","note":"","era":1,"cells":{"0":{"s":2174.4,"t":["3123","3105","3094e1","3146"],"n":""},"1":{"s":1581.9,"t":["3123","3105","3146","3094e1"],"n":""},"2":{"s":1256.4,"t":["3123","3098e1","3139","3094e1"],"n":""},"3":{"s":2022.8,"t":["3123","3146","3128","3143"],"n":""},"4":{"s":1012.0,"t":["3123","3098e1","3139","3127"],"n":""},"5":{"s":2373.9,"t":["3123","3105","3094e1","3146"],"n":""},"6":{"s":1102.6,"t":["3123","3124","3105","3094e1"],"n":""},"7":{"s":972.1,"t":["3123","3098e1","3139","3127"],"n":""},"9":{"s":1001.2,"t":["3123","3105","3102e1","3094e1"],"n":""}}},{"name":"Willow","icon":"3104e1","note":"","era":1,"cells":{"0":{"s":3503.5,"t":["3104e1","3142","3098e1","3094e1"],"n":""},"1":{"s":1825.5,"t":["3104e1","3142","3098e1","3094e1"],"n":""},"2":{"s":1340.8,"t":["3104e1","3066e1","3098e1","3145"],"n":""},"3":{"s":2620.9,"t":["3104e1","3098e1","3142","3159"],"n":""},"4":{"s":2773.1,"t":["3104e1","3098e1","3142","3159"],"n":""},"5":{"s":2758.4,"t":["3104e1","3142","3098e1","3127"],"n":""},"6":{"s":5131.9,"t":["3104e1","3098e1","3142","3159"],"n":""},"7":{"s":3314.6,"t":["3104e1","3142","3098e1","3127"],"n":""},"8":{"s":3177.8,"t":["3104e1","3098e1","3142","3159"],"n":""},"9":{"s":3443.1,"t":["3104e1","3142","3098e1","3094e1"],"n":""}}},{"name":"J","icon":"3094e1","note":"","era":1,"cells":{"0":{"s":1792.4,"t":["3094e1","3146","3105","3102e1"],"n":""},"1":{"s":2677.9,"t":["3094e1","3081e1","3146","3139"],"n":""},"2":{"s":2508.5,"t":["3094e1","3121e1","3062e1","3146"],"n":""},"3":{"s":3963.0,"t":["3094e1","3100e1","3105","3146"],"n":""},"5":{"s":5103.3,"t":["3158","3094e1","3081e1","3146"],"n":""},"6":{"s":1765.2,"t":["3094e1","3158","3081e1","3146"],"n":""},"7":{"s":3870.6,"t":["3094e1","3158","3081e1","3146"],"n":""},"10":{"s":2680.6,"t":["3094e1","3158","3081e1","3146"],"n":""}}},{"name":"Cornerstone","icon":"3140","note":"","era":1,"cells":{"0":{"s":1422.8,"t":["3140","3094e1","3105","3146"],"n":""},"1":{"s":3110.4,"t":["3140","3094e1","3105","3159"],"n":""},"2":{"s":1761.2,"t":["3140","3100e1","3121e1","3157"],"n":""},"3":{"s":4209.6,"t":["3140","3100e1","3105","3146"],"n":""},"5":{"s":2623.8,"t":["3140","3094e1","3105","3146"],"n":""},"6":{"s":1303.5,"t":["3140","3094e1","3105","3146"],"n":""},"7":{"s":1521.5,"t":["3140","3094e1","3105","3146"],"n":""}}},{"name":"Kassandra","icon":"3124","note":"","era":1,"cells":{"0":{"s":1285.1,"t":["3124","3146","3121e1","3157"],"n":""},"1":{"s":2040.0,"t":["3124","3146","3128","3143"],"n":""},"2":{"s":2213.5,"t":["3124","3146","3121e1","3157"],"n":""},"3":{"s":2935.1,"t":["3124","3146","3128","3143"],"n":""},"4":{"s":1401.0,"t":["3124","3146","3128","3143"],"n":""},"5":{"s":2561.7,"t":["3124","3146","3121e1","3157"],"n":""},"7":{"s":1661.8,"t":["3124","3146","3128","3143"],"n":""},"9":{"s":1251.5,"t":["3124","3146","3128","3143"],"n":""}}},{"name":"Regulus","icon":"3025e2","note":"","era":1,"cells":{"0":{"s":1763.4,"t":["3025e2","3144","3146","3145"],"n":""},"1":{"s":1970.0,"t":["3025e2","3144","3146","3145"],"n":""},"2":{"s":3342.9,"t":["3025e1","3144","3146","3145"],"n":""},"3":{"s":3247.9,"t":["3025e2","3144","3146","3145"],"n":""},"5":{"s":2085.1,"t":["3025e2","3144","3146","3145"],"n":""},"7":{"s":1296.8,"t":["3025e2","3144","3146","3145"],"n":""}}},{"name":"Sentinel","icon":"3126","note":"","era":1,"cells":{"0":{"s":1131.3,"t":["3126","3146","3128","3143"],"n":""},"1":{"s":1829.8,"t":["3126","3146","3128","3143"],"n":""},"2":{"s":1665.7,"t":["3126","3146","3121e1","3157"],"n":""},"3":{"s":2453.1,"t":["3126","3146","3128","3143"],"n":""},"4":{"s":1228.5,"t":["3126","3146","3128","3143"],"n":""},"5":{"s":1788.7,"t":["3126","3146","3128","3143"],"n":""},"6":{"s":555.2,"t":["3126","3107e1","3128","3117"],"n":""},"7":{"s":1234.9,"t":["3126","3146","3128","3143"],"n":""},"9":{"s":1259.7,"t":["3126","3146","3128","3143"],"n":""}}},{"name":"Cheng Heguang","icon":"3137","note":"","era":1,"cells":{"0":{"s":1632.5,"t":["3137","3105","3146","3117"],"n":""},"2":{"s":1809.9,"t":["3137","3105","3146","3117"],"n":""},"3":{"s":2847.8,"t":["3137","3146","3128","3143"],"n":""},"4":{"s":1332.7,"t":["3137","3146","3128","3143"],"n":""},"5":{"s":1414.5,"t":["3137","3105","3146","3127"],"n":""},"6":{"s":1062.5,"t":["3137","3105","3128","3117"],"n":""},"7":{"s":1267.8,"t":["3137","3146","3128","3143"],"n":""},"9":{"s":1174.1,"t":["3137","3105","3146","3143"],"n":""}}},{"name":"Matilda","icon":"3041e2","note":"","era":1,"cells":{"0":{"s":3022.4,"t":["3041e2","3134e1","3105","3127"],"n":""},"2":{"s":2616.3,"t":["3041e2","3134e1","3105","3159"],"n":""},"5":{"s":3308.6,"t":["3041e2","3134e1","3105","3127"],"n":""}}},{"name":"Centurion","icon":"3032e1","note":"","era":1,"cells":{"0":{"s":1237.7,"t":["3032e2","3139","3146","3094e1"],"n":""},"2":{"s":1610.0,"t":["3032e2","3139","3146","3094e1"],"n":""},"5":{"s":3899.4,"t":["3032e2","3139","3146","3094e1"],"n":""}}},{"name":"37","icon":"3066e1","note":"","era":1,"cells":{"0":{"s":2223.4,"t":["3066e1","3105","3146","3117"],"n":""},"2":{"s":1745.9,"t":["3066e1","3105","3146","3117"],"n":""},"5":{"s":1698.5,"t":["3066e1","3105","3146","3127"],"n":""}}},{"name":"The Twins","icon":"3149","note":"","era":2,"cells":{"11":{"s":2710.1,"t":["3149","3145","3146","3156"],"n":""},"12":{"s":1980.2,"t":["3149","3145","3144","3156"],"n":""},"13":{"s":4352.1,"t":["3149","3144","3156","3146"],"n":""}}},{"name":"Beryl","icon":"3134e1","note":"","era":2,"cells":{"11":{"s":2066.8,"t":["3134e1","3041e2","3105","3127"],"n":""},"12":{"s":3687.4,"t":["3134e1","3158","3139","3127"],"n":""},"13":{"s":2859.2,"t":["3134e1","3158","3081e1","3139"],"n":""}}},{"name":"Lucy","icon":"3086e1","note":"","era":2,"cells":{"11":{"s":2752.4,"t":["3086e1","3107e1","3146","3143"],"n":""},"12":{"s":3104.9,"t":["3086e1","3107e1","3146","3143"],"n":""},"13":{"s":2480.5,"t":["3086e1","3107e1","3146","3143"],"n":""}}},{"name":"Huntsworn Lilya","icon":"3155","note":"","era":2,"cells":{"11":{"s":3802.4,"t":["3155","3066e1","3146","3159"],"n":""},"12":{"s":2135.6,"t":["3155","3066e1","3072e2","3159"],"n":""},"13":{"s":2066.4,"t":["3155","3066e1","3146","3159"],"n":""}}},{"name":"Evelyn","icon":"3160","note":"","era":2,"cells":{"11":{"s":2172.9,"t":["3160","3032e2","3072e2","3117"],"n":""},"12":{"s":3198.3,"t":["3160","3032e2","3072e2","3146"],"n":""},"13":{"s":2494.7,"t":["3160","3032e2","3072e2","3146"],"n":""}}},{"name":"Recoleta","icon":"3114e1","note":"","era":2,"cells":{"11":{"s":2111.0,"t":["3114e1","3121e1","3107e1","3157"],"n":""},"12":{"s":2444.5,"t":["3114e1","3121e1","3107e1","3157"],"n":""},"13":{"s":3108.1,"t":["3114e1","3146","3121e1","3157"],"n":""}}},{"name":"Windsong","icon":"3077e1","note":"","era":2,"cells":{"11":{"s":3063.5,"t":["3077e1","3079e1","3146","3105"],"n":""},"12":{"s":2016.5,"t":["3077e1","3105","3139","3094e1"],"n":""},"13":{"s":2020.8,"t":["3077e1","3079e1","3146","3105"],"n":""}}},{"name":"Ramona*","icon":"3142","note":"Includes teams where Ramona and Ezio carry together. Their interaction is bugged, which inflates these scores.","era":2,"cells":{"11":{"s":2931.7,"t":["3142","3098e1","3123","3127"],"n":""},"12":{"s":2231.3,"t":["3142","3098e1","3123","3127"],"n":""},"13":{"s":1928.4,"t":["3142","3098e1","3104e1","3159"],"n":""}}},{"name":"Coppélia","icon":"3144","note":"","era":2,"cells":{"11":{"s":1951.9,"t":["3144","3145","3146","3156"],"n":""},"12":{"s":1831.2,"t":["3144","3145","3146","3156"],"n":""},"13":{"s":3224.3,"t":["3144","3145","3146","3156"],"n":""}}},{"name":"Liang Yue","icon":"3110e1","note":"","era":2,"cells":{"11":{"s":3026.6,"t":["3110e1","3105","3146","3102e1"],"n":""},"12":{"s":2191.3,"t":["3110e1","3105","3146","3102e1"],"n":""},"13":{"s":1789.0,"t":["3110e1","3105","3146","3102e1"],"n":""}}},{"name":"Igor","icon":"3092","note":"","era":2,"cells":{"11":{"s":2015.3,"t":["3092","3102e1","3121e1","3157"],"n":""},"12":{"s":2690.4,"t":["3092","3102e1","3121e1","3146"],"n":""},"13":{"s":2095.2,"t":["3092","3102e1","3121e1","3146"],"n":""}}},{"name":"Centurion + Shamane","icon":"3032e1","note":"","era":2,"cells":{"11":{"s":1920.9,"t":["3032e1","3072e1","3146","3157"],"n":""},"12":{"s":3019.1,"t":["3032e1","3072e1","3146","3157"],"n":""},"13":{"s":1854.1,"t":["3032e1","3072e1","3146","3157"],"n":""}}},{"name":"Ulrich","icon":"3107e1","note":"","era":2,"cells":{"11":{"s":1968.5,"t":["3107e1","3146","3128","3143"],"n":""},"12":{"s":3014.7,"t":["3107e1","3146","3128","3143"],"n":""},"13":{"s":1799.3,"t":["3107e1","3143","3128","3146"],"n":""}}},{"name":"Ms. Stranger","icon":"3147","note":"","era":2,"cells":{"11":{"s":1700.6,"t":["3147","3107e1","3146","3143"],"n":""},"12":{"s":2238.3,"t":["3147","3107e1","3146","3143"],"n":""},"13":{"s":2517.4,"t":["3147","3114e1","3121e1","3146"],"n":""}}},{"name":"Corvus","icon":"3132","note":"","era":2,"cells":{"11":{"s":1717.1,"t":["3132","3107e1","3143","3146"],"n":""},"12":{"s":2889.3,"t":["3132","3107e1","3146","3143"],"n":""},"13":{"s":1770.2,"t":["3132","3107e1","3128","3146"],"n":""}}},{"name":"Noire","icon":"3111e1","note":"","era":2,"cells":{"11":{"s":2543.0,"t":["3111e1","3154","3121e1","3157"],"n":""},"12":{"s":1954.4,"t":["3111e1","3107e1","3135","3157"],"n":""},"13":{"s":1702.0,"t":["3111e1","3154","3121e1","3157"],"n":""}}},{"name":"Ramona","icon":"3142","note":"","era":2,"cells":{"11":{"s":2099.0,"t":["3142","3098e1","3104e1","3127"],"n":""},"12":{"s":1936.4,"t":["3142","3098e1","3104e1","3159"],"n":""},"13":{"s":1928.4,"t":["3142","3098e1","3104e1","3159"],"n":""}}},{"name":"Brume","icon":"3135","note":"","era":2,"cells":{"11":{"s":1487.4,"t":["3135","3146","3107e1","3143"],"n":""},"12":{"s":2490.4,"t":["3135","3146","3107e1","3143"],"n":""},"13":{"s":1767.5,"t":["3135","3107e1","3128","3146"],"n":""}}},{"name":"Nautika","icon":"3120e1","note":"","era":2,"cells":{"11":{"s":1794.7,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"12":{"s":1683.8,"t":["3120e1","3088e1","3121e1","3157"],"n":""},"13":{"s":2036.8,"t":["3120e1","3088e1","3121e1","3157"],"n":""}}},{"name":"Plant Inspiration","icon":"3141","note":"","era":2,"cells":{"11":{"s":2097.9,"t":["3141","3146","3053e1","3117"],"n":""},"12":{"s":1479.4,"t":["3141","3146","3053e1","3117"],"n":""},"13":{"s":1473.7,"t":["3141","3146","3053e1","3117"],"n":""}}},{"name":"Drake","icon":"3158","note":"","era":2,"cells":{"11":{"s":1505.6,"t":["3158","3146","3081e1","3094e1"],"n":""},"12":{"s":2026.8,"t":["3158","3146","3139","3127"],"n":""},"13":{"s":1459.3,"t":["3158","3139","3081e1","3146"],"n":""}}},{"name":"Silverwing Eagle","icon":"3154","note":"","era":2,"cells":{"11":{"s":1885.6,"t":["3154","3146","3121e1","3157"],"n":""},"12":{"s":1555.3,"t":["3154","3146","3121e1","3157"],"n":""},"13":{"s":1420.8,"t":["3154","3146","3121e1","3157"],"n":""}}},{"name":"Mercuria","icon":"3095e1","note":"","era":2,"cells":{"11":{"s":1289.9,"t":["3095e1","3107e1","3121e1","3157"],"n":""},"12":{"s":1607.4,"t":["3095e1","3146","3121e1","3157"],"n":""},"13":{"s":1695.5,"t":["3095e1","3146","3121e1","3157"],"n":""}}},{"name":"A Knight","icon":"3007e1","note":"","era":2,"cells":{"11":{"s":1348.8,"t":["3007e1","3107e1","3128","3143"],"n":""},"12":{"s":1227.1,"t":["3007e1","3146","3121e1","3157"],"n":""},"13":{"s":1841.7,"t":["3007e1","3107e1","3128","3146"],"n":""}}},{"name":"Hissabeth","icon":"3116e1","note":"","era":2,"cells":{"11":{"s":1690.7,"t":["3116e1","3107e1","3146","3143"],"n":""},"12":{"s":1206.8,"t":["3116e1","3146","3128","3143"],"n":""},"13":{"s":1477.8,"t":["3116e1","3107e1","3146","3143"],"n":""}}},{"name":"Star Inspiration","icon":"3108","note":"","era":2,"cells":{"11":{"s":1820.0,"t":["3108","3066e1","3146","3117"],"n":""},"12":{"s":1330.0,"t":["3108","3066e1","3146","3094e1"],"n":""},"13":{"s":1160.7,"t":["3108","3066e1","3146","3117"],"n":""}}},{"name":"Spathodea","icon":"3073e1","note":"","era":2,"cells":{"11":{"s":1187.2,"t":["3073e1","3158","3139","3094e1"],"n":""},"12":{"s":2053.7,"t":["3073e1","3158","3146","3094e1"],"n":""},"13":{"s":1025.2,"t":["3073e1","3158","3139","3094e1"],"n":""}}},{"name":"Anjo Nala","icon":"3100e1","note":"","era":2,"cells":{"11":{"s":1135.1,"t":["3100e1","3066e1","3105","3117"],"n":""},"12":{"s":1842.4,"t":["3100e1","3121e1","3146","3157"],"n":""},"13":{"s":1094.9,"t":["3100e1","3066e1","3105","3102e1"],"n":""}}},{"name":"Ezio Auditore","icon":"3123","note":"","era":2,"cells":{"11":{"s":1339.5,"t":["3123","3105","3146","3127"],"n":""},"12":{"s":1091.9,"t":["3123","3105","3102e1","3094e1"],"n":""},"13":{"s":1090.4,"t":["3123","3105","3146","3102e1"],"n":""}}}],"eras":[{"era":1,"label":"Era 1 · 3.2–4.0"},{"era":2,"label":"Era 2 · 4.1+"}],"chars":{"3007e1":{"name":"A Knight","cn_only":false,"patch":"1.4","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/300701.png"},"3025e1":{"name":"Regulus","cn_only":false,"patch":"1.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/302501.png"},"3025e2":{"name":"Regulus","cn_only":false,"patch":"1.1","e":2,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/302501.png"},"3032e1":{"name":"Centurion","cn_only":false,"patch":"1.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/303201.png"},"3032e2":{"name":"Centurion","cn_only":false,"patch":"1.1","e":2,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/303201.png"},"3041e1":{"name":"Matilda","cn_only":false,"patch":"1.2","e":1,"e_new":false,"e_patch":null,"stars":5,"afflatus":"Star","tile":"../assets/art/icon/304101.png"},"3041e2":{"name":"Matilda","cn_only":false,"patch":"1.2","e":2,"e_new":false,"e_patch":null,"stars":5,"afflatus":"Star","tile":"../assets/art/icon/304101.png"},"3053e1":{"name":"Tooth Fairy","cn_only":false,"patch":"1.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/305301.png"},"3062e1":{"name":"Melania","cn_only":false,"patch":"1.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/306201.png"},"3066e1":{"name":"37","cn_only":false,"patch":"1.4","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/306601.png"},"3072e1":{"name":"Shamane","cn_only":false,"patch":"1.3","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/307201.png"},"3072e2":{"name":"Shamane","cn_only":false,"patch":"1.3","e":2,"e_new":true,"e_patch":"4.1","stars":6,"afflatus":"Beast","tile":"../assets/art/icon/307201.png"},"3073e1":{"name":"Spathodea","cn_only":false,"patch":"1.5","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/307301.png"},"3077e1":{"name":"Windsong","cn_only":false,"patch":"1.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/307701.png"},"3079e1":{"name":"6","cn_only":false,"patch":"1.4","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/307901.png"},"3081e1":{"name":"Isolde","cn_only":false,"patch":"1.7","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/308101.png"},"3086e1":{"name":"Lucy","cn_only":false,"patch":"1.9","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/308601.png"},"3087e1":{"name":"Vila","cn_only":false,"patch":"1.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/308701.png"},"3088e1":{"name":"Semmelweis","cn_only":false,"patch":"1.9","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/308801.png"},"3092":{"name":"Igor","cn_only":false,"patch":"3.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/309201.png"},"3094e1":{"name":"J","cn_only":false,"patch":"2.0","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/309401.png"},"3095e1":{"name":"Mercuria","cn_only":false,"patch":"2.0","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/309501.png"},"3097e1":{"name":"Argus","cn_only":false,"patch":"2.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/309701.png"},"3098e1":{"name":"Tuesday","cn_only":false,"patch":"2.1","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/309801.png"},"3100e1":{"name":"Anjo Nala","cn_only":false,"patch":"2.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/310001.png"},"3102e1":{"name":"Lopera","cn_only":false,"patch":"2.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/310201.png"},"3104e1":{"name":"Willow","cn_only":false,"patch":"2.3","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/310401.png"},"3105":{"name":"Flutterpage","cn_only":false,"patch":"2.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/310501.png"},"3107e1":{"name":"Ulrich","cn_only":false,"patch":"3.2","e":1,"e_new":true,"e_patch":"4.1","stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/310701.png"},"3108":{"name":"Barcarola","cn_only":false,"patch":"2.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/310801.png"},"3109":{"name":"Fatutu","cn_only":false,"patch":"2.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/310901.png"},"3110e1":{"name":"Liang Yue","cn_only":false,"patch":"2.5","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/311001.png"},"3111e1":{"name":"Noire","cn_only":false,"patch":"2.5","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/311101.png"},"3113":{"name":"Aleph","cn_only":false,"patch":"2.6","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/311301.png"},"3114e1":{"name":"Recoleta","cn_only":false,"patch":"2.6","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/311401.png"},"3116e1":{"name":"Hissabeth","cn_only":false,"patch":"2.7","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/311601.png"},"3117":{"name":"Kiperina","cn_only":false,"patch":"2.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/311701.png"},"3120e1":{"name":"Nautika","cn_only":false,"patch":"2.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/312001.png"},"3121e1":{"name":"Moldir","cn_only":false,"patch":"2.8","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/312101.png"},"3123":{"name":"Ezio Auditore","cn_only":false,"patch":"2.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/312301.png"},"3124":{"name":"Kassandra","cn_only":false,"patch":"2.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/312401.png"},"3125":{"name":"Rubuska","cn_only":false,"patch":"3.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/312501.png"},"3126":{"name":"Sentinel","cn_only":false,"patch":"3.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/312601.png"},"3127":{"name":"Marsha","cn_only":false,"patch":"3.3","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/312701.png"},"3128":{"name":"Charon","cn_only":false,"patch":"3.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Spirit","tile":"../assets/art/icon/312801.png"},"3132":{"name":"Corvus","cn_only":false,"patch":"3.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/313201.png"},"3134e1":{"name":"Beryl","cn_only":false,"patch":"3.2","e":1,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/313401.png"},"3135":{"name":"Brume","cn_only":false,"patch":"3.2","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/313501.png"},"3137":{"name":"Cheng Heguang","cn_only":false,"patch":"3.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/313701.png"},"3139":{"name":"Lorentz Butterfly","cn_only":false,"patch":"3.5","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/313901.png"},"3140":{"name":"Cornerstone","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/314001.png"},"3141":{"name":"Paper Heron","cn_only":false,"patch":"3.4","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/314101.png"},"3142":{"name":"Ramona","cn_only":false,"patch":"3.5","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Plant","tile":"../assets/art/icon/314201.png"},"3143":{"name":"Enigma","cn_only":false,"patch":"3.6","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Intellect","tile":"../assets/art/icon/314301.png"},"3144":{"name":"Coppélia","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/314401.png"},"3145":{"name":"Everecho","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/314501.png"},"3146":{"name":"Rhiannon","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/314601.png"},"3147":{"name":"Ms. Stranger","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/314701.png"},"3149":{"name":"The Twins","cn_only":false,"patch":"3.8","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Special","tile":"../assets/art/icon/314901.png"},"3154":{"name":"Silverwing Eagle","cn_only":false,"patch":"3.7","e":0,"e_new":false,"e_patch":null,"stars":5,"afflatus":"Plant","tile":"../assets/art/icon/315401.png"},"3155":{"name":"Huntsworn Lilya","cn_only":false,"patch":"4.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/315501.png"},"3156":{"name":"Hedone","cn_only":false,"patch":"3.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Mineral","tile":"../assets/art/icon/315601.png"},"3157":{"name":"Narcissus","cn_only":false,"patch":"3.9","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/315701.png"},"3158":{"name":"Drake","cn_only":false,"patch":"4.0","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/315801.png"},"3159":{"name":"Perchta","cn_only":true,"patch":"4.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Star","tile":"../assets/art/icon/315901.png"},"3160":{"name":"Evelyn","cn_only":true,"patch":"4.1","e":0,"e_new":false,"e_patch":null,"stars":6,"afflatus":"Beast","tile":"../assets/art/icon/316001.png"}},"team_size":4,"afflatus_icons":{"Beast":"../assets/afflatus/Beast.png","Intellect":"../assets/afflatus/Intellect.png","Mineral":"../assets/afflatus/Mineral.png","Plant":"../assets/afflatus/Plant.png","Spirit":"../assets/afflatus/Spirit.png","Star":"../assets/afflatus/Star.png"}}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const M = (v) => (v / 100).toFixed(2) + 'M';   // scores are stored in units of 10,000: 2773.1 = 27.73M
+
+  $('#title').textContent = D.title; document.title = D.title;
+  $('#updated').textContent = 'Updated ' + D.updated;
+  $('#rules').textContent = D.rules; $('#disclaimer').textContent = D.disclaimer;
+  $('#rules-box').hidden = !D.rules; $('#disclaimer-box').hidden = !D.disclaimer;
+  $('#about').hidden = !D.rules && !D.disclaimer;
+  $('#about').classList.toggle('one', !D.rules || !D.disclaimer);
+
+  // ---- view state (bosses shown, sort, teams, blackout), remembered per visitor ----
+  const KEY = 'r1999-mane-view';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* storage unavailable */ }
+  const hiddenBosses = new Set((saved.hidden || []).filter((n) => D.bosses.some((b) => b.name === n)));
+  let sort = saved.sort && (saved.sort === 'total' || D.bosses.some((b) => b.name === saved.sort)) ? saved.sort : 'total';
+  let showTeams = saved.teams !== false;
+  // eras with at least one boss on the page; default to the newest one that has scores
+  const eras = (D.eras || []).filter((e) => D.bosses.some((b) => b.era === e.era));
+  const hasScores = (e) => D.bosses.some((b, i) => b.era === e && D.rows.some((r) => r.cells[i]));
+  let era = eras.some((e) => e.era === saved.era) ? saved.era
+    : (([...eras].reverse().find((e) => hasScores(e.era)) || eras[eras.length - 1] || { era: 1 }).era);
+  const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({ hidden: [...hiddenBosses], sort, teams: showTeams, era })); } catch (e) { /* ignore */ } };
+
+  const BO_KEY = 'r1999-blackout-cn-choice';   // shared with the tier list page
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only) || D.bosses.some((b) => !b.on_global);
+  let blackout = false;
+
+  // names of CN-only characters and bosses, swapped for a neutral label while blacked out
+  const maskedEls = [];
+  function masked(real, label) { const s = el('span', null, real); s.dataset.real = real; s.dataset.masked = label; maskedEls.push(s); return s; }
+
+  // ---- tiles ----
+  const tiles = [];
+  function tile(key, big) {
+    if (!key) return el('span', 'tile none');
+    const c = D.chars[key];
+    const b = el('button', 'tile' + (big ? ' big' : '')); b.type = 'button'; b._c = c;
+    b.setAttribute('aria-label', c.name + (c.e ? ' E' + c.e : ''));
+    if (c.tile) { const i = el('img'); i.src = c.tile; i.alt = ''; i.loading = 'lazy'; b.append(i); }
+    else b.append(el('span', 'ph', c.name));
+    if (c.e) b.append(el('span', 'e-tag', 'E' + c.e));
+    if (c.cn_only) { b.classList.add('cn'); b.append(el('span', 'cn-tag', c.patch || 'CN'), el('span', 'bo')); }
+    b.addEventListener('mouseenter', () => showTip(b)); b.addEventListener('focus', () => showTip(b)); b.addEventListener('click', () => showTip(b));
+    b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip);
+    tiles.push(b);
+    return b;
+  }
+  const tip = $('#tip');
+  function showTip(t) {
+    const c = t._c; tip.replaceChildren();
+    if (blackout && c.cn_only) {
+      tip.append(el('h3', null, 'CN-Only Character'), el('div', 'meta', c.patch ? `Released on CN in ${c.patch}; not on Global yet` : 'Not on Global yet'));
+    } else {
+      tip.append(el('h3', null, c.name + (c.e ? ` E${c.e}` : '')));
+      tip.append(el('div', 'meta', '★'.repeat(c.stars) + ' · ' + c.afflatus + (c.cn_only ? ` · CN ${c.patch || ''}, not on Global yet` : '')));
+      if (c.e_new) tip.append(el('div', 'meta', `Euphoria ${c.e} added on CN${c.e_patch ? ' in ' + c.e_patch : ''}, not on Global yet`));
+    }
+    const r = t.getBoundingClientRect(); tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + 'px';
+    let y = r.top - h - 8; if (y < 8) y = r.bottom + 8; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.classList.remove('show'); }
+  document.querySelector('.scroller').addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  // ---- rows (built once, re-ordered and re-filled on every change) ----
+  const best = D.bosses.map((_, i) => Math.max(0, ...D.rows.map((r) => (r.cells[i] ? r.cells[i].s : 0))));
+  const rows = D.rows.map((r) => {
+    const tr = el('tr');
+    const th = el('th'); const carry = el('div', 'carry');
+    const rank = el('span', 'rank');
+    const info = el('div'); const nm = el('div', 'nm');
+    const base = r.name.replace(/\*+$/, ''); const c0 = D.chars[r.icon];
+    nm.append(c0 && c0.cn_only ? masked(base, 'CN-Only Character') : base);
+    if (r.note || /\*$/.test(r.name)) { const a = el('span', 'ast', '*'); a.title = r.note || ''; nm.append(a); }
+    info.append(nm);
+    const c = D.chars[r.icon];
+    const icon = tile(r.icon, true);
+    carry.append(rank, icon, info); th.append(carry); tr.append(th);
+    const total = el('td', 'total'); tr.append(total);
+    const cells = D.bosses.map((b, i) => {
+      const cell = r.cells[i]; const td = el('td', 'cell' + (cell ? '' : ' empty'));
+      const ts = [];
+      if (cell) {
+        const sc = el('div', 'sc');
+        if (cell.s >= best[i]) { td.classList.add('best'); sc.append(el('span', 'crown', '♛')); }
+        sc.append(M(cell.s));
+        if (cell.n) { const nt = el('span', 'cn', 'ⓘ'); nt.title = cell.n; sc.append(nt); }
+        const team = el('div', 'team');
+        for (let k = 0; k < D.team_size; k++) { const t = tile(cell.t[k], false); team.append(t); if (cell.t[k]) ts.push(t); }
+        const bar = el('div', 'bar'); bar.style.width = (100 * cell.s / (best[i] || 1)).toFixed(1) + '%';
+        td.append(sc, team, bar);
+      }
+      tr.append(td);
+      return { td, tiles: ts };
+    });
+    return { r, tr, rank, total, cells, icon, names: [r.name, c ? c.name : ''].join(' ').toLowerCase() };
+  });
+
+  // ---- header ----
+  const thead = $('#table thead'); const htr = el('tr'); thead.append(htr);
+  const carryH = el('th', 'carry-h', 'Main Carry'); htr.append(carryH);
+  const totalH = el('th', 'total-h sortable', 'Total'); htr.append(totalH);
+  totalH.onclick = () => { sort = 'total'; remember(); apply(); };
+  const bossHs = D.bosses.map((b) => {
+    const th = el('th', 'boss sortable' + (b.on_global ? '' : ' boss-cn')); th.title = 'Sort by this boss';
+    if (b.art) { const i = el('img', 'art'); i.src = b.art; i.alt = ''; i.loading = 'lazy'; th.append(i); }
+    else th.append(el('div', 'art none', 'no art'));
+    const bn = el('div', 'bn'); const nb = el('b'); nb.append(b.on_global ? b.name : masked(b.name, 'CN Boss'));
+    if (b.patch) nb.append(el('span', 'ptag' + (b.on_global ? '' : ' cn'), b.on_global ? b.patch : 'CN ' + b.patch));
+    bn.append(nb);
+    th.append(bn);
+    th.onclick = () => { sort = b.name; remember(); apply(); };
+    htr.append(th);
+    return th;
+  });
+
+  // ---- controls ----
+  const bossChips = D.bosses.map((b) => {
+    const ch = el('button', 'chip boss' + (b.on_global ? '' : ' boss-cn')); ch.type = 'button';
+    if (b.art) { const i = el('img'); i.src = b.art; i.alt = ''; ch.append(i); }
+    ch.append(b.on_global ? b.name.replace(/^The /, '') : masked(b.name.replace(/^The /, ''), 'CN Boss'));
+    ch.title = (hiddenBosses.has(b.name) ? 'Show ' : 'Hide ') + b.name;
+    ch.onclick = () => { hiddenBosses.has(b.name) ? hiddenBosses.delete(b.name) : hiddenBosses.add(b.name); if (sort === b.name && hiddenBosses.has(b.name)) sort = 'total'; remember(); apply(); };
+    $('#f-boss').append(ch);
+    return ch;
+  });
+  const eraTabs = eras.map((e) => {
+    const t = el('button', null, e.label); t.type = 'button'; t.setAttribute('role', 'tab');
+    t.onclick = () => { era = e.era; if (sort !== 'total' && !D.bosses.some((b) => b.name === sort && b.era === era)) sort = 'total'; remember(); apply(); };
+    $('#f-era').append(t);
+    return { t, era: e.era };
+  });
+  $('#era-row').hidden = eras.length < 2;
+  $('#all-bosses').onclick = () => { hiddenBosses.clear(); remember(); apply(); };
+  const teamBtn = el('button', 'chip', 'Show Team Composition'); teamBtn.type = 'button'; teamBtn.title = 'Show the team under each score';
+  teamBtn.onclick = () => { showTeams = !showTeams; remember(); apply(); };
+  $('#f-view').append(teamBtn);
+  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button'; boBtn.title = 'Hide characters that are not on the Global server yet';
+  boBtn.onclick = () => { setBlackout(!blackout); try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* ignore */ } apply(); };
+  if (hasCN) $('#f-view').append(boBtn);
+  function setBlackout(on) {
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    for (const m of maskedEls) m.textContent = on ? m.dataset.masked : m.dataset.real;
+  }
+  let q = '';
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
+
+  // footnotes for rows with a note (e.g. "Ramona*")
+  for (const r of D.rows.filter((r) => r.note)) {
+    const c0 = D.chars[r.icon]; const label = r.name.replace(/\*?$/, '*') + ' ';
+    const p = el('p'); const bl = el('b'); bl.append(c0 && c0.cn_only ? masked(label, 'CN-Only Character* ') : label); p.append(bl, r.note); $('#footnotes').append(p);
+  }
+
+  function matches(c) {
+    if (!c || (blackout && c.cn_only)) return false;
+    return c.name.toLowerCase().includes(q);
+  }
+
+  function apply() {
+    const shown = D.bosses.map((b) => b.era === era && !hiddenBosses.has(b.name));
+    eraTabs.forEach(({ t, era: e }) => t.setAttribute('aria-selected', String(e === era)));
+    if (sort !== 'total' && !D.bosses.some((b) => b.name === sort && b.era === era)) sort = 'total';
+    document.body.classList.toggle('noteams', !showTeams); teamBtn.setAttribute('aria-pressed', showTeams);
+    bossChips.forEach((ch, i) => { ch.hidden = D.bosses[i].era !== era; ch.setAttribute('aria-pressed', shown[i]); ch.title = (shown[i] ? 'Hide ' : 'Show ') + (blackout && !D.bosses[i].on_global ? 'this CN boss' : D.bosses[i].name); });
+    bossHs.forEach((th, i) => { th.hidden = !shown[i]; th.querySelector('.sort-mark')?.remove(); });
+    totalH.querySelector('.sort-mark')?.remove();
+    const markOn = sort === 'total' ? totalH : bossHs[D.bosses.findIndex((b) => b.name === sort)];
+    if (markOn) markOn.append(el('span', 'sort-mark', '▼'));
+
+    if (!q) for (const t of tiles) t.classList.remove('hit');
+    for (const row of rows) {
+      let sum = 0, n = 0;
+      row.cells.forEach((c, i) => { c.td.hidden = !shown[i]; if (shown[i] && row.r.cells[i]) { sum += row.r.cells[i].s; n++; } });
+      row.sum = sum; row.n = n;
+      row.total.replaceChildren(M(sum), el('small', null, `${n} of ${shown.filter(Boolean).length} bosses`));
+      row.inEra = row.r.era === era && D.bosses.some((b, i) => b.era === era && row.r.cells[i]);
+      // search: keep carries whose own character or any shown team has a match; highlight the hits
+      let hit = !q;
+      if (q) {
+        row.icon.classList.toggle('hit', !!row.icon._c && matches(row.icon._c));
+        hit = row.names.includes(q) && !(blackout && row.icon._c && row.icon._c.cn_only) || row.icon.classList.contains('hit');
+        row.cells.forEach((c, i) => c.tiles.forEach((t) => { const m = shown[i] && matches(t._c); t.classList.toggle('hit', m); hit = hit || m; }));
+      }
+      row.hit = hit;
+    }
+    const bi = D.bosses.findIndex((b) => b.name === sort);
+    const key = (row) => (bi >= 0 ? (row.r.cells[bi] ? row.r.cells[bi].s : -1) : row.sum);
+    const order = rows.slice().sort((a, b) => key(b) - key(a) || b.sum - a.sum);
+    // ranks always follow the total of the shown bosses; ties share a rank
+    const byTotal = rows.slice().sort((a, b) => b.sum - a.sum);
+    let prev = null, rk = 0;
+    byTotal.forEach((row, i) => { if (row.sum !== prev) { rk = i + 1; prev = row.sum; } row.rankN = rk; });
+    const tbody = $('#table tbody');
+    let any = false;
+    for (const row of order) {
+      row.rank.textContent = row.rankN; row.tr.classList.toggle('top1', row.rankN === 1 && row.sum > 0);
+      const vis = row.hit && row.inEra;
+      row.tr.hidden = !vis; any = any || vis;
+      tbody.append(row.tr);
+    }
+    $('#empty').hidden = any;
+    $('#empty').textContent = q ? 'No carries match this search.' : 'No scores for this era yet.';
+    $('#table').hidden = !any;
+  }
+
+  let bo = null;
+  try { bo = localStorage.getItem(BO_KEY); } catch (e) { /* ignore */ }
+  if (hasCN) setBlackout(bo != null ? bo === '1' : !!D.blackout_cn);
+  apply();
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
+})();
+</script>
+</body>
+</html>

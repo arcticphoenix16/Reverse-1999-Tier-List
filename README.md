@@ -41,6 +41,14 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 
+## Mane's Bulletin scores page
+
+A second page, `docs/mane/` (linked from the tier list), shows each main carry's best score on every Mane's Bulletin boss. Visitors can hide bosses, sort by any boss, search for a character and black out CN-only characters.
+
+- **Data:** `mane.txt`. Rows are grouped by boss era under `[[Era 1]]`, `[[Era 2]]` lines; each era has its own list of carries. Each carry is a `[Row name | portrait character | footnote]` header, then one line per boss: `Boss name: score | A, B, C, D | optional note`. Scores are in 万, as in Chinese sources; the page shows millions.
+- **Editing:** run the editor (`py scripts\editor.py`) and click **Mane score editor**, or go to `/mane-editor`. It autosaves like the team editor. A copy of `mane.txt` from when the editor started is kept in `cache/mane.backup.txt`.
+- **Build:** `python scripts/mane.py` rebuilds the page. `python scripts/mane.py --fetch` also refreshes the boss list (`data/mane_bosses.json`) and boss art (`docs/assets/boss/`). `update.py` runs both.
+
 ## The pipeline
 
 | Step | Script | Reads | Writes |
@@ -134,10 +142,11 @@ The game has no standalone afflatus icon files. The glyphs live inside a UI spri
 
 The site follows the **CN server**. A character is included once the CN data flags it as released. English names are the ones shown in the Global game client, such as "37", "6" and "J", looked up from the client's English text. CN-only characters, who aren't in that text yet, use the CN data's English field. The data's other spellings, like "Thirty-seven", still work in `tiers.txt`. Characters that aren't on Global yet get a red **CN** badge.
 
-- **Black out CN** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. To make blacked-out the default, set `blackout_cn: yes` at the top of `tiers.txt` (or `no` to start with everyone visible).
+- **Black out CN new characters** on the page turns CN-only characters into blank black tiles, so Global players can browse without spoilers. Visitors can toggle it, and their choice is remembered. To make blacked-out the default, set `blackout_cn: yes` at the top of `tiers.txt` (or `no` to start with everyone visible).
 - **Patch badges:** CN-only characters show the CN patch they debuted in (e.g. **4.1**), taken from the earliest CN banner featuring them. Characters that never had a banner get the patch of the character released just before them.
 - **Euphoria badges:** every euphoria pick shows **E1** or **E2**. If that euphoria is on CN but not Global yet, the badge adds the patch it arrived in (e.g. **E2 4.1**). The update finds these by comparing the CN and Global euphoria tables. The euphoria data has no patch field, so the patch comes from the data repo's update history, and the result is cached in `data/euphoria_patches.json`.
 - **Badges update themselves:** once Global catches up (say, to 4.0), the next update drops every 4.0 badge, because those characters and euphorias are no longer ahead of Global.
+- **Setting the Global patch by hand:** the datamined Global data can lag behind the real Global server. In the team editor, fill in **Global is on** (saved as `global_patch: 4.0` in `tiers.txt`). Characters, euphorias and Mane bosses from that patch or earlier then stop counting as CN spoilers on both public pages, whatever the data says. Leave it empty to go by the data.
 - **Chinese names** work in search on the site and in the editor. They're also accepted in `tiers.txt`.
 - Datamined characters can show up before they're actually out. To hide or force one, use `exclude_ids` / `include_ids` in `data/overrides.json`.
 

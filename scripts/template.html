@@ -7,12 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
   :root {
-    --bg: #15120f; --panel: #1e1a16; --panel-2: #262019; --card: #2c251d; --line: #3a3128;
-    --ink: #efe6d6; --ink-dim: #a99c88; --accent: #d9b26a;
-    --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
     --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
     --tile: 64px; --tile-h: 64px; --ar: 1;
   }
   body.alt { --tile: 78px; --tile-h: 182px; --ar: 78 / 182; }
@@ -21,10 +37,27 @@
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 14px/1.5 Inter, system-ui, sans-serif;
-    background-image: radial-gradient(ellipse at top, #2a2219 0%, transparent 60%);
     min-height: 100vh;
   }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 48px; }
+  /* top bar: site navigation tabs and theme toggle, the same on every page and screen size */
+  .side { display: flex; align-items: stretch; gap: 0 22px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .side .brand { display: flex; flex-direction: column; justify-content: center; font: 800 16px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em; padding: 10px 0; white-space: nowrap; }
+  .side .brand small { margin-top: 2px; font: 600 10px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+  .side nav { display: flex; align-items: stretch; gap: 4px; }
+  .side nav a { display: flex; align-items: center; padding: 0 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; font-size: 14px;
+                border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .side nav a:hover { color: var(--ink); background: var(--hover); }
+  .side nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+  .side .theme-btn { margin: auto 0 auto auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .side .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .side { flex-wrap: wrap; padding: 0 12px; gap: 0 10px; }
+    .side .brand { padding: 8px 0 4px; }
+    .side .theme-btn { margin: 8px 0 4px auto; padding: 3px 10px; font-size: 12px; }
+    .side nav { order: 3; width: 100%; }
+    .side nav a { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; }
+  }
   header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
            border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
   h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
@@ -48,7 +81,7 @@
           padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .chip:hover { border-color: var(--accent); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .chip[aria-pressed="true"] .aff-ico { background: #2b241c; }
+  .chip[aria-pressed="true"] .aff-ico { background: var(--panel-2); }
   .aff-ico { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .aff-ico img { width: 15px; height: 15px; object-fit: contain; display: block; }
   .aff-ico.dot { width: 10px; height: 10px; }
@@ -79,18 +112,18 @@
           height: calc(var(--tile-h) * 1.72 + 28px); }
   .alt-row { display: flex; gap: 4px; max-width: 100%; justify-content: center; }
   .team .slot { min-width: 0; }
-  .slot.alts { border: 1px dashed #6b5b47; }
+  .slot.alts { border: 1px dashed var(--dash); }
   .slot .or { color: var(--ink-dim); font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: .08em; }
   /* alternatives shrink to share the slot's width when there are several */
   .tile.alt { width: calc(var(--tile) * .72); height: auto; aspect-ratio: var(--ar); flex: 0 1 calc(var(--tile) * .72); min-width: 0; }
   .tile.alt .aff-ico { display: none; }  /* small alternative portraits: icon would cover the face */
-  .empty-tile { width: var(--tile); height: var(--tile-h); border: 1px dashed #4a3f33; border-radius: 6px; }
+  .empty-tile { width: var(--tile); height: var(--tile-h); border: 1px dashed var(--dash-2); border-radius: 6px; }
   .team .note { margin: 7px 0 0; font-size: 12.5px; color: var(--ink-dim); white-space: pre-line; overflow-wrap: anywhere; }
 
   .tile { position: relative; width: var(--tile); height: var(--tile-h); border-radius: 6px; overflow: hidden; cursor: pointer;
-          background: #0d0b09; border: 2px solid transparent; padding: 0; flex: none; transition: transform .15s, border-color .15s; }
+          background: var(--tile-bg); border: 2px solid transparent; padding: 0; flex: none; transition: transform .15s, border-color .15s; }
   .tile:hover, .tile:focus-visible { transform: translateY(-2px); outline: none; border-color: var(--accent); }
-  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px #d9b26a33; }
+  .tile.hit { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent); }
   .tile img.art { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
   .tile .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;
               font-size: 10.5px; color: var(--ink-dim); padding: 4px; line-height: 1.2; }
@@ -111,14 +144,13 @@
   body.blackout .tile.cn > :not(.bo) { display: none !important; }
   body.blackout .tile.cn .bo { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
                                font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .1em; color: #5a5048; }
-  #tip .cn-name { color: var(--ink-dim); font-size: 13px; margin: -2px 0 3px; }
 
-  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: #0d0b09f2; border: 1px solid var(--line);
+  #tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--card); box-shadow: 0 6px 20px var(--shadow); border: 1px solid var(--line);
          border-radius: 8px; padding: 9px 12px; font-size: 13px; opacity: 0; transition: opacity .1s; }
   #tip.show { opacity: 1; }
   #tip h3 { margin: 0 0 3px; font: 600 15px/1.2 Inter, system-ui, sans-serif; }
   #tip .meta { color: var(--ink-dim); font-size: 12px; display: flex; align-items: center; gap: 6px; }
-  #tip .meta .aff-ico { background: #2b241c; }
+  #tip .meta .aff-ico { background: var(--panel-2); }
 
   footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
   footer a { color: var(--ink-dim); }
@@ -131,6 +163,11 @@
 </style>
 </head>
 <body>
+<div class="side" role="banner">
+  <div class="brand">Reverse: 1999</div>
+  <nav><a href="./" aria-current="page">Team Tier List</a><a href="mane/">Mane's Bulletin Scores</a></nav>
+  <button class="theme-btn" id="theme-btn" type="button"></button>
+</div>
 <div class="wrap">
   <header>
     <div>
@@ -147,7 +184,7 @@
       <p>Usually updated twice per patch, as new characters are released.</p>
     </div>
     <div>
-      <h2>How teams are judged</h2>
+      <h2>How Teams Are Judged</h2>
       <ul>
         <li><strong>Mostly</strong> on the team's performance in Mane's Bulletin and Focused Flashback.</li>
         <li><strong>A small part</strong> on cost and future expandability.</li>
@@ -157,7 +194,7 @@
   </section>
 
   <div class="controls">
-    <input type="search" id="q" placeholder="Search (EN / 中文)" aria-label="Search teams or characters">
+    <input type="search" id="q" placeholder="Search Characters or Teams" aria-label="Search teams or characters">
     <div class="group" id="f-view"><span>View</span></div>
   </div>
 
@@ -270,7 +307,7 @@
     blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
     for (const t of tiles) if (t._c.cn_only) t.setAttribute('aria-label', on ? 'CN-only character (hidden)' : `${t._c.name}, ${t._c.stars} star ${t._c.afflatus}`);
   }
-  const boBtn = el('button', 'chip', 'Black out CN'); boBtn.type = 'button';
+  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button';
   boBtn.title = 'Hide characters that are not on the Global server yet';
   // remember the visitor's choice only when they click (the site default applies until then)
   const BO_KEY = 'r1999-blackout-cn-choice';
@@ -280,7 +317,7 @@
   };
   if (hasCN) $('#f-view').append(boBtn);
   if (D.has_alt) {
-    const btn = el('button', 'chip', 'Tall art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    const btn = el('button', 'chip', 'Tall Art'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
     btn.onclick = () => { const on = document.body.classList.toggle('alt'); btn.setAttribute('aria-pressed', on); setArt(); equalizeTeams(); };
     $('#f-view').append(btn);
   }
@@ -291,7 +328,7 @@
     const hidden = blackout && c.cn_only;
     return (!state.aff.size || (!hidden && state.aff.has(c.afflatus)))
       && (!state.star.size || (!hidden && state.star.has(starKey(c.stars))))
-      && (!q || (!hidden && (c.name.toLowerCase().includes(q) || (c.name_cn || '').includes(q))));
+      && (!q || (!hidden && c.name.toLowerCase().includes(q)));
   }
   // Every team card gets the height of the tallest one (notes vary in length), recomputed on layout changes.
   function equalizeTeams() {
@@ -345,7 +382,6 @@
       meta.append(el('span', null, '★'.repeat(c.stars)), el('span', null, '· ' + c.afflatus));
       if (c.cn_only) meta.append(el('span', null, c.patch ? `· CN ${c.patch}, not on Global yet` : '· CN only'));
       tip.append(el('h3', null, c.name));
-      if (c.name_cn) tip.append(el('div', 'cn-name', c.name_cn));
       tip.append(meta);
       if (c.e) {
         const em = el('div', 'meta', `Euphoria ${c.e}` + (c.e_new ? ` · added on CN${c.e_patch ? ' in ' + c.e_patch : ''}, not on Global yet` : ''));
@@ -374,6 +410,15 @@
   if (hasCN) setBlackout(saved != null ? saved === '1' : !!D.blackout_cn);
   setArt();
   apply();
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
 })();
 </script>
 </body>

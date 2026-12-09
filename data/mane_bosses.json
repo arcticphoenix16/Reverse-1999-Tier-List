@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Distortion of Faith",
+  "name_cn": "信仰的移位",
+  "patch": "3.2",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a2_bossrush_boss3",
+  "art": "assets/boss/v3a2_bossrush_boss3_02.png"
+ },
+ {
+  "name": "The Cocooned Lament",
+  "name_cn": "蜕化的残响",
+  "patch": "3.2",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a2_bossrush_boss1",
+  "art": "assets/boss/v3a2_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Captive of Transcendentality",
+  "name_cn": "超限的囚徒",
+  "patch": "3.2",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a2_bossrush_boss2",
+  "art": "assets/boss/v3a2_bossrush_boss2_02.png"
+ },
+ {
+  "name": "Insatiable Bloodsucker",
+  "name_cn": "急性猩红症",
+  "patch": "3.3",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a3_bossrush_boss1",
+  "art": "assets/boss/v3a3_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Caterpillar of Destruction",
+  "name_cn": "毁灭的履带",
+  "patch": "3.4",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a4_bossrush_boss1",
+  "art": "assets/boss/v3a4_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Distortion of Faith Type II",
+  "name_cn": "信仰的移位·Ⅱ型",
+  "patch": "3.5",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a5_bossrush_boss1",
+  "art": "assets/boss/v3a5_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Captive of Transcendentality Type II",
+  "name_cn": "超限的囚徒·Ⅱ型",
+  "patch": "3.6",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a6_bossrush_boss1",
+  "art": "assets/boss/v3a6_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Glory Days Manifest",
+  "name_cn": "旧日的荣耀",
+  "patch": "3.7",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a7_bossrush_boss1",
+  "art": "assets/boss/v3a7_bossrush_boss1_02.png"
+ },
+ {
+  "name": "The Sun's Thrall",
+  "name_cn": "太阳的宠臣",
+  "patch": "3.8",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a8_bossrush_boss1",
+  "art": "assets/boss/v3a8_bossrush_boss1_02.png"
+ },
+ {
+  "name": "The Self-Pitying Avenger",
+  "name_cn": "自我同情者",
+  "patch": "3.8",
+  "era": 1,
+  "special": true,
+  "on_global": true,
+  "sprite": "sp02_bossrush_boss1",
+  "art": "assets/boss/sp02_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Insatiable Bloodsucker Type II",
+  "name_cn": "急性猩红症·Ⅱ型",
+  "patch": "3.9",
+  "era": 1,
+  "special": false,
+  "on_global": true,
+  "sprite": "v3a9_bossrush_boss4",
+  "art": "assets/boss/v3a9_bossrush_boss4_02.png"
+ },
+ {
+  "name": "The Bullet-Torn Winter",
+  "name_cn": "子弹的冬年",
+  "patch": "4.0",
+  "era": 1,
+  "special": false,
+  "on_global": false,
+  "sprite": "v4a0_bossrush_boss1",
+  "art": "assets/boss/v4a0_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Eidolon of Avarice",
+  "name_cn": "神话的遗闻",
+  "patch": "4.1",
+  "era": 2,
+  "special": false,
+  "on_global": false,
+  "sprite": "v4a1_bossrush_boss1",
+  "art": "assets/boss/v4a1_bossrush_boss1_02.png"
+ },
+ {
+  "name": "Manifestation of Thought",
+  "name_cn": "思想的表观",
+  "patch": "4.1",
+  "era": 2,
+  "special": false,
+  "on_global": false,
+  "sprite": "v4a1_bossrush_boss2",
+  "art": "assets/boss/v4a1_bossrush_boss2_02.png"
+ },
+ {
+  "name": "Coveter of Eternity",
+  "name_cn": "生命的饥馑",
+  "patch": "4.1",
+  "era": 2,
+  "special": false,
+  "on_global": false,
+  "sprite": "v4a1_bossrush_boss3",
+  "art": "assets/boss/v4a1_bossrush_boss3_02.png"
+ }
+]

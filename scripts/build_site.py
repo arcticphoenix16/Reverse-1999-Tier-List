@@ -109,6 +109,26 @@ def make_lookup(chars: list, overrides: dict) -> dict:
     return lookup
 
 
+def parse_patch(p):
+    try:
+        return tuple(int(x) for x in str(p).strip().split("."))
+    except (TypeError, ValueError):
+        return None
+
+
+def ahead_of_global(patch, global_patch) -> bool:
+    """True if something from CN patch `patch` hasn't reached Global yet.
+
+    global_patch is the "global_patch" line in tiers.txt, set by hand (the datamined Global data can lag behind).
+    Without it, the data's own CN-only / new-euphoria flags decide.
+    """
+    gp = parse_patch(global_patch)
+    if not gp:
+        return True
+    pp = parse_patch(patch)
+    return pp is None or pp > gp
+
+
 EUPH_SUFFIX_RE = re.compile(r"^(.*?)\s+[Ee]([1-9])$")
 
 
@@ -193,6 +213,7 @@ def main() -> None:
         sys.exit(1)
 
     by_id = {c["id"]: c for c in chars}
+    gp = meta.get("global_patch")   # patches up to this one are on Global: no spoiler tags for them
     payload_chars = {}
     for key in sorted(placed):
         cid, e = split_key(key)
@@ -200,9 +221,10 @@ def main() -> None:
         art = manifest.get(str(cid), {})
         eu = next((x for x in c.get("euphorias") or [] if x["e"] == e), None)
         payload_chars[key] = {
-            "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False), "patch": c.get("patch"),
+            "name": c["name"], "cn_only": c.get("cn_only", False) and ahead_of_global(c.get("patch"), gp), "patch": c.get("patch"),
             "e": e,                                               # euphoria picked (0 = character has none)
-            "e_new": bool(eu and eu["new"]), "e_patch": eu["patch"] if eu and eu["new"] else None,
+            "e_new": bool(eu and eu["new"] and ahead_of_global(eu["patch"], gp)),
+            "e_patch": eu["patch"] if eu and eu["new"] and ahead_of_global(eu["patch"], gp) else None,
             "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
             "tile": art.get(site_cfg["tile"]),
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
