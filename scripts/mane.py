@@ -289,7 +289,7 @@ def serialize_mane(state: dict, chars: list, header: str) -> str:
             lines += ["", f"[[Era {r}]]"]
             continue
         if not r.get("icon"):
-            raise ValueError(f"row '{r.get('name') or '?'}' has no character")
+            continue   # a new row that has no character yet: not saved until one is picked
         icon = ref(r["icon"], plain_e1=True)
         name = clean(r.get("name"), "|[]") or EUPH_SUFFIX_RE.sub(r"\1", icon)  # no custom name: the character's name
         note = escape_note(r.get("note"))

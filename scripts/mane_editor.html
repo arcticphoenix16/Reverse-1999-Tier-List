@@ -163,6 +163,7 @@
   <a class="btn" href="/mane/" target="_blank" rel="noopener">View Page ↗</a>
 </div>
 <div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page.</div>
+<div class="banner restart" id="savefail" hidden></div>
 <div class="banner" id="banner" hidden></div>
 <div class="layout">
   <main>
@@ -210,6 +211,7 @@
   const M = (wan) => (wan / 100).toFixed(2) + 'M';
   const num = (v) => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
 
+  let VERSION = null;
   let S = null, CH = {}, ICONS = {}, CATALOG = [], SIZE = 4;
   let past = [], future = [], dirty = false;
   let target = null;   // {row, icon: true} or {row, boss, i}
@@ -508,7 +510,7 @@
   let toastTimer;
   function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
   let saveTimer = null, saving = false, again = false, retryDelay = 2000;
-  const body = () => JSON.stringify({ meta: S.meta, bosses: S.bosses, rows: S.rows });
+  const body = () => JSON.stringify({ meta: S.meta, bosses: S.bosses, rows: S.rows, version: VERSION });
   async function save() {
     clearTimeout(saveTimer);
     if (saving) { again = true; return; }
@@ -518,14 +520,15 @@
     try {
       const r = await fetch('/api/mane/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: body() });
       const res = await r.json();
+      if (r.status === 409) { const err = new Error(res.error); err.permanent = true; throw err; }
       if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
       if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
-      retryDelay = 2000;
+      retryDelay = 2000; if (res.version) VERSION = res.version; $('#savefail').hidden = true;
       if (res.restart_needed) $('#restart').hidden = false;
       if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the page build failed', res.ok ? '' : 'err'); }
       if (!res.ok) toast(res.build_log, 8000);
     } catch (e) {
-      if (e.permanent) { setStatus('Not saved: ' + e.message, 'err'); toast('Could not save: ' + e.message, 8000); }
+      if (e.permanent) { setStatus('NOT SAVED', 'err'); const b = $('#savefail'); b.textContent = 'Your changes are not being saved: ' + e.message; b.hidden = false; }
       else { setStatus('Not saved yet, retrying… (is the editor window still running?)', 'err'); saveTimer = setTimeout(save, retryDelay); retryDelay = Math.min(retryDelay * 2, 30000); }
     } finally {
       saving = false;
@@ -536,7 +539,7 @@
     const r = await fetch('/api/mane/state', { headers: { 'X-Editor-Token': TOKEN } });
     const data = await r.json();
     if (!r.ok) { setStatus(data.error || 'Could not load', 'err'); return; }
-    CH = data.chars; ICONS = data.afflatus_icons; CATALOG = data.catalog || []; SIZE = data.team_size || 4;
+    VERSION = data.version; CH = data.chars; ICONS = data.afflatus_icons; CATALOG = data.catalog || []; SIZE = data.team_size || 4;
     $('#restart').hidden = !data.restart_needed;
     S = { meta: data.meta || {}, bosses: data.bosses || [], rows: data.rows || [] };
     if (data.warnings && data.warnings.length) {

@@ -165,6 +165,7 @@
 </div>
 <div class="dock" id="dock" hidden><span>Drop into tier</span></div>
 <div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page. Until then it keeps running the old version.</div>
+<div class="banner restart" id="savefail" hidden></div>
 <div class="banner" id="banner" hidden></div>
 <div class="layout">
   <main>
@@ -197,6 +198,7 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const btn = (cls, text, title, onclick) => { const b = el('button', cls, text); b.type = 'button'; if (title) { b.title = title; b.setAttribute('aria-label', title); } if (onclick) b.onclick = onclick; return b; };
 
+  let VERSION = null;
   let S = null, CH = {}, ICONS = {}, SIZE = 4;
   let past = [], future = [], dirty = false;
   let target = null; // {team, slot}: the slot that picker clicks fill (object references into S)
@@ -503,16 +505,17 @@
     const sent = snap();
     setStatus('Saving…', 'dirty');
     try {
-      const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers }) });
+      const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers, version: VERSION }) });
       const res = await r.json();
+      if (r.status === 409) { const err = new Error(res.error); err.permanent = true; throw err; }
       if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
       if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
-      retryDelay = 2000;
+      retryDelay = 2000; if (res.version) VERSION = res.version; $('#savefail').hidden = true;
       if (res.restart_needed) $('#restart').hidden = false;
       if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the site build failed', res.ok ? '' : 'err'); }
       if (!res.ok) toast(res.build_log, 8000);
     } catch (e) {
-      if (e.permanent) { setStatus('Not saved: ' + e.message, 'err'); toast('Could not save: ' + e.message, 8000); }
+      if (e.permanent) { setStatus('NOT SAVED', 'err'); const b = $('#savefail'); b.textContent = 'Your changes are not being saved: ' + e.message; b.hidden = false; }
       else {  // server unreachable: keep retrying, backing off up to 30s
         setStatus('Not saved yet, retrying… (is the editor window still running?)', 'err');
         scheduleSave(retryDelay); retryDelay = Math.min(retryDelay * 2, 30000);
@@ -527,7 +530,7 @@
     const r = await fetch('/api/state', { headers: { 'X-Editor-Token': TOKEN } });
     const data = await r.json();
     if (!r.ok) { $('#status').className = 'status err'; $('#status').textContent = data.error || 'Could not load'; return; }
-    CH = data.chars; ICONS = data.afflatus_icons; SIZE = data.team_size || 4;
+    CH = data.chars; ICONS = data.afflatus_icons; SIZE = data.team_size || 4; VERSION = data.version;
     $('#restart').hidden = !data.restart_needed;
     S = { meta: data.meta, tiers: data.tiers };
     S.tiers.forEach((t) => t.teams.forEach(padTeam));
@@ -559,7 +562,7 @@
   // Closing the tab with an unsaved change: send it on the way out, and warn only if a save is still pending
   window.addEventListener('beforeunload', (e) => {
     if (!dirty) return;
-    try { fetch('/api/save', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers }) }); } catch (err) { /* best effort */ }
+    try { fetch('/api/save', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ meta: S.meta, tiers: S.tiers, version: VERSION }) }); } catch (err) { /* best effort */ }
     e.preventDefault(); e.returnValue = '';
   });
 

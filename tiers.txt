@@ -21,7 +21,7 @@ global_patch: 4.0
 blackout_cn: yes
 
 [S | #e8573f | The Top Dogs]
-The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E1, Perchta | Can't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
+The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E2, Perchta | Can't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
 BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
 Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Narcissus / J E1 | This team actually has the highest theoretical DPT.\n\nHowever, multiple euphorias are expensive. The playstyle (no auto) can also be a turn-off for a lot of people.
 Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | The Twins automatically deal AoE damage, which makes the team very strong.\n\nSurprising BP is still shilling for this team.

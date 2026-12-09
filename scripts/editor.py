@@ -12,6 +12,7 @@ to publish.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -65,6 +66,24 @@ META_ORDER = ["title", "patch", "global_patch", "blackout_cn", "updated"]
 DROPPED_META = {"subtitle", "intro", "show_roster"}  # no longer used by the site
 
 
+class Conflict(Exception):
+    """The file changed since this tab loaded it (another tab, a hand edit, or an agent)."""
+
+
+def file_version(path) -> str:
+    try:
+        return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:16]
+    except OSError:
+        return ""
+
+
+def check_version(payload: dict, path, label: str) -> None:
+    sent = payload.get("version")
+    if sent is not None and sent != file_version(path):
+        raise Conflict(f"{label} was changed outside this tab (another editor tab, a hand edit, or an update). "
+                       "Reload the page to get the latest version; the change you just made in this tab was not saved.")
+
+
 # --- reading ------------------------------------------------------------------
 
 def load_state() -> dict:
@@ -96,6 +115,7 @@ def load_state() -> dict:
         "meta": meta,
         "tiers": tiers,
         "warnings": errors,
+        "version": file_version(TIERS_TXT),
         "restart_needed": code_changed(),
         "team_size": TEAM_SIZE,
         "chars": picks,
@@ -182,6 +202,7 @@ def serialize(meta: dict, tiers: list, chars: list, header: str) -> str:
 
 def save_state(payload: dict) -> dict:
     chars = load_json(CHARACTERS_JSON) or []
+    check_version(payload, TIERS_TXT, "tiers.txt")
     old = TIERS_TXT.read_text(encoding="utf-8") if TIERS_TXT.exists() else ""
     text = serialize(payload.get("meta", {}), payload.get("tiers", []), chars, header_comments(old))
     # round-trip check before touching the file
@@ -198,7 +219,8 @@ def save_state(payload: dict) -> dict:
     # the scores page also reads tiers.txt (the "Global is on" patch, the black-out default), so rebuild it too
     mane = subprocess.run([sys.executable, str(HERE / "mane.py")], capture_output=True, text=True)
     log = "\n".join(x for x in ((build.stdout + build.stderr).strip(), (mane.stdout + mane.stderr).strip()) if x)
-    return {"ok": build.returncode == 0 and mane.returncode == 0, "build_log": log, "restart_needed": code_changed()}
+    return {"ok": build.returncode == 0 and mane.returncode == 0, "build_log": log, "restart_needed": code_changed(),
+            "version": file_version(TIERS_TXT)}
 
 
 # --- Mane's Bulletin scores (mane.txt) ------------------------------------------
@@ -210,6 +232,7 @@ def load_mane_state() -> dict:
     state, errors = mane.load_mane(chars)
     return {
         **state, "warnings": errors, "restart_needed": code_changed(), "team_size": mane.TEAM_SIZE,
+        "version": file_version(mane.MANE_TXT),
         "chars": base["chars"], "afflatus_icons": base["afflatus_icons"], "catalog": mane.load_bosses(),
     }
 
@@ -217,6 +240,7 @@ def load_mane_state() -> dict:
 def save_mane_state(payload: dict) -> dict:
     import mane
     chars = load_json(CHARACTERS_JSON) or []
+    check_version(payload, mane.MANE_TXT, "mane.txt")
     old = mane.MANE_TXT.read_text(encoding="utf-8") if mane.MANE_TXT.exists() else ""
     text = mane.serialize_mane(payload, chars, mane.header_comments(old))
     meta, rows = mane.parse_mane(text)  # round-trip check before touching the file
@@ -225,7 +249,8 @@ def save_mane_state(payload: dict) -> dict:
         raise ValueError("; ".join(errors))
     mane.MANE_TXT.write_text(text, encoding="utf-8", newline="\n")
     build = subprocess.run([sys.executable, str(HERE / "mane.py")], capture_output=True, text=True)
-    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed()}
+    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed(),
+            "version": file_version(mane.MANE_TXT)}
 
 
 # --- server -------------------------------------------------------------------
@@ -286,6 +311,8 @@ class Handler(SimpleHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             return self._json(save_mane_state(payload) if self.path == "/api/mane/save" else save_state(payload))
+        except Conflict as e:
+            return self._json({"ok": False, "error": str(e)}, HTTPStatus.CONFLICT)
         except Exception as e:  # noqa: BLE001
             return self._json({"ok": False, "error": str(e)}, HTTPStatus.BAD_REQUEST)
 
