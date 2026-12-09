@@ -1,0 +1,411 @@
+# Mane's Bulletin P0 high scores: the best score per main carry on every boss.
+# Scores are in 万 (10,000), as in Chinese sources. The site shows them in millions (2773.1 -> 27.73M).
+# [Row name | icon character | note]  then one line per boss:  Boss: score | team
+# Team members are comma-separated; a plain name with euphorias means E1, write 'Name E2' otherwise.
+
+title: Mane's Bulletin P0 High Scores
+
+[Ramona* | Ramona | Includes teams where Ramona and Ezio carry together. Their interaction is bugged, which inflates these scores.]
+Captive of Transcendentality Type II: 2773.1 | Ramona, Tuesday, Willow, Perchta
+Distortion of Faith Type II: 2854.8 | Ramona, Tuesday, Rhiannon, J
+Caterpillar of Destruction: 10100 | Ramona, Tuesday, Ezio Auditore, Perchta
+Insatiable Bloodsucker: 10100 | Ramona, Tuesday, Ezio Auditore, Marsha
+Captive of Transcendentality: 3177.8 | Ramona, Tuesday, Willow, Perchta
+The Cocooned Lament: 3443.1 | Ramona, Tuesday, Willow, J
+Distortion of Faith: 3096.1 | Ramona, Tuesday, Rhiannon, J
+Glory Days Manifest: 4447.7 | Ramona, Tuesday, Ezio Auditore, Marsha
+The Sun's Thrall: 2301.2 | Ramona, Tuesday, Willow, Everecho
+Insatiable Bloodsucker Type II: 2016.8 | Ramona, Tuesday, Rhiannon, Perchta
+The Bullet-Torn Winter: 10150 | Ramona, Tuesday, Ezio Auditore, Marsha
+
+[Beryl | Beryl]
+Captive of Transcendentality Type II: 5290.7 | Beryl, Isolde, Drake, Perchta
+Distortion of Faith Type II: 7479 | Beryl, Drake, Lorentz Butterfly, J
+Caterpillar of Destruction: 3241.4 | Beryl, Matilda, Flutterpage, Marsha
+Insatiable Bloodsucker: 4547.4 | Beryl, Matilda, Flutterpage, Marsha
+Captive of Transcendentality: 5097.5 | Beryl, Drake, Lorentz Butterfly, J
+The Cocooned Lament: 5053.3 | Beryl, Drake, Flutterpage, Marsha
+Distortion of Faith: 5838.2 | Beryl, Drake, Lorentz Butterfly, J
+Glory Days Manifest: 6366.9 | Beryl, Isolde, Drake, Rhiannon
+The Sun's Thrall: 2616.3 | Beryl, Matilda, Flutterpage, Perchta
+Insatiable Bloodsucker Type II: 5214.4 | Beryl, Drake, Lorentz Butterfly, J
+The Bullet-Torn Winter: 3022.4 | Beryl, Matilda, Flutterpage, Marsha
+
+[Lucy | Lucy]
+Captive of Transcendentality Type II: 4976.7 | Lucy, Rhiannon, Ulrich, Enigma
+Distortion of Faith Type II: 5954.3 | Lucy, Rhiannon, Ulrich, Enigma
+Caterpillar of Destruction: 5235.3 | Lucy, Rhiannon, Ulrich, Enigma
+Insatiable Bloodsucker: 6442.5 | Lucy, Rhiannon, Ulrich, Enigma
+Captive of Transcendentality: 4325.3 | Lucy, Rhiannon, Ulrich, Enigma
+The Cocooned Lament: 3017.8 | Lucy, Rhiannon, Ulrich, Enigma
+Distortion of Faith: 5987.4 | Lucy, Rhiannon, Ulrich, Enigma
+Glory Days Manifest: 5782.5 | Lucy, Rhiannon, Ulrich, Enigma
+The Sun's Thrall: 2515.9 | Lucy, Rhiannon, Ulrich, Enigma
+Insatiable Bloodsucker Type II: 3760.8 | Lucy, Rhiannon, Ulrich, Enigma
+The Bullet-Torn Winter: 5173.2 | Lucy, Rhiannon, Ulrich, Enigma
+
+[Ulrich | Ulrich]
+Captive of Transcendentality Type II: 4561.8 | Ulrich, Brume, Rhiannon, Enigma
+Distortion of Faith Type II: 6617.9 | Ulrich, Corvus, Rhiannon, Enigma
+Caterpillar of Destruction: 2595 | Ulrich, Hissabeth, Charon, Enigma
+Insatiable Bloodsucker: 4241 | Ulrich, Charon, Rhiannon, Enigma
+Captive of Transcendentality: 4992.7 | Ulrich, Charon, Rhiannon, Enigma
+The Cocooned Lament: 3059.8 | Ulrich, Charon, Flutterpage, Enigma
+Distortion of Faith: 5976.6 | Ulrich, Charon, Rhiannon, Enigma
+Glory Days Manifest: 6320.7 | Ulrich, Charon, Rhiannon, Enigma
+The Sun's Thrall: 2193.4 | Ulrich, Charon, Rhiannon, Enigma
+Insatiable Bloodsucker Type II: 3342 | Ulrich, Charon, Flutterpage, Enigma
+The Bullet-Torn Winter: 2853.9 | Ulrich, Charon, Flutterpage, Enigma
+
+[Corvus | Corvus]
+Captive of Transcendentality Type II: 4563.8 | Corvus, Ulrich, Enigma, Rhiannon
+Distortion of Faith Type II: 6617.9 | Corvus, Ulrich, Rhiannon, Enigma
+Caterpillar of Destruction: 2165.4 | Corvus, Charon, Flutterpage, Enigma
+Insatiable Bloodsucker: 4619.2 | Corvus, Ulrich, Rhiannon, Enigma
+Captive of Transcendentality: 6284.3 | Corvus, Ulrich, Rhiannon, Enigma
+The Cocooned Lament: 3635.2 | Corvus, Brume, Rhiannon, Enigma
+Distortion of Faith: 5580.3 | Corvus, Ulrich, Rhiannon, Enigma
+Glory Days Manifest: 5598.1 | Corvus, Rhiannon, Flutterpage, Enigma
+The Sun's Thrall: 1984.5 | Corvus, Rhiannon, Flutterpage, Enigma
+Insatiable Bloodsucker Type II: 2728.7 | Corvus, Brume, Rhiannon, Enigma
+The Bullet-Torn Winter: 2769.5 | Corvus, Rhiannon, Ulrich, Enigma
+
+[Liang Yue | Liang Yue]
+Captive of Transcendentality Type II: 3218.3 | Liang Yue, Rhiannon, Flutterpage, Lopera
+Distortion of Faith Type II: 4855.7 | Liang Yue, Beryl, Rhiannon, J
+Caterpillar of Destruction: 3305.4 | Liang Yue, Rhiannon, Flutterpage, Lopera
+Insatiable Bloodsucker: 2924.5 | Liang Yue, Rhiannon, Flutterpage, J
+Captive of Transcendentality: 2232.6 | Liang Yue, Flutterpage, Rhiannon, Perchta
+The Cocooned Lament: 2886.4 | Liang Yue, Rhiannon, Flutterpage, J
+Distortion of Faith: 2116.8 | Liang Yue, Flutterpage, Rhiannon, Marsha
+Glory Days Manifest: 7020.5 | Liang Yue, Rhiannon, Flutterpage, Lopera
+The Sun's Thrall: 4955.7 | Liang Yue, Rhiannon, Flutterpage, Vila
+Insatiable Bloodsucker Type II: 4611.5 | Liang Yue, Flutterpage, Rhiannon, Lopera
+The Bullet-Torn Winter: 5511 | Liang Yue, Flutterpage, Rhiannon, Lopera
+
+[Windsong | Windsong]
+Captive of Transcendentality Type II: 2903.3 | Windsong, Flutterpage, 37, Perchta
+Distortion of Faith Type II: 4235 | Windsong, Flutterpage, Lorentz Butterfly, J
+Caterpillar of Destruction: 3441.3 | Windsong, Flutterpage, 37, Perchta
+Insatiable Bloodsucker: 2132.3 | Windsong, Flutterpage, 37, Enigma
+Captive of Transcendentality: 2625.8 | Windsong, 6, Flutterpage, Perchta
+The Cocooned Lament: 3280.3 | Windsong, Flutterpage, 6, J
+Distortion of Faith: 2097.7 | Windsong, 37, Flutterpage, Kiperina
+Glory Days Manifest: 7351 | Windsong, Rhiannon, Flutterpage, 6
+The Sun's Thrall: 5213.8 | Windsong, 6, Flutterpage, Vila
+Insatiable Bloodsucker Type II: 4861.8 | Windsong, Lorentz Butterfly, Flutterpage, J
+The Bullet-Torn Winter: 4724.8 | Windsong, Flutterpage, 6, Kiperina
+
+[Ms. Stranger | Ms. Stranger]
+Captive of Transcendentality Type II: 3308.6 | Ms. Stranger, Rhiannon, Ulrich, Enigma
+Distortion of Faith Type II: 5055.8 | Ms. Stranger, Rhiannon, Ulrich, Enigma
+Caterpillar of Destruction: 1865.6 | Ms. Stranger, Rhiannon, Charon, Enigma
+Insatiable Bloodsucker: 3332.4 | Ms. Stranger, Ulrich, Rhiannon, Enigma
+Captive of Transcendentality: 3712.7 | Ms. Stranger, Ulrich, Rhiannon, Enigma
+The Cocooned Lament: 3171.7 | Ms. Stranger, Brume, Rhiannon, Enigma
+Distortion of Faith: 3709.8 | Ms. Stranger, Ulrich, Rhiannon, Enigma
+Glory Days Manifest: 5525.7 | Ms. Stranger, Ulrich, Rhiannon, Enigma
+The Sun's Thrall: 4163.5 | Ms. Stranger, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 4946.7 | Ms. Stranger, Moldir, Rhiannon, Narcissus
+The Bullet-Torn Winter: 1968.2 | Ms. Stranger, Moldir, Rhiannon, Narcissus
+
+[Igor | Igor]
+Captive of Transcendentality Type II: 2286.7 | Igor, Lopera, Moldir, Narcissus
+Distortion of Faith Type II: 5285.7 | Igor, Moldir, Rhiannon, Narcissus
+Caterpillar of Destruction: 2313.7 | Igor, Lopera, Moldir, Narcissus
+Insatiable Bloodsucker: 4555 | Igor, Moldir, Rhiannon, Narcissus
+Captive of Transcendentality: 2699.8 | Igor, Lopera, Moldir, Narcissus
+The Cocooned Lament: 3869.8 | Igor, Lopera, Moldir, J
+Distortion of Faith: 2859 | Igor, Rhiannon, Moldir, Narcissus
+Glory Days Manifest: 4527.7 | Igor, Moldir, Rhiannon, Narcissus
+The Sun's Thrall: 2311.4 | Igor, Lopera, Moldir, J
+Insatiable Bloodsucker Type II: 5148.1 | Igor, Lopera, Moldir, Rhiannon
+The Bullet-Torn Winter: 2803.4 | Igor, Lopera, Flutterpage, Narcissus
+
+[Brume | Brume]
+Captive of Transcendentality Type II: 4561.8 | Brume, Ulrich, Rhiannon, Enigma
+Distortion of Faith Type II: 6309.8 | Brume, Ulrich, Rhiannon, Enigma
+Caterpillar of Destruction: 1620.5 | Brume, Flutterpage, Rhiannon, Enigma
+Insatiable Bloodsucker: 3202.3 | Brume, Rhiannon, Charon, Enigma
+Captive of Transcendentality: 3637 | Brume, Ulrich, Charon, Enigma
+The Cocooned Lament: 5024 | Brume, Rhiannon, Ulrich, Enigma
+Glory Days Manifest: 5327.3 | Brume, Rhiannon, Ulrich, Enigma
+The Sun's Thrall: 1643.4 | Brume, Rhiannon, Charon, Everecho
+Insatiable Bloodsucker Type II: 3485.4 | Brume, J, Charon, Rhiannon
+The Bullet-Torn Winter: 2070.2 | Brume, Ulrich, Rhiannon, Enigma
+
+[Ramona | Ramona]
+Captive of Transcendentality Type II: 2773.1 | Ramona, Tuesday, Willow, Perchta
+Distortion of Faith Type II: 2854.8 | Ramona, Tuesday, Rhiannon, J
+Caterpillar of Destruction: 5131.9 | Ramona, Tuesday, Willow, Perchta
+Insatiable Bloodsucker: 3314.6 | Ramona, Tuesday, Willow, Marsha
+Captive of Transcendentality: 3177.8 | Ramona, Tuesday, Willow, Perchta
+The Cocooned Lament: 3443.1 | Ramona, Tuesday, Willow, J
+Distortion of Faith: 3096.1 | Ramona, Tuesday, Rhiannon, J
+Glory Days Manifest: 2620.9 | Ramona, Tuesday, Willow, Perchta
+The Sun's Thrall: 2301.2 | Ramona, Tuesday, Willow, Everecho
+Insatiable Bloodsucker Type II: 2016.8 | Ramona, Tuesday, Rhiannon, Perchta
+The Bullet-Torn Winter: 3503.5 | Ramona, Tuesday, Willow, J
+
+[Coppélia | Coppélia]
+Captive of Transcendentality Type II: 1386.5 | Coppélia, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 4068.2 | Coppélia, Hedone, Rhiannon, Everecho
+Caterpillar of Destruction: 1087.2 | Coppélia, Isolde, Rhiannon, Everecho
+Insatiable Bloodsucker: 1275 | Coppélia, Isolde, Rhiannon, Everecho
+Captive of Transcendentality: 1882.6 | Coppélia, Hedone, Rhiannon, Everecho
+The Cocooned Lament: 1235.8 | Coppélia, Rhiannon, Charon, Enigma
+Distortion of Faith: 1806.8 | Coppélia, Hedone, Rhiannon, Everecho
+Glory Days Manifest: 5962.3 | Coppélia, Hedone, Rhiannon, Everecho
+The Sun's Thrall: 5329.1 | Coppélia, Hedone, Rhiannon, Everecho
+Insatiable Bloodsucker Type II: 4957.2 | Coppélia, Hedone, Rhiannon, Everecho
+The Bullet-Torn Winter: 2145.3 | Coppélia, Hedone, Rhiannon, Everecho
+
+[Nautika | Nautika]
+Captive of Transcendentality Type II: 3148.4 | Nautika, Semmelweis, Moldir, Narcissus
+Distortion of Faith Type II: 3087.8 | Nautika, Semmelweis, Moldir, Narcissus
+Caterpillar of Destruction: 1444 | Nautika, Rhiannon, Semmelweis, Rubuska
+Insatiable Bloodsucker: 2689.1 | Nautika, Semmelweis, Moldir, Narcissus
+Captive of Transcendentality: 2724.8 | Nautika, Semmelweis, Moldir, Narcissus
+The Cocooned Lament: 2175.5 | Nautika, Semmelweis, Moldir, Narcissus
+Distortion of Faith: 2386.3 | Nautika, Semmelweis, Moldir, Narcissus
+Glory Days Manifest: 4740.5 | Nautika, Rhiannon, Semmelweis, Fatutu
+The Sun's Thrall: 2601.9 | Nautika, Semmelweis, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 3024.6 | Nautika, Semmelweis, Moldir, Narcissus
+The Bullet-Torn Winter: 2044.3 | Nautika, Semmelweis, Moldir, Narcissus
+
+[Willow | Willow]
+Captive of Transcendentality Type II: 2773.1 | Willow, Tuesday, Ramona, Perchta
+Distortion of Faith Type II: 2758.4 | Willow, Ramona, Tuesday, Marsha
+Caterpillar of Destruction: 5131.9 | Willow, Tuesday, Ramona, Perchta
+Insatiable Bloodsucker: 3314.6 | Willow, Ramona, Tuesday, Marsha
+Captive of Transcendentality: 3177.8 | Willow, Tuesday, Ramona, Perchta
+The Cocooned Lament: 3443.1 | Willow, Ramona, Tuesday, J
+Glory Days Manifest: 2620.9 | Willow, Tuesday, Ramona, Perchta
+The Sun's Thrall: 1340.8 | Willow, 37, Tuesday, Everecho
+Insatiable Bloodsucker Type II: 1825.5 | Willow, Ramona, Tuesday, J
+The Bullet-Torn Winter: 3503.5 | Willow, Ramona, Tuesday, J
+
+[Recoleta | Recoleta]
+Captive of Transcendentality Type II: 3246 | Recoleta, Ulrich, Moldir, Enigma
+Distortion of Faith Type II: 4001 | Recoleta, J, Rhiannon, Moldir
+Caterpillar of Destruction: 1380.2 | Recoleta, Hissabeth, Moldir, Kiperina
+Insatiable Bloodsucker: 1440 | Recoleta, Rhiannon, Charon, Enigma
+The Cocooned Lament: 2584.1 | Recoleta, Ulrich, Moldir, Narcissus
+Glory Days Manifest: 5500.4 | Recoleta, Rhiannon, Moldir, Narcissus
+The Sun's Thrall: 4392.3 | Recoleta, Moldir, Rhiannon, Narcissus
+Insatiable Bloodsucker Type II: 5128.1 | Recoleta, Rhiannon, Moldir, Narcissus
+The Bullet-Torn Winter: 2125.8 | Recoleta, Rhiannon, Moldir, Narcissus
+
+[The Twins | The Twins]
+Distortion of Faith Type II: 4673.9 | The Twins, Hedone, Rhiannon, Everecho
+Caterpillar of Destruction: 2202.8 | The Twins, Coppélia, Everecho, Rhiannon
+Glory Days Manifest: 5460.5 | The Twins, Hedone, Everecho, Rhiannon
+The Sun's Thrall: 4697 | The Twins, Hedone, Everecho, Coppélia
+Insatiable Bloodsucker Type II: 5870.3 | The Twins, Hedone, Everecho, Coppélia
+The Bullet-Torn Winter: 3735.8 | The Twins, Hedone, Everecho, Rhiannon
+
+[Noire | Noire]
+Captive of Transcendentality Type II: 2234.6 | Noire, 6, Moldir, Narcissus
+Distortion of Faith Type II: 3530.4 | Noire, 6, Rhiannon, Narcissus
+Caterpillar of Destruction: 5215.9 | Noire, 6, Rhiannon, Narcissus
+Insatiable Bloodsucker: 2554.8 | Noire, 6, Moldir, Narcissus
+Glory Days Manifest: 4344.2 | Noire, 6, Rhiannon, Narcissus
+The Sun's Thrall: 3043.2 | Noire, 6, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 3536.5 | Noire, 6, Moldir, Narcissus
+The Bullet-Torn Winter: 1961.8 | Noire, 6, Rhiannon, Narcissus
+
+[Anjo Nala | Anjo Nala]
+Captive of Transcendentality Type II: 1405.4 | Anjo Nala, Enigma, Flutterpage, Rhiannon
+Distortion of Faith Type II: 4645.1 | Anjo Nala, J, Brume, Rhiannon
+Caterpillar of Destruction: 1685.8 | Anjo Nala, J, Isolde, Rhiannon
+Insatiable Bloodsucker: 3170.9 | Anjo Nala, Brume, Rhiannon, Enigma
+The Cocooned Lament: 4423 | Anjo Nala, Brume, Rhiannon, Enigma
+Glory Days Manifest: 3963 | Anjo Nala, J, Flutterpage, Rhiannon
+The Sun's Thrall: 1540.4 | Anjo Nala, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 3054 | Anjo Nala, Brume, Rhiannon, J
+The Bullet-Torn Winter: 1721.7 | Anjo Nala, 37, Flutterpage, Kiperina
+
+[Plant Inspiration | Paper Heron]
+Captive of Transcendentality Type II: 1186 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Distortion of Faith Type II: 3755.8 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Caterpillar of Destruction: 4033.4 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Insatiable Bloodsucker: 1525.5 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Captive of Transcendentality: 1272.7 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+The Cocooned Lament: 1421.3 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Distortion of Faith: 1939.6 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Glory Days Manifest: 2180.1 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+The Sun's Thrall: 1911.9 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+Insatiable Bloodsucker Type II: 3031.4 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+The Bullet-Torn Winter: 2340 | Paper Heron, Tooth Fairy, Kiperina, Rhiannon
+
+[Drake | Drake]
+Distortion of Faith Type II: 5103.3 | Drake, J, Isolde, Rhiannon
+Caterpillar of Destruction: 1765.2 | Drake, J, Isolde, Rhiannon
+Insatiable Bloodsucker: 3870.6 | Drake, J, Isolde, Rhiannon
+Captive of Transcendentality: 2237.3 | Drake, J, Isolde, Rhiannon
+The Cocooned Lament: 5053.3 | Drake, Beryl, Flutterpage, Marsha
+Distortion of Faith: 2680.6 | Drake, J, Isolde, Rhiannon
+The Sun's Thrall: 1618.2 | Drake, Isolde, Rhiannon, Everecho
+The Bullet-Torn Winter: 2134.6 | Drake, Isolde, Rhiannon, J
+
+[J | J]
+Distortion of Faith Type II: 5103.3 | Drake, J, Isolde, Rhiannon
+Caterpillar of Destruction: 1765.2 | J, Drake, Isolde, Rhiannon
+Insatiable Bloodsucker: 3870.6 | J, Drake, Isolde, Rhiannon
+Distortion of Faith: 2680.6 | J, Drake, Isolde, Rhiannon
+Glory Days Manifest: 3963 | J, Anjo Nala, Flutterpage, Rhiannon
+The Sun's Thrall: 2508.5 | J, Moldir, Melania, Rhiannon
+Insatiable Bloodsucker Type II: 2677.9 | J, Isolde, Rhiannon, Lorentz Butterfly
+The Bullet-Torn Winter: 1792.4 | J, Rhiannon, Flutterpage, Lopera
+
+[Hissabeth | Hissabeth]
+Captive of Transcendentality Type II: 1417.4 | Hissabeth, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 2158.3 | Hissabeth, Rhiannon, Charon, Enigma
+Caterpillar of Destruction: 3036.9 | Hissabeth, Ulrich, Rhiannon, Enigma
+Insatiable Bloodsucker: 1613.3 | Hissabeth, Rhiannon, Charon, Enigma
+Captive of Transcendentality: 1417.4 | Hissabeth, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1600.3 | Hissabeth, Rhiannon, Moldir, Narcissus
+Distortion of Faith: 1319.8 | Hissabeth, Rhiannon, Moldir, Narcissus
+Glory Days Manifest: 3170.6 | Hissabeth, Rhiannon, Moldir, Narcissus
+The Sun's Thrall: 2021.5 | Hissabeth, Rhiannon, J, Melania
+Insatiable Bloodsucker Type II: 2034.6 | Hissabeth, Silverwing Eagle, Moldir, Narcissus
+The Bullet-Torn Winter: 1484.4 | Hissabeth, Rhiannon, Moldir, Narcissus
+
+[Spathodea | Spathodea]
+Captive of Transcendentality Type II: 1690.2 | Spathodea, Isolde, Lorentz Butterfly, Marsha
+Distortion of Faith Type II: 3866.3 | Spathodea, Drake, Rhiannon, J
+Caterpillar of Destruction: 1090.7 | Spathodea, Isolde, Rhiannon, J
+Insatiable Bloodsucker: 2490.8 | Spathodea, Isolde, Rhiannon, J
+The Cocooned Lament: 1137 | Spathodea, Isolde, Lorentz Butterfly, Marsha
+Glory Days Manifest: 2969.7 | Spathodea, Isolde, Lorentz Butterfly, Marsha
+The Sun's Thrall: 1283.7 | Spathodea, Isolde, Lorentz Butterfly, J
+Insatiable Bloodsucker Type II: 2181.2 | Spathodea, Isolde, J, Rhiannon
+The Bullet-Torn Winter: 1381.2 | Spathodea, Drake, J, Rhiannon
+
+[Mercuria | Mercuria]
+Captive of Transcendentality Type II: 2023.9 | Mercuria, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 2909.5 | Mercuria, Rhiannon, Moldir, Narcissus
+Caterpillar of Destruction: 1315.6 | Mercuria, Argus, Charon, Kiperina
+Insatiable Bloodsucker: 1870.7 | Mercuria, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1570 | Mercuria, Rhiannon, Charon, Enigma
+Glory Days Manifest: 4538.7 | Mercuria, Rhiannon, Charon, Ulrich
+The Sun's Thrall: 2133.3 | Mercuria, Rhiannon, Moldir, Narcissus
+The Bullet-Torn Winter: 1384.5 | Mercuria, Rhiannon, Moldir, Narcissus
+
+[Huntsworn Lilya | Huntsworn Lilya]
+Distortion of Faith Type II: 4616.9 | Huntsworn Lilya, 37, Rhiannon, J
+Captive of Transcendentality: 2789.9 | Huntsworn Lilya, 37, Rhiannon, Perchta
+The Sun's Thrall: 5141 | Huntsworn Lilya, 37, Rhiannon, Perchta
+The Bullet-Torn Winter: 4456.5 | Huntsworn Lilya, 37, Rhiannon, J
+
+[Star Inspiration | Barcarola]
+Captive of Transcendentality Type II: 1279.1 | Barcarola, Aleph, Rhiannon, Kiperina
+Distortion of Faith Type II: 1724.4 | Barcarola, Rhiannon, Regulus, Kiperina
+Caterpillar of Destruction: 1137.1 | Barcarola, Aleph, Tooth Fairy, Kiperina
+Insatiable Bloodsucker: 1271.6 | Barcarola, Aleph, Rhiannon, Kiperina
+Captive of Transcendentality: 1286.8 | Barcarola, Aleph, Rhiannon, Kiperina
+The Cocooned Lament: 1034.8 | Barcarola, Aleph, Tooth Fairy, Kiperina
+Glory Days Manifest: 1895.7 | Barcarola, Aleph, Rhiannon, Kiperina
+The Sun's Thrall: 2550.1 | Barcarola, Tooth Fairy, Rhiannon, Kiperina
+Insatiable Bloodsucker Type II: 1750.8 | Barcarola, Aleph, Rhiannon, Kiperina
+The Bullet-Torn Winter: 2729.2 | Barcarola, 37, Rhiannon, Kiperina
+
+[Silverwing Eagle | Silverwing Eagle]
+Captive of Transcendentality Type II: 1591.7 | Silverwing Eagle, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 2125.3 | Silverwing Eagle, Rhiannon, Charon, Enigma
+Caterpillar of Destruction: 2245.7 | Silverwing Eagle, Rhiannon, Charon, Enigma
+Insatiable Bloodsucker: 1517 | Silverwing Eagle, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1506.2 | Silverwing Eagle, Rhiannon, Charon, Enigma
+Glory Days Manifest: 2683 | Silverwing Eagle, Rhiannon, Charon, Enigma
+The Sun's Thrall: 1727.6 | Silverwing Eagle, Rhiannon, Charon, Enigma
+Insatiable Bloodsucker Type II: 1757.4 | Silverwing Eagle, Rhiannon, Charon, Enigma
+The Bullet-Torn Winter: 1493.3 | Silverwing Eagle, Rhiannon, Moldir, Narcissus
+
+[A Knight | A Knight]
+Captive of Transcendentality Type II: 1516.6 | A Knight, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 1646.6 | A Knight, Rhiannon, Moldir, Narcissus
+Caterpillar of Destruction: 1189 | A Knight, Ulrich, Charon, Enigma
+Insatiable Bloodsucker: 1594.2 | A Knight, Rhiannon, Charon, Enigma
+Captive of Transcendentality: 1100 | A Knight, Rhiannon, Moldir, Narcissus
+The Cocooned Lament: 1013.6 | A Knight, Rhiannon, Moldir, Narcissus
+Distortion of Faith: 1275.2 | A Knight, Rhiannon, Charon, Enigma
+Glory Days Manifest: 2947.2 | A Knight, Rhiannon, Ulrich, Charon
+The Sun's Thrall: 1079.2 | A Knight, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 1594.2 | A Knight, Rhiannon, Moldir, Narcissus
+The Bullet-Torn Winter: 1301.5 | A Knight, Rhiannon, Moldir, Narcissus
+
+[Cornerstone | Cornerstone]
+Distortion of Faith Type II: 2623.8 | Cornerstone, J, Flutterpage, Rhiannon
+Caterpillar of Destruction: 1303.5 | Cornerstone, J, Flutterpage, Rhiannon
+Insatiable Bloodsucker: 1521.5 | Cornerstone, J, Flutterpage, Rhiannon
+Glory Days Manifest: 4209.6 | Cornerstone, Anjo Nala, Flutterpage, Rhiannon
+The Sun's Thrall: 1761.2 | Cornerstone, Anjo Nala, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 3110.4 | Cornerstone, J, Flutterpage, Perchta
+The Bullet-Torn Winter: 1422.8 | Cornerstone, J, Flutterpage, Rhiannon
+
+[Kassandra | Kassandra]
+Captive of Transcendentality Type II: 1401 | Kassandra, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 2561.7 | Kassandra, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker: 1661.8 | Kassandra, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1251.5 | Kassandra, Rhiannon, Charon, Enigma
+Glory Days Manifest: 2935.1 | Kassandra, Rhiannon, Charon, Enigma
+The Sun's Thrall: 2213.5 | Kassandra, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 2040 | Kassandra, Rhiannon, Charon, Enigma
+The Bullet-Torn Winter: 1285.1 | Kassandra, Rhiannon, Moldir, Narcissus
+
+[Regulus | Regulus]
+Distortion of Faith Type II: 2085.1 | Regulus, Coppélia, Rhiannon, Everecho
+Insatiable Bloodsucker: 1296.8 | Regulus, Coppélia, Rhiannon, Everecho
+Glory Days Manifest: 3247.9 | Regulus, Coppélia, Rhiannon, Everecho
+The Sun's Thrall: 3342.9 | Regulus, Coppélia, Rhiannon, Everecho
+Insatiable Bloodsucker Type II: 1970 | Regulus, Coppélia, Rhiannon, Everecho
+The Bullet-Torn Winter: 1763.4 | Regulus, Coppélia, Rhiannon, Everecho
+
+[Ezio Auditore | Ezio Auditore]
+Captive of Transcendentality Type II: 1012 | Ezio Auditore, Tuesday, Lorentz Butterfly, Marsha
+Distortion of Faith Type II: 2373.9 | Ezio Auditore, Flutterpage, J, Rhiannon
+Caterpillar of Destruction: 1102.6 | Ezio Auditore, Kassandra, Flutterpage, J
+Insatiable Bloodsucker: 972.1 | Ezio Auditore, Tuesday, Lorentz Butterfly, Marsha
+The Cocooned Lament: 1001.2 | Ezio Auditore, Flutterpage, Lopera, J
+Glory Days Manifest: 2022.8 | Ezio Auditore, Rhiannon, Charon, Enigma
+The Sun's Thrall: 1256.4 | Ezio Auditore, Tuesday, Lorentz Butterfly, J
+Insatiable Bloodsucker Type II: 1581.9 | Ezio Auditore, Flutterpage, Rhiannon, J
+The Bullet-Torn Winter: 2174.4 | Ezio Auditore, Flutterpage, J, Rhiannon
+
+[Sentinel | Sentinel]
+Captive of Transcendentality Type II: 1228.5 | Sentinel, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 1788.7 | Sentinel, Rhiannon, Charon, Enigma
+Caterpillar of Destruction: 555.2 | Sentinel, Ulrich, Charon, Kiperina
+Insatiable Bloodsucker: 1234.9 | Sentinel, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1259.7 | Sentinel, Rhiannon, Charon, Enigma
+Glory Days Manifest: 2453.1 | Sentinel, Rhiannon, Charon, Enigma
+The Sun's Thrall: 1665.7 | Sentinel, Rhiannon, Moldir, Narcissus
+Insatiable Bloodsucker Type II: 1829.8 | Sentinel, Rhiannon, Charon, Enigma
+The Bullet-Torn Winter: 1131.3 | Sentinel, Rhiannon, Charon, Enigma
+
+[Cheng Heguang | Cheng Heguang]
+Captive of Transcendentality Type II: 1332.7 | Cheng Heguang, Rhiannon, Charon, Enigma
+Distortion of Faith Type II: 1414.5 | Cheng Heguang, Flutterpage, Rhiannon, Marsha
+Caterpillar of Destruction: 1062.5 | Cheng Heguang, Flutterpage, Charon, Kiperina
+Insatiable Bloodsucker: 1267.8 | Cheng Heguang, Rhiannon, Charon, Enigma
+The Cocooned Lament: 1174.1 | Cheng Heguang, Flutterpage, Rhiannon, Enigma
+Glory Days Manifest: 2847.8 | Cheng Heguang, Rhiannon, Charon, Enigma
+The Sun's Thrall: 1809.9 | Cheng Heguang, Flutterpage, Rhiannon, Kiperina
+The Bullet-Torn Winter: 1632.5 | Cheng Heguang, Flutterpage, Rhiannon, Kiperina
+
+[Matilda | Matilda]
+Distortion of Faith Type II: 3308.6 | Matilda, Beryl, Flutterpage, Marsha
+The Sun's Thrall: 2616.3 | Matilda, Beryl, Flutterpage, Perchta
+The Bullet-Torn Winter: 3022.4 | Matilda, Beryl, Flutterpage, Marsha
+
+[Centurion | Centurion]
+Distortion of Faith Type II: 3899.4 | Centurion, Lorentz Butterfly, Rhiannon, J
+The Sun's Thrall: 1610 | Centurion, Lorentz Butterfly, Rhiannon, J
+The Bullet-Torn Winter: 1237.7 | Centurion, Lorentz Butterfly, Rhiannon, J
+
+[37 | 37]
+Distortion of Faith Type II: 1698.5 | 37, Flutterpage, Rhiannon, Marsha
+The Sun's Thrall: 1745.9 | 37, Flutterpage, Rhiannon, Kiperina
+The Bullet-Torn Winter: 2223.4 | 37, Flutterpage, Rhiannon, Kiperina
+
+[Evelyn | Evelyn]
