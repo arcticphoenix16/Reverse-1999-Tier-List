@@ -80,6 +80,20 @@ Base: `https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master`
 
 `{skin_id}` is the character's `skinId` from `character.json` (e.g. `300301` = character `3003`, skin 01), or the skin chosen in `data/overrides.json`.
 
+### Mane's Bulletin bosses (for the planned scores page)
+
+Mane's Bulletin is activity type 128 in the data. All files under `…/re1999-data/main/data/json/` (Global: same names under `re1999-data-global`).
+
+| What | File | Fields used |
+|---|---|---|
+| Boss lineup per rotation | `activity128_stage.json` | `activityId` (rotation; leading digits = patch, e.g. `14110` → 4.1, `13916` → 3.9, `138520` = special), `stage` (1–3 = boss slot), `name_en`, `name` (中文), `isActivity`, `bossRushMainItemBossSprite` (art name, e.g. `v4a1_bossrush_boss1`), `skinIds` (boss skin) |
+| Stage → episode | `activity128_episode.json` | `activityId`, `stage`, `layer`, `episodeId` |
+| Episode → battle | `episode.json` | `id`, `battleId` |
+| Battle rules (afflatus advantage, stat bonus, penalties) | `battle.json` → `rule.json` | `battle.additionRule` (`1#<ruleId>\|1#<ruleId>`), `rule.desc` (CN text in the CN repo; English in the Global repo once released) |
+| Boss unit | `battle.json` → `monster_group.json` → `monster.json` | `monsterGroupIds` → `bossId` → monster `skinId` |
+
+Boss art (CN asset repo): `singlebg/bossrush/boss/{bossRushMainItemBossSprite}_01.png`, `_02.png`, `_03.png` (three crops of the same boss; `_02` is the middle one used in the spreadsheet).
+
 ### Local files (in this repo, not downloaded)
 
 | File | What |
