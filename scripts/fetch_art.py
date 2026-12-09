@@ -63,6 +63,8 @@ def resolve_one(char: dict, kind: str, cfg: dict, overrides: dict, force: bool, 
             shutil.copyfile(src, dest)
         return rel(dest), "manual"
 
+    if char.get("extra"):   # hand-added entry (data/overrides.json extra_characters): manual art only
+        return None, f"no art yet: add a file to art/manual/ and map it under manual_art \"{cid}\""
     default = int(char["default_skin"])
     wanted = int(overrides["skin"].get(cid, default))
     skins = [wanted] + ([default] if wanted != default else [])

@@ -4796,5 +4796,49 @@
     "patch": "1.1",
     "patch_inferred": true,
     "euphorias": []
+  },
+  {
+    "id": 9901,
+    "name": "Plant Impromptu Incantation",
+    "aliases": [
+      "Plant Inspiration",
+      "Impromptu Incantation Plant"
+    ],
+    "name_cn": "木启示",
+    "stars": 6,
+    "afflatus": "Plant",
+    "damage": "?",
+    "order": 142,
+    "default_skin": null,
+    "skins": [],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": null,
+    "patch_inferred": false,
+    "euphorias": [],
+    "extra": true
+  },
+  {
+    "id": 9902,
+    "name": "Star Impromptu Incantation",
+    "aliases": [
+      "Star Inspiration",
+      "Impromptu Incantation Star"
+    ],
+    "name_cn": "星启示",
+    "stars": 6,
+    "afflatus": "Star",
+    "damage": "?",
+    "order": 143,
+    "default_skin": null,
+    "skins": [],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": null,
+    "patch_inferred": false,
+    "euphorias": [],
+    "extra": true
   }
 ]

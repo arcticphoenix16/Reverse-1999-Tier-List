@@ -128,7 +128,8 @@ def parse_mane(text: str):
         m = SECTION_RE.match(line)
         if m:
             parts = [p.strip() for p in m.group(1).split("|")]
-            rows.append({"name": parts[0], "icon": (parts[1] if len(parts) > 1 and parts[1] else parts[0]),
+            icons = [x.strip() for x in (parts[1] if len(parts) > 1 and parts[1] else parts[0]).split("+") if x.strip()]
+            rows.append({"name": parts[0], "icon": icons[0], "icon2": icons[1] if len(icons) > 1 else None,
                          "note": unescape_note(parts[2]) if len(parts) > 2 else "", "cells": {}, "line": lineno, "era": era})
             continue
         if not rows and "_era_seen" not in meta:
@@ -199,6 +200,9 @@ def resolve_mane(meta: dict, rows: list, chars: list):
     out_rows = []
     for r in rows:
         icon, err = resolve(r["icon"])
+        icon2, err2 = resolve(r["icon2"]) if r.get("icon2") else (None, None)
+        if err2:
+            errors.append(f"line {r['line']}: {err2}")
         if err:
             errors.append(f"line {r['line']}: {err}")
         cells = {}
@@ -218,7 +222,7 @@ def resolve_mane(meta: dict, rows: list, chars: list):
         home = r.get("era") or (min(by_era) if by_era else 1)
         by_era.setdefault(home, {})
         for e in sorted(by_era):
-            out_rows.append({"name": r["name"], "icon": icon, "note": r["note"], "era": e, "cells": by_era[e]})
+            out_rows.append({"name": r["name"], "icon": icon, "icon2": icon2, "note": r["note"], "era": e, "cells": by_era[e]})
     m = {k: v for k, v in meta.items() if k != "bosses"}
     return {"meta": m, "bosses": bosses, "rows": out_rows}, errors
 
@@ -290,8 +294,10 @@ def serialize_mane(state: dict, chars: list, header: str) -> str:
             continue
         if not r.get("icon"):
             continue   # a new row that has no character yet: not saved until one is picked
-        icon = ref(r["icon"], plain_e1=True)
-        name = clean(r.get("name"), "|[]") or EUPH_SUFFIX_RE.sub(r"\1", icon)  # no custom name: the character's name
+        icons = [ref(k, plain_e1=True) for k in (r["icon"], r.get("icon2")) if k]
+        icon = " + ".join(icons)   # dual carry: "Centurion E2 + Shamane E2"
+        # no custom name: the character's name (both names for a dual carry)
+        name = clean(r.get("name"), "|[]") or " + ".join(EUPH_SUFFIX_RE.sub(r"\1", i) for i in icons)
         note = escape_note(r.get("note"))
         head = name + (f" | {icon}" if icon != name or note else "") + (f" | {note}" if note else "")
         lines += ["", f"[{head}]"]
@@ -367,7 +373,7 @@ def build() -> int:
         pass
     gp = tiers_meta.get("global_patch")   # set in the team editor ("Global is on"); shared by both pages
 
-    used = {r["icon"] for r in state["rows"]} | {k for r in state["rows"] for c in r["cells"].values() for k in c["team"] if k}
+    used = {r["icon"] for r in state["rows"]} | {r["icon2"] for r in state["rows"] if r.get("icon2")} | {k for r in state["rows"] for c in r["cells"].values() for k in c["team"] if k}
     pchars = {}
     for key in sorted(k for k in used if k):
         cid, e = split_key(key)
@@ -387,7 +393,7 @@ def build() -> int:
                        "era": b.get("era") or 1,
                        "art": up + b["art"] if b.get("art") else None})
     idx = {b: i for i, b in enumerate(state["bosses"])}
-    rows = [{"name": r["name"], "icon": r["icon"], "note": r["note"], "era": r["era"],
+    rows = [{"name": r["name"], "icon": r["icon"], "icon2": r.get("icon2"), "note": r["note"], "era": r["era"],
              "cells": {str(idx[b]): {"s": float(c["score"]), "t": c["team"], "n": c["note"]} for b, c in r["cells"].items()}}
             for r in state["rows"]]
     meta = state["meta"]

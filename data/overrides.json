@@ -5,7 +5,8 @@
     "display_names: rename a character on the site, e.g. { \"3013\": \"Zima\" }.",
     "aliases: extra spellings accepted in tiers.txt -> character id.",
     "skin: which skin's art to use, e.g. { \"3003\": 300302 }. Skin ids are listed per character in data/characters.json.",
-    "manual_art: per-kind files in art/manual/ that override downloads, e.g. { \"3157\": { \"icon\": \"narcissus.png\" } }."
+    "manual_art: per-kind files in art/manual/ that override downloads, e.g. { \"3157\": { \"icon\": \"narcissus.png\" } }.",
+    "extra_characters: hand-added entries that act as main carries but aren't characters in the game data (e.g. Impromptu Incantation). Give each an unused id (99xx), name, afflatus; add its art via manual_art."
   ],
   "exclude_ids": [],
   "include_ids": [],
@@ -17,5 +18,38 @@
     "Jiu": 3083
   },
   "skin": {},
-  "manual_art": {}
+  "manual_art": {
+    "9901": {
+      "icon": "impromptu_plant.png",
+      "portrait": "impromptu_plant.png"
+    },
+    "9902": {
+      "icon": "impromptu_star.png",
+      "portrait": "impromptu_star.png"
+    }
+  },
+  "extra_characters": [
+    {
+      "id": 9901,
+      "name": "Plant Impromptu Incantation",
+      "name_cn": "木启示",
+      "afflatus": "Plant",
+      "stars": 6,
+      "aliases": [
+        "Plant Inspiration",
+        "Impromptu Incantation Plant"
+      ]
+    },
+    {
+      "id": 9902,
+      "name": "Star Impromptu Incantation",
+      "name_cn": "星启示",
+      "afflatus": "Star",
+      "stars": 6,
+      "aliases": [
+        "Star Inspiration",
+        "Impromptu Incantation Star"
+      ]
+    }
+  ]
 }

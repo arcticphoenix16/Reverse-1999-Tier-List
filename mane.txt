@@ -6,7 +6,7 @@
 
 title: Mane's Bulletin P0 High Scores
 bosses: The Bullet-Torn Winter; Insatiable Bloodsucker Type II; The Sun's Thrall; Glory Days Manifest; Captive of Transcendentality Type II; Distortion of Faith Type II; Caterpillar of Destruction; Insatiable Bloodsucker; Captive of Transcendentality; The Cocooned Lament; Distortion of Faith; Eidolon of Avarice; Manifestation of Thought; Coveter of Eternity
-updated: 2026-12-08
+updated: 2026-12-09
 rules: • Every 6★ character is at Portrait 0 (P0). Highly encouraged to be Resonance 15, with a fully amplified Psychube.\n• Single-carry teams: the main carry deals at least 50% of the team's damage.\n• Dual-carry teams: the two carries deal at least 80% of the damage together, and each deals at least 35%.\n• Each score is the best one recorded for that main carry on that boss.
 disclaimer: • Scores are compiled from CN community records. I don't take credit for them; all credit goes to the players who achieved them.\n• These are the best scores recorded, out of many attempts. They aren't what a team usually scores: treat them as a ceiling, not an expected result.\n• Mane's Bulletin bosses favor ("shill") different teams. A team that scores poorly on one boss isn't necessarily weak, so look at how it does across all of them.\n• Scores as of December 7, 2026.
 
@@ -215,7 +215,7 @@ Captive of Transcendentality: 2724.8 | Nautika E1, Semmelweis E1, Moldir E1, Nar
 The Cocooned Lament: 2175.5 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 Distortion of Faith: 2386.3 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 
-[Plant Inspiration | Paper Heron]
+[Plant Impromptu Incantation]
 The Bullet-Torn Winter: 2340 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
 Insatiable Bloodsucker Type II: 3031.4 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
 The Sun's Thrall: 1911.9 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
@@ -285,7 +285,7 @@ Captive of Transcendentality: 1417.4 | Hissabeth E1, Rhiannon, Charon, Enigma
 The Cocooned Lament: 1600.3 | Hissabeth E1, Rhiannon, Moldir E1, Narcissus
 Distortion of Faith: 1319.8 | Hissabeth E1, Rhiannon, Moldir E1, Narcissus
 
-[Star Inspiration | Barcarola]
+[Star Impromptu Incantation]
 The Bullet-Torn Winter: 2729.2 | Barcarola, 37 E1, Rhiannon, Kiperina
 Insatiable Bloodsucker Type II: 1750.8 | Barcarola, Aleph, Rhiannon, Kiperina
 The Sun's Thrall: 2550.1 | Barcarola, Tooth Fairy E1, Rhiannon, Kiperina
@@ -453,8 +453,8 @@ Manifestation of Thought: 2016.5 | Windsong E1, Flutterpage, Lorentz Butterfly, 
 Coveter of Eternity: 2020.8 | Windsong E1, 6 E1, Rhiannon, Flutterpage
 
 [Ramona* | Ramona | Includes teams where Ramona and Ezio carry together. Their interaction is bugged, which inflates these scores.]
-Eidolon of Avarice: 2931.7 | Ramona, Tuesday E1, Ezio Auditore, Marsha
-Manifestation of Thought: 2231.3 | Ramona, Tuesday E1, Ezio Auditore, Marsha
+Eidolon of Avarice: 2931.7 | Ramona, Ezio Auditore, Tuesday E1, Marsha
+Manifestation of Thought: 2231.3 | Ramona, Ezio Auditore, Tuesday E1, Marsha
 Coveter of Eternity: 1928.4 | Ramona, Tuesday E1, Willow E1, Perchta
 
 [Coppélia]
@@ -472,7 +472,7 @@ Eidolon of Avarice: 2015.3 | Igor, Lopera E1, Moldir E1, Narcissus
 Manifestation of Thought: 2690.4 | Igor, Lopera E1, Moldir E1, Rhiannon
 Coveter of Eternity: 2095.2 | Igor, Lopera E1, Moldir E1, Rhiannon
 
-[Centurion + Shamane | Centurion E2]
+[Centurion + Shamane | Centurion E2 + Shamane E2]
 Eidolon of Avarice: 1920.9 | Centurion E2, Shamane E2, Rhiannon, Narcissus
 Manifestation of Thought: 3019.1 | Centurion E2, Shamane E2, Rhiannon, Narcissus
 Coveter of Eternity: 1854.1 | Centurion E2, Shamane E2, Rhiannon, Narcissus
@@ -512,7 +512,7 @@ Eidolon of Avarice: 1794.7 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 Manifestation of Thought: 1683.8 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 Coveter of Eternity: 2036.8 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 
-[Plant Inspiration | Paper Heron]
+[Plant Impromptu Incantation]
 Eidolon of Avarice: 2097.9 | Paper Heron, Rhiannon, Tooth Fairy E1, Kiperina
 Manifestation of Thought: 1479.4 | Paper Heron, Rhiannon, Tooth Fairy E1, Kiperina
 Coveter of Eternity: 1473.7 | Paper Heron, Rhiannon, Tooth Fairy E1, Kiperina
@@ -542,7 +542,7 @@ Eidolon of Avarice: 1690.7 | Hissabeth E1, Ulrich E1, Rhiannon, Enigma
 Manifestation of Thought: 1206.8 | Hissabeth E1, Rhiannon, Charon, Enigma
 Coveter of Eternity: 1477.8 | Hissabeth E1, Ulrich E1, Rhiannon, Enigma
 
-[Star Inspiration | Barcarola]
+[Star Impromptu Incantation]
 Eidolon of Avarice: 1820 | Barcarola, 37 E1, Rhiannon, Kiperina
 Manifestation of Thought: 1330 | Barcarola, 37 E1, Rhiannon, J E1
 Coveter of Eternity: 1160.7 | Barcarola, 37 E1, Rhiannon, Kiperina

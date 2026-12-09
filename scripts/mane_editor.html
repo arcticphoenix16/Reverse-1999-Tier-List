@@ -94,7 +94,13 @@
   thead th small { display: block; color: var(--ink-dim); font-weight: 400; }
   tbody th { position: sticky; left: 0; z-index: 2; background: var(--panel-2); font-weight: 400; text-align: left; }
   .carry { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; gap: 4px 8px; padding: 7px 8px; width: 240px; }
-  .carry .tile { grid-row: 1 / span 2; }
+  .carry .pics { grid-row: 1 / span 2; display: flex; gap: 3px; align-items: flex-start; }
+  .carry .tile.targeted { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 33%, transparent); }
+  .carry .tile.second { width: 34px; height: 34px; }
+  .carry .tile.empty-icon.second { font-size: 14px; opacity: .6; }
+  .carry .tile.empty-icon.second:hover { opacity: 1; }
+  .carry .tile .rm { position: absolute; right: -2px; top: -2px; width: 15px; height: 15px; border-radius: 50%; border: 0; background: rgba(13,11,9,.9); color: #fff; font-size: 10px; line-height: 15px; padding: 0; display: none; }
+  .carry .tile:hover .rm { display: block; }
   .carry .nm::placeholder { color: var(--ink-dim); font-weight: 400; opacity: .8; }
   .carry .nm { font-weight: 600; width: 100%; min-width: 0; }
   .carry > * { min-width: 0; }
@@ -257,7 +263,7 @@
       return { era: e, label: `Era ${e}${range ? ' · ' + range : ''}` };
     });
   }
-  const defaultName = (row) => (row.icon && CH[row.icon] ? CH[row.icon].name : '');
+  const defaultName = (row) => [row.icon, row.icon2].filter((k) => k && CH[k]).map((k) => CH[k].name).join(' + ');
   // Each era keeps its own row order, sorted by that era's total, so sorting one era never reorders the other.
   // Rows carry a session-only _id (ignored when saving) so the order survives undo/redo.
   let nextId = 1; const eraOrder = {};
@@ -381,11 +387,22 @@
 
   function renderRow(row, ri) {
     const tr = el('tr');
-    const th = el('th'); const carry = el('div', 'carry' + (target && target.row === row && target.icon ? ' target-icon' : ''));
+    const th = el('th'); const carry = el('div', 'carry');
+    // main carry portrait, plus an optional second main carry (dual-carry teams)
+    const pics = el('div', 'pics');
+    const isT = (n) => target && target.row === row && target.icon === n;
     const icon = row.icon ? charTile(row.icon) : el('div', 'tile empty-icon', '+');
-    icon.title = (row.icon ? icon.title + '\n' : '') + 'Click, then pick a character to set the carry\'s portrait';
-    icon.onclick = () => { target = (target && target.row === row && target.icon) ? null : { row, icon: true }; render(); };
+    icon.classList.toggle('targeted', isT(1));
+    icon.title = (row.icon ? icon.title + '\n' : '') + 'Click, then pick a character to set the main carry';
+    icon.onclick = () => { target = isT(1) ? null : { row, icon: 1 }; render(); };
     dropTarget(icon, (d) => commit(() => { row.icon = d.id; }));
+    const icon2 = row.icon2 ? charTile(row.icon2, 'second') : el('div', 'tile empty-icon second', '+');
+    icon2.classList.toggle('targeted', isT(2));
+    icon2.title = row.icon2 ? icon2.title + '\nClick to change the second carry' : 'Add a second main carry (dual-carry team)';
+    icon2.onclick = () => { target = isT(2) ? null : { row, icon: 2 }; render(); };
+    dropTarget(icon2, (d) => commit(() => { row.icon2 = d.id; }));
+    if (row.icon2) icon2.append(btn('rm', '×', 'Remove the second carry', (e) => { e.stopPropagation(); commit(() => { row.icon2 = null; if (isT(2)) target = null; }); }));
+    pics.append(icon, icon2);
     // empty name = the character's English name, shown as lighter placeholder text
     const nm = textField(row, 'name', { cls: 'nm', placeholder: defaultName(row) || 'Row name', label: 'Row name (leave empty to use the character name)' });
     const btns = el('div', 'row-btns');
@@ -394,7 +411,7 @@
       commit(() => { if (target && target.row === row) target = null; S.rows.splice(S.rows.indexOf(row), 1); });
     }));
     const note = textField(row, 'note', { cls: 'note-in', placeholder: 'Footnote (optional; shown as *)', label: 'Row footnote' });
-    carry.append(icon, nm, btns, note); th.append(carry); tr.append(th);
+    carry.append(pics, nm, btns, note); th.append(carry); tr.append(th);
 
     const total = el('td', 'total');
     const setTotal = () => { const eb = eraBosses(); const n = eb.filter((b) => row.cells[b] && num(row.cells[b].score) != null).length; total.replaceChildren(M(rowTotal(row)), el('small', null, `${n}/${eb.length} bosses`)); };
@@ -454,7 +471,7 @@
   function renderTargetInfo() {
     const box = $('#target-info'); box.replaceChildren();
     if (!target) { box.append('Click an empty ', el('b', null, '+'), ' slot in a team, or a carry\'s portrait, then pick characters.'); return; }
-    if (target.icon) box.append('Setting the portrait for ', el('b', null, target.row.name || 'new row'), '.');
+    if (target.icon) box.append(target.icon === 2 ? 'Setting the second carry for ' : 'Setting the main carry for ', el('b', null, target.row.name || defaultName(target.row) || 'new row'), '.');
     else box.append('Filling ', el('b', null, `slot ${target.i + 1}`), ` of ${target.row.name || 'this row'} on ${target.boss}.`);
     box.append(' ', btn('btn small', 'Done', 'Stop adding (Esc)', () => { target = null; render(); }));
   }
@@ -463,7 +480,7 @@
     if (!target) { toast('Click an empty team slot or a carry\'s portrait first, or drag the character onto a slot.'); return; }
     commit(() => {
       if (target.icon) {
-        const row = target.row; row.icon = id;
+        const row = target.row; if (target.icon === 2) row.icon2 = id; else row.icon = id;
         target = null; return;
       }
       const c = cellOf(target.row, target.boss, true); c.team[target.i] = id;
@@ -567,7 +584,7 @@
   $('#add-boss').onchange = (e) => { const v = e.target.value; if (v) commit(() => S.bosses.push(v)); };
   // a new row goes to the top of the table, ready for its portrait: pick a character next
   function addRow() {
-    commit(() => { const row = { name: '', icon: null, note: '', cells: {}, era, _id: nextId++ }; S.rows.unshift(row); viewRows(); eraOrder[era].unshift(eraOrder[era].pop()); target = { row, icon: true }; });
+    commit(() => { const row = { name: '', icon: null, icon2: null, note: '', cells: {}, era, _id: nextId++ }; S.rows.unshift(row); viewRows(); eraOrder[era].unshift(eraOrder[era].pop()); target = { row, icon: 1 }; });
     const sc = document.querySelector('.scroller'); sc.scrollTop = 0; sc.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     toast('New row added at the top. Pick its character on the right.');
   }

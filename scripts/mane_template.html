@@ -104,6 +104,8 @@
 
   tbody th { position: sticky; left: 0; z-index: 2; background: var(--panel-2); text-align: left; font-weight: 400; }
   .carry { display: flex; align-items: center; gap: 9px; padding: 7px 10px 7px 8px; width: var(--carry); }
+  .carry .pics { display: flex; gap: 2px; flex: none; }
+  .carry .pics.duo .tile.big { width: 34px; height: 44px; }
   .rank { width: 24px; text-align: right; font: 800 15px/1 Inter, system-ui, sans-serif; color: var(--ink-dim); flex: none; }
   tr.top1 .rank { color: var(--gold); }
   .carry .nm { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
@@ -276,13 +278,14 @@
     const th = el('th'); const carry = el('div', 'carry');
     const rank = el('span', 'rank');
     const info = el('div'); const nm = el('div', 'nm');
-    const base = r.name.replace(/\*+$/, ''); const c0 = D.chars[r.icon];
-    nm.append(c0 && c0.cn_only ? masked(base, 'CN-Only Character') : base);
+    const base = r.name.replace(/\*+$/, ''); const keys = [r.icon, r.icon2].filter(Boolean);
+    const anyCN = keys.some((k) => D.chars[k] && D.chars[k].cn_only);
+    nm.append(anyCN ? masked(base, 'CN-Only Character') : base);
     if (r.note || /\*$/.test(r.name)) { const a = el('span', 'ast', '*'); a.title = r.note || ''; nm.append(a); }
     info.append(nm);
-    const c = D.chars[r.icon];
-    const icon = tile(r.icon, true);
-    carry.append(rank, icon, info); th.append(carry); tr.append(th);
+    const icons = keys.map((k) => tile(k, true));
+    const pics = el('div', 'pics' + (icons.length > 1 ? ' duo' : '')); pics.append(...icons);
+    carry.append(rank, pics, info); th.append(carry); tr.append(th);
     const total = el('td', 'total'); tr.append(total);
     const cells = D.bosses.map((b, i) => {
       const cell = r.cells[i]; const td = el('td', 'cell' + (cell ? '' : ' empty'));
@@ -300,7 +303,7 @@
       tr.append(td);
       return { td, tiles: ts };
     });
-    return { r, tr, rank, total, cells, icon, names: [r.name, c ? c.name : ''].join(' ').toLowerCase() };
+    return { r, tr, rank, total, cells, icons, anyCN, names: [r.name, ...keys.map((k) => D.chars[k] ? D.chars[k].name : '')].join(' ').toLowerCase() };
   });
 
   // ---- header ----
@@ -354,8 +357,8 @@
 
   // footnotes for rows with a note (e.g. "Ramona*")
   for (const r of D.rows.filter((r) => r.note)) {
-    const c0 = D.chars[r.icon]; const label = r.name.replace(/\*?$/, '*') + ' ';
-    const p = el('p'); const bl = el('b'); bl.append(c0 && c0.cn_only ? masked(label, 'CN-Only Character* ') : label); p.append(bl, r.note); $('#footnotes').append(p);
+    const cnRow = [r.icon, r.icon2].some((k) => k && D.chars[k] && D.chars[k].cn_only); const label = r.name.replace(/\*?$/, '*') + ' ';
+    const p = el('p'); const bl = el('b'); bl.append(cnRow ? masked(label, 'CN-Only Character* ') : label); p.append(bl, r.note); $('#footnotes').append(p);
   }
 
   function matches(c) {
@@ -384,8 +387,8 @@
       // search: keep carries whose own character or any shown team has a match; highlight the hits
       let hit = !q;
       if (q) {
-        row.icon.classList.toggle('hit', !!row.icon._c && matches(row.icon._c));
-        hit = row.names.includes(q) && !(blackout && row.icon._c && row.icon._c.cn_only) || row.icon.classList.contains('hit');
+        for (const ic of row.icons) ic.classList.toggle('hit', !!ic._c && matches(ic._c));
+        hit = row.names.includes(q) && !(blackout && row.anyCN) || row.icons.some((ic) => ic.classList.contains('hit'));
         row.cells.forEach((c, i) => c.tiles.forEach((t) => { const m = shown[i] && matches(t._c); t.classList.toggle('hit', m); hit = hit || m; }));
       }
       row.hit = hit;

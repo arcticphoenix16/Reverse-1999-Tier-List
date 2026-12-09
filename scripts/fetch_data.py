@@ -164,6 +164,22 @@ def is_online(c: dict | None) -> bool:
     return bool(c) and str(c.get("isOnline")) == "1" and c.get("heroType", 1) != 0
 
 
+def extra_characters(data: list, overrides: dict) -> list:
+    """Hand-added entries that aren't characters in the game data but act as main carries,
+    e.g. the Plant and Star variants of Impromptu Incantation. Defined in data/overrides.json "extra_characters";
+    their art comes from "manual_art" (art/manual/)."""
+    top = max((c["order"] for c in data if c.get("order") is not None), default=0)
+    out = []
+    for i, x in enumerate(overrides.get("extra_characters", [])):
+        out.append({
+            "id": int(x["id"]), "name": x["name"], "aliases": x.get("aliases", []), "name_cn": x.get("name_cn", ""),
+            "stars": int(x.get("stars", 6)), "afflatus": x.get("afflatus", "Special"), "damage": x.get("damage", "?"),
+            "order": top + 1 + i, "default_skin": None, "skins": [], "released": True, "released_global": True,
+            "cn_only": False, "patch": x.get("patch"), "patch_inferred": False, "euphorias": [], "extra": True,
+        })
+    return out
+
+
 def normalize(cn_chars: list, cn_skins: list, gl_chars: list, gl_skins: list, overrides: dict,
               en_names: dict | None = None, patches: dict | None = None, euphorias: dict | None = None) -> list:
     en_names = en_names or {}
@@ -240,6 +256,7 @@ def main() -> None:
                               args.offline)
     data = normalize(raw["cn"]["character.json"], raw["cn"]["skin.json"],
                      raw["global"]["character.json"], raw["global"]["skin.json"], load_overrides(), en_names, patches, euphorias)
+    data += extra_characters(data, load_overrides())
     save_json(CHARACTERS_JSON, data)
 
     released = [c for c in data if c["released"]]

@@ -107,6 +107,8 @@ Boss art (CN asset repo): `singlebg/bossrush/boss/{bossRushMainItemBossSprite}_0
 | File | What |
 |---|---|
 | `art/sheets/card_asset.png` | UI sprite sheet holding the six afflatus glyphs (a local copy from the game client). Crop boxes are in `art_sources.json` → `afflatus_icons`. |
+| `art/manual/impromptu_star.png` | Impromptu Incantation (Star) portrait, from the CN asset repo: `singlebg/headicon_small/76008111.png`. |
+| `art/manual/impromptu_plant.png` | Impromptu Incantation (Plant) portrait: no separate file exists in the asset repo, so this is the Star icon recolored to green (hue shifted about -90°). |
 | `art/manual/` | Hand-picked art for gaps (e.g. saved from [UTTU](https://uttu.merui.net)), mapped in `data/overrides.json` → `manual_art`. |
 
 ## Choosing which art to pull
