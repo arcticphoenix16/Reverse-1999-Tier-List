@@ -6,12 +6,8 @@ on:
   schedule:
     - cron: "17 14 * * 4"   # Thursdays 14:17 UTC
   workflow_dispatch:
-  push:
-    paths:
-      - "tiers.txt"
-      - "art_sources.json"
-      - "data/overrides.json"
-      - "scripts/**"
+  # No push trigger: the site is built locally (the editor rebuilds docs/ on every save),
+  # and a bot commit after every push made local and GitHub diverge.
 
 permissions:
   contents: write

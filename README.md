@@ -154,7 +154,7 @@ The site follows the **CN server**. A character is included once the CN data fla
 
 1. Push this repo to GitHub.
 2. Go to Settings → Pages → Build from branch → `main` / `docs`.
-3. Optional: `.github/workflows/update.yml` re-runs the full pipeline every Thursday, on manual trigger, and whenever you push changes to `tiers.txt`, `art_sources.json`, `data/overrides.json` or `scripts/`, then commits the results. Enable it under Settings → Actions → Workflow permissions → *Read and write*.
+3. Optional: `.github/workflows/update.yml` re-runs the full pipeline every Thursday and on manual trigger, then commits the results if anything changed. It doesn't run on your pushes, since the editor already rebuilds `docs/`. If it has committed since your last push, run `git pull` before `git push`. Enable it under Settings → Actions → Workflow permissions → *Read and write*.
 
 ## Credits
 

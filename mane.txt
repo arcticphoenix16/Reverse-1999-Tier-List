@@ -6,6 +6,7 @@
 
 title: Mane's Bulletin P0 High Scores
 bosses: The Bullet-Torn Winter; Insatiable Bloodsucker Type II; The Sun's Thrall; Glory Days Manifest; Captive of Transcendentality Type II; Distortion of Faith Type II; Caterpillar of Destruction; Insatiable Bloodsucker; Captive of Transcendentality; The Cocooned Lament; Distortion of Faith; Eidolon of Avarice; Manifestation of Thought; Coveter of Eternity
+updated: 2026-12-08
 rules: • Every 6★ character is at Portrait 0 (P0). Highly encouraged to be Resonance 15, with a fully amplified Psychube.\n• Single-carry teams: the main carry deals at least 50% of the team's damage.\n• Dual-carry teams: the two carries deal at least 80% of the damage together, and each deals at least 35%.\n• Each score is the best one recorded for that main carry on that boss.
 disclaimer: • Scores are compiled from CN community records. I don't take credit for them; all credit goes to the players who achieved them.\n• These are the best scores recorded, out of many attempts. They aren't what a team usually scores: treat them as a ceiling, not an expected result.\n• Mane's Bulletin bosses favor ("shill") different teams. A team that scores poorly on one boss isn't necessarily weak, so look at how it does across all of them.\n• Scores as of December 7, 2026.
 

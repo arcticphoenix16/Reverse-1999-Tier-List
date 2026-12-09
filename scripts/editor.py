@@ -204,6 +204,7 @@ def save_state(payload: dict) -> dict:
     chars = load_json(CHARACTERS_JSON) or []
     check_version(payload, TIERS_TXT, "tiers.txt")
     old = TIERS_TXT.read_text(encoding="utf-8") if TIERS_TXT.exists() else ""
+    payload.setdefault("meta", {})["updated"] = __import__("datetime").date.today().isoformat()  # local date of the last edit
     text = serialize(payload.get("meta", {}), payload.get("tiers", []), chars, header_comments(old))
     # round-trip check before touching the file
     meta, tiers = parse_tiers(text)
@@ -242,6 +243,7 @@ def save_mane_state(payload: dict) -> dict:
     chars = load_json(CHARACTERS_JSON) or []
     check_version(payload, mane.MANE_TXT, "mane.txt")
     old = mane.MANE_TXT.read_text(encoding="utf-8") if mane.MANE_TXT.exists() else ""
+    payload.setdefault("meta", {})["updated"] = __import__("datetime").date.today().isoformat()
     text = mane.serialize_mane(payload, chars, mane.header_comments(old))
     meta, rows = mane.parse_mane(text)  # round-trip check before touching the file
     _state, errors = mane.resolve_mane(meta, rows, chars)
