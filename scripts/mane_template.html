@@ -118,7 +118,10 @@
   td.cell.best .bar { background: var(--gold); }
   td.cell .sc { font: 700 14px/1 Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
   td.cell.best .sc { color: var(--gold); }
-  td.cell .sc .crown { font-size: 11px; }
+  /* best score in each column: a filled crown badge in the accent color */
+  td.cell .sc .crown { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; flex: none;
+                       background: var(--accent); color: var(--on-accent); }
+  td.cell .sc .crown svg { width: 14px; height: 14px; display: block; }
   td.cell .sc .cn { color: var(--ink-dim); font-weight: 500; font-size: 11px; cursor: help; }
   td.cell.empty { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--stripe) 6px 12px); }
   body.noteams .team { display: none; }
@@ -205,6 +208,7 @@
   const D = JSON.parse(document.getElementById('data').textContent);
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 4.1L12 4l4.4 7.6L21 7.5 19.3 18H4.7L3 7.5zM5 19.6h14V21H5z"/></svg>';
   const M = (v) => (v / 100).toFixed(2) + 'M';   // scores are stored in units of 10,000: 2773.1 = 27.73M
 
   $('#title').textContent = D.title; document.title = D.title;
@@ -292,7 +296,7 @@
       const ts = [];
       if (cell) {
         const sc = el('div', 'sc');
-        if (cell.s >= best[i]) { td.classList.add('best'); sc.append(el('span', 'crown', '♛')); }
+        if (cell.s >= best[i]) { td.classList.add('best'); const cr = el('span', 'crown'); cr.title = 'Best score on this boss'; cr.innerHTML = CROWN; sc.append(cr); }
         sc.append(M(cell.s));
         if (cell.n) { const nt = el('span', 'cn', 'ⓘ'); nt.title = cell.n; sc.append(nt); }
         const team = el('div', 'team');
@@ -356,9 +360,12 @@
   $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
 
   // footnotes for rows with a note (e.g. "Ramona*")
+  // Each era has its own rows, so the same carry's note can exist once per era: show only the era on screen.
+  const footnotes = [];
   for (const r of D.rows.filter((r) => r.note)) {
     const cnRow = [r.icon, r.icon2].some((k) => k && D.chars[k] && D.chars[k].cn_only); const label = r.name.replace(/\*?$/, '*') + ' ';
     const p = el('p'); const bl = el('b'); bl.append(cnRow ? masked(label, 'CN-Only Character* ') : label); p.append(bl, r.note); $('#footnotes').append(p);
+    footnotes.push({ p, era: r.era, key: label + '|' + r.note });
   }
 
   function matches(c) {
@@ -407,6 +414,12 @@
       const vis = row.hit && row.inEra;
       row.tr.hidden = !vis; any = any || vis;
       tbody.append(row.tr);
+    }
+    // footnotes: only for rows shown in this era, and each identical note once
+    const seenNotes = new Set();
+    for (const f of footnotes) {
+      const show = f.era === era && rows.some((row) => row.r.era === era && !row.tr.hidden && row.r.note && (row.r.name.replace(/\*?$/, '*') + ' |' + row.r.note) === f.key) && !seenNotes.has(f.key);
+      f.p.hidden = !show; if (show) seenNotes.add(f.key);
     }
     $('#empty').hidden = any;
     $('#empty').textContent = q ? 'No carries match this search.' : 'No scores for this era yet.';

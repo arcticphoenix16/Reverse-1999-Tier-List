@@ -216,27 +216,27 @@ The Cocooned Lament: 2175.5 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 Distortion of Faith: 2386.3 | Nautika E1, Semmelweis E1, Moldir E1, Narcissus
 
 [Plant Impromptu Incantation]
-The Bullet-Torn Winter: 2340 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Insatiable Bloodsucker Type II: 3031.4 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-The Sun's Thrall: 1911.9 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Glory Days Manifest: 2180.1 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Captive of Transcendentality Type II: 1186 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Distortion of Faith Type II: 3755.8 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Caterpillar of Destruction: 4033.4 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Insatiable Bloodsucker: 1525.5 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Captive of Transcendentality: 1272.7 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-The Cocooned Lament: 1421.3 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
-Distortion of Faith: 1939.6 | Paper Heron, Tooth Fairy E1, Kiperina, Rhiannon
+The Bullet-Torn Winter: 2340 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Insatiable Bloodsucker Type II: 3031.4 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+The Sun's Thrall: 1911.9 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Glory Days Manifest: 2180.1 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Captive of Transcendentality Type II: 1186 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Distortion of Faith Type II: 3755.8 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Caterpillar of Destruction: 4033.4 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Insatiable Bloodsucker: 1525.5 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Captive of Transcendentality: 1272.7 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+The Cocooned Lament: 1421.3 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
+Distortion of Faith: 1939.6 | Paper Heron, Tooth Fairy E1, Rhiannon, Kiperina
 
 [Drake]
 The Bullet-Torn Winter: 2134.6 | Drake, Isolde E1, Rhiannon, J E1
 The Sun's Thrall: 1618.2 | Drake, Isolde E1, Rhiannon, Everecho
-Distortion of Faith Type II: 5103.3 | Drake, J E1, Isolde E1, Rhiannon
-Caterpillar of Destruction: 1765.2 | Drake, J E1, Isolde E1, Rhiannon
-Insatiable Bloodsucker: 3870.6 | Drake, J E1, Isolde E1, Rhiannon
-Captive of Transcendentality: 2237.3 | Drake, J E1, Isolde E1, Rhiannon
+Distortion of Faith Type II: 5103.3 | Drake, Rhiannon, Isolde E1, J E1
+Caterpillar of Destruction: 1765.2 | Drake, Rhiannon, Isolde E1, J E1
+Insatiable Bloodsucker: 3870.6 | Drake, Rhiannon, Isolde E1, J E1
+Captive of Transcendentality: 2237.3 | Drake, Rhiannon, Isolde E1, J E1
 The Cocooned Lament: 5053.3 | Drake, Beryl E1, Flutterpage, Marsha
-Distortion of Faith: 2680.6 | Drake, J E1, Isolde E1, Rhiannon
+Distortion of Faith: 2680.6 | Drake, Rhiannon, Isolde E1, J E1
 
 [Silverwing Eagle]
 The Bullet-Torn Winter: 1493.3 | Silverwing Eagle, Rhiannon, Moldir E1, Narcissus
@@ -275,7 +275,7 @@ Distortion of Faith: 1275.2 | A Knight E1, Rhiannon, Charon, Enigma
 [Hissabeth]
 The Bullet-Torn Winter: 1484.4 | Hissabeth E1, Rhiannon, Moldir E1, Narcissus
 Insatiable Bloodsucker Type II: 2034.6 | Hissabeth E1, Silverwing Eagle, Moldir E1, Narcissus
-The Sun's Thrall: 2021.5 | Hissabeth E1, Rhiannon, J E1, Melania E1
+The Sun's Thrall: 2021.5 | Hissabeth E1, Rhiannon, Melania E1, J E1
 Glory Days Manifest: 3170.6 | Hissabeth E1, Rhiannon, Moldir E1, Narcissus
 Captive of Transcendentality Type II: 1417.4 | Hissabeth E1, Rhiannon, Charon, Enigma
 Distortion of Faith Type II: 2158.3 | Hissabeth E1, Rhiannon, Charon, Enigma
@@ -298,8 +298,8 @@ Captive of Transcendentality: 1286.8 | Barcarola, Aleph, Rhiannon, Kiperina
 The Cocooned Lament: 1034.8 | Barcarola, Aleph, Tooth Fairy E1, Kiperina
 
 [Spathodea]
-The Bullet-Torn Winter: 1381.2 | Spathodea E1, Drake, J E1, Rhiannon
-Insatiable Bloodsucker Type II: 2181.2 | Spathodea E1, Isolde E1, J E1, Rhiannon
+The Bullet-Torn Winter: 1381.2 | Spathodea E1, Drake, Rhiannon, J E1
+Insatiable Bloodsucker Type II: 2181.2 | Spathodea E1, Isolde E1, Rhiannon, J E1
 The Sun's Thrall: 1283.7 | Spathodea E1, Isolde E1, Lorentz Butterfly, J E1
 Glory Days Manifest: 2969.7 | Spathodea E1, Isolde E1, Lorentz Butterfly, Marsha
 Captive of Transcendentality Type II: 1690.2 | Spathodea E1, Isolde E1, Lorentz Butterfly, Marsha
@@ -320,12 +320,12 @@ Insatiable Bloodsucker: 3170.9 | Anjo Nala E1, Brume, Rhiannon, Enigma
 The Cocooned Lament: 4423 | Anjo Nala E1, Brume, Rhiannon, Enigma
 
 [Ezio Auditore]
-The Bullet-Torn Winter: 2174.4 | Ezio Auditore, Flutterpage, J E1, Rhiannon
-Insatiable Bloodsucker Type II: 1581.9 | Ezio Auditore, Flutterpage, Rhiannon, J E1
+The Bullet-Torn Winter: 2174.4 | Ezio Auditore, Rhiannon, Flutterpage, J E1
+Insatiable Bloodsucker Type II: 1581.9 | Ezio Auditore, Rhiannon, Flutterpage, J E1
 The Sun's Thrall: 1256.4 | Ezio Auditore, Tuesday E1, Lorentz Butterfly, J E1
 Glory Days Manifest: 2022.8 | Ezio Auditore, Rhiannon, Charon, Enigma
 Captive of Transcendentality Type II: 1012 | Ezio Auditore, Tuesday E1, Lorentz Butterfly, Marsha
-Distortion of Faith Type II: 2373.9 | Ezio Auditore, Flutterpage, J E1, Rhiannon
+Distortion of Faith Type II: 2373.9 | Ezio Auditore, Rhiannon, Flutterpage, J E1
 Caterpillar of Destruction: 1102.6 | Ezio Auditore, Kassandra, Flutterpage, J E1
 Insatiable Bloodsucker: 972.1 | Ezio Auditore, Tuesday E1, Lorentz Butterfly, Marsha
 The Cocooned Lament: 1001.2 | Ezio Auditore, Flutterpage, Lopera E1, J E1
@@ -347,19 +347,19 @@ The Bullet-Torn Winter: 1792.4 | J E1, Rhiannon, Flutterpage, Lopera E1
 Insatiable Bloodsucker Type II: 2677.9 | J E1, Isolde E1, Rhiannon, Lorentz Butterfly
 The Sun's Thrall: 2508.5 | J E1, Moldir E1, Melania E1, Rhiannon
 Glory Days Manifest: 3963 | J E1, Anjo Nala E1, Flutterpage, Rhiannon
-Distortion of Faith Type II: 5103.3 | Drake, J E1, Isolde E1, Rhiannon
+Distortion of Faith Type II: 5103.3 | J E1, Drake, Isolde E1, Rhiannon
 Caterpillar of Destruction: 1765.2 | J E1, Drake, Isolde E1, Rhiannon
 Insatiable Bloodsucker: 3870.6 | J E1, Drake, Isolde E1, Rhiannon
 Distortion of Faith: 2680.6 | J E1, Drake, Isolde E1, Rhiannon
 
 [Cornerstone]
-The Bullet-Torn Winter: 1422.8 | Cornerstone, J E1, Flutterpage, Rhiannon
+The Bullet-Torn Winter: 1422.8 | Cornerstone, Rhiannon, Flutterpage, J E1
 Insatiable Bloodsucker Type II: 3110.4 | Cornerstone, J E1, Flutterpage, Perchta
 The Sun's Thrall: 1761.2 | Cornerstone, Anjo Nala E1, Moldir E1, Narcissus
 Glory Days Manifest: 4209.6 | Cornerstone, Anjo Nala E1, Flutterpage, Rhiannon
-Distortion of Faith Type II: 2623.8 | Cornerstone, J E1, Flutterpage, Rhiannon
-Caterpillar of Destruction: 1303.5 | Cornerstone, J E1, Flutterpage, Rhiannon
-Insatiable Bloodsucker: 1521.5 | Cornerstone, J E1, Flutterpage, Rhiannon
+Distortion of Faith Type II: 2623.8 | Cornerstone, Rhiannon, Flutterpage, J E1
+Caterpillar of Destruction: 1303.5 | Cornerstone, Rhiannon, Flutterpage, J E1
+Insatiable Bloodsucker: 1521.5 | Cornerstone, Rhiannon, Flutterpage, J E1
 
 [Kassandra]
 The Bullet-Torn Winter: 1285.1 | Kassandra, Rhiannon, Moldir E1, Narcissus
@@ -418,8 +418,8 @@ Distortion of Faith Type II: 1698.5 | 37 E1, Flutterpage, Rhiannon, Marsha
 [[Era 2]]
 
 [The Twins]
-Eidolon of Avarice: 2710.1 | The Twins, Everecho, Rhiannon, Hedone
-Manifestation of Thought: 1980.2 | The Twins, Everecho, Coppélia, Hedone
+Eidolon of Avarice: 2710.1 | The Twins, Rhiannon, Hedone, Everecho
+Manifestation of Thought: 1980.2 | The Twins, Coppélia, Hedone, Everecho
 Coveter of Eternity: 4352.1 | The Twins, Coppélia, Hedone, Rhiannon
 
 [Beryl]
@@ -455,12 +455,12 @@ Coveter of Eternity: 2020.8 | Windsong E1, 6 E1, Rhiannon, Flutterpage
 [Ramona* | Ramona | Includes teams where Ramona and Ezio carry together. Their interaction is bugged, which inflates these scores.]
 Eidolon of Avarice: 2931.7 | Ramona, Ezio Auditore, Tuesday E1, Marsha
 Manifestation of Thought: 2231.3 | Ramona, Ezio Auditore, Tuesday E1, Marsha
-Coveter of Eternity: 1928.4 | Ramona, Tuesday E1, Willow E1, Perchta
+Coveter of Eternity: 1928.4 | Ramona, Willow E1, Tuesday E1, Perchta
 
 [Coppélia]
-Eidolon of Avarice: 1951.9 | Coppélia, Everecho, Rhiannon, Hedone
-Manifestation of Thought: 1831.2 | Coppélia, Everecho, Rhiannon, Hedone
-Coveter of Eternity: 3224.3 | Coppélia, Everecho, Rhiannon, Hedone
+Eidolon of Avarice: 1951.9 | Coppélia, Rhiannon, Hedone, Everecho
+Manifestation of Thought: 1831.2 | Coppélia, Rhiannon, Hedone, Everecho
+Coveter of Eternity: 3224.3 | Coppélia, Rhiannon, Hedone, Everecho
 
 [Liang Yue]
 Eidolon of Avarice: 3026.6 | Liang Yue E1, Flutterpage, Rhiannon, Lopera E1
@@ -480,7 +480,7 @@ Coveter of Eternity: 1854.1 | Centurion E2, Shamane E2, Rhiannon, Narcissus
 [Ulrich]
 Eidolon of Avarice: 1968.5 | Ulrich E1, Rhiannon, Charon, Enigma
 Manifestation of Thought: 3014.7 | Ulrich E1, Rhiannon, Charon, Enigma
-Coveter of Eternity: 1799.3 | Ulrich E1, Enigma, Charon, Rhiannon
+Coveter of Eternity: 1799.3 | Ulrich E1, Rhiannon, Charon, Enigma
 
 [Ms. Stranger]
 Eidolon of Avarice: 1700.6 | Ms. Stranger, Ulrich E1, Rhiannon, Enigma
