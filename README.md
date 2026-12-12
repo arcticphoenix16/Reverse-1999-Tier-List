@@ -37,7 +37,7 @@ You can still edit `tiers.txt` by hand. It's the single source of truth either w
    [S | #e8573f | Clears all current content]
    Team name: Member, Member, Member / Alternative, Member | optional note
    ```
-   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill. A `-` marks an empty slot so positions are kept: `Lucy, -, -, Aleph` puts Aleph in slot 4. Characters with euphorias are picked as a euphoria version: `Druvis III E2`. A name without `E1`/`E2` means E1, and the editor always writes the euphoria out. In a note, `\n` starts a new line (the editor writes this for you when you press Enter in a note).
+   The team name is optional. Teams have at most 4 slots, and `A / B` marks a slot either character can fill. A `-` marks an empty slot so positions are kept: `Lucy, -, -, Aleph` puts Aleph in slot 4. A plain name is the character's base form; add `E1`/`E2` for a euphoria version: `Druvis III E2`. The editors offer the base form and each euphoria as separate picks. In a note, `\n` starts a new line (the editor writes this for you when you press Enter in a note).
 2. Run `python scripts/update.py --build-only`.
 3. Commit and push.
 
@@ -48,6 +48,15 @@ A second page, `docs/mane/` (linked from the tier list), shows each main carry's
 - **Data:** `mane.txt`. Rows are grouped by boss era under `[[Era 1]]`, `[[Era 2]]` lines; each era has its own list of carries. Each carry is a `[Row name | portrait character | footnote]` header, then one line per boss: `Boss name: score | A, B, C, D | optional note`. Scores are in 万, as in Chinese sources; the page shows millions.
 - **Editing:** run the editor (`py scripts\editor.py`) and click **Mane score editor**, or go to `/mane-editor`. It autosaves like the team editor. A copy of `mane.txt` from when the editor started is kept in `cache/mane.backup.txt`.
 - **Build:** `python scripts/mane.py` rebuilds the page. `python scripts/mane.py --fetch` also refreshes the boss list (`data/mane_bosses.json`) and boss art (`docs/assets/boss/`). `update.py` runs both.
+
+## Rotations page
+
+A third page, `docs/rotations/`, lists teams; clicking one opens its skill-card rotation turn by turn (cards with rank stars and type labels, turn-start icons, notes, "Repeat" brackets, extra sections such as "If your 37 is P1+").
+
+- **Data:** `rotations.json` (written by the editor; one line per card: `{"c": character id, "k": card key, "r": rank}`).
+- **Editing:** run the editor and click **Rotation Editor**, or go to `/rotation-editor`. Pick the four members, then click or drag their cards into turns; click a placed card to change its rank, drag to move it (Ctrl/Alt-drag copies). A copy of `rotations.json` from when the editor started is kept in `cache/rotations.backup.json`.
+- **Turn-start icons** (e.g. Rhiannon's special skill) are not in the character data: they are PNG files in `art/markers/`, picked by hand. Add a file there and it shows up in the editor's icon picker.
+- **Build:** `python scripts/rotations.py` rebuilds the page and fetches art for the teams' cards. `--fetch` also refreshes the CN skill tables and `data/skill_cards.json` (`skill_effect.json` is about 85 MB). `update.py` runs it.
 
 ## The pipeline
 
@@ -101,6 +110,19 @@ Mane's Bulletin is activity type 128 in the data. All files under `…/re1999-da
 | Boss unit | `battle.json` → `monster_group.json` → `monster.json` | `monsterGroupIds` → `bossId` → monster `skinId` |
 
 Boss art (CN asset repo): `singlebg/bossrush/boss/{bossRushMainItemBossSprite}_01.png`, `_02.png`, `_03.png` (three crops of the same boss; `_02` is the middle one used in the spreadsheet).
+
+### Skill cards (for the rotations page)
+
+| What | File / path | Fields |
+|---|---|---|
+| A character's skills | `…/re1999-data/main/data/json/character.json` | `skill` = `"1#S1r1#S1r2#S1r3\|2#S2r1#S2r2#S2r3"`, `exSkill` = ultimate id |
+| Skill list | `…/data/json/skill.json` (CN) | `id`, `name` (CN), `icon` (art file), `skillRank`, `skillEffect`, `heroId` |
+| Card type | `…/data/json/skill_effect.json` (CN) | `showTag` (label: 1/2 Attack, 3 Debuff, 4 Buff, 5 Counter, 6 Health, 8/11/12 Versatile, 9 Channel, 13 Adaptive, 14 Energy), `isBigSkill` |
+| Card art | CN asset repo `singlebg/fight/skill/{icon}.png` | 288×376 (ultimates 256×436); halved when Pillow is installed. A local clone named `Reverse-1999-CN-Asset` next to this repo (or `R1999_CN_ASSETS`) is used first. |
+| Type labels | CN asset repo `singlebg/fight/attribute/attribute_{showTag}.png` | copied to `art/ui/label_{N}.png` |
+| Rank stars | UTTU `/ui/xx1.webp` (lit), `/ui/xx2.webp` (unlit) | saved as `art/ui/star_lit.png`, `star_unlit.png` |
+| Rhiannon's special icon | CN asset repo `atlassrc/ui_modules/fight_2/leimeier/fight_leimeier_btn.png` | `art/markers/rhiannon_special.png` |
+| Breakthrough icons | `atlassrc/ui_modules/fight_2/breakthrough/fight_breakthrough_icon_{1-3}.png` | `art/markers/breakthrough_{N}.png` |
 
 ### Local files (in this repo, not downloaded)
 

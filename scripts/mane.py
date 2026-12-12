@@ -172,9 +172,7 @@ def resolver(lookup: dict):
         if not c:
             hint = difflib.get_close_matches(fold(name), list(lookup), n=1)
             return None, f"unknown character '{name}'" + (f" (did you mean '{lookup[hint[0]]['name']}'?)" if hint else "")
-        count = len(c.get("euphorias") or [])
-        if count and not e:
-            e = 1
+        count = len(c.get("euphorias") or [])   # a plain name is the base form
         if e and not count:
             return None, f"{c['name']} has no euphoria (remove 'E{e}')"
         if e > count:
@@ -294,7 +292,7 @@ def serialize_mane(state: dict, chars: list, header: str) -> str:
             continue
         if not r.get("icon"):
             continue   # a new row that has no character yet: not saved until one is picked
-        icons = [ref(k, plain_e1=True) for k in (r["icon"], r.get("icon2")) if k]
+        icons = [ref(k) for k in (r["icon"], r.get("icon2")) if k]
         icon = " + ".join(icons)   # dual carry: "Centurion E2 + Shamane E2"
         # no custom name: the character's name (both names for a dual carry)
         name = clean(r.get("name"), "|[]") or " + ".join(EUPH_SUFFIX_RE.sub(r"\1", i) for i in icons)

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
+  :root {
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 28px 20px 48px; }
+  /* top bar: site navigation tabs and theme toggle, the same on every page and screen size */
+  .side { display: flex; align-items: stretch; gap: 0 22px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .side .brand { display: flex; flex-direction: column; justify-content: center; font: 800 16px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em; padding: 10px 0; white-space: nowrap; }
+  .side .brand small { margin-top: 2px; font: 600 10px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+  .side nav { display: flex; align-items: stretch; gap: 4px; }
+  .side nav a { display: flex; align-items: center; padding: 0 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; font-size: 14px;
+                border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .side nav a:hover { color: var(--ink); background: var(--hover); }
+  .side nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+  .side .theme-btn { margin: auto 0 auto auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .side .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .side { flex-wrap: wrap; padding: 0 12px; gap: 0 10px; }
+    .side .brand { padding: 8px 0 4px; }
+    .side .theme-btn { margin: 8px 0 4px auto; padding: 3px 10px; font-size: 12px; }
+    .side nav { order: 3; width: 100%; }
+    .side nav a { flex: 1; justify-content: center; padding: 9px 6px; font-size: 13px; }
+  }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px;
+           border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+  h1 { font: 800 32px/1.1 Inter, system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+  .updated { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .lead { color: var(--ink-dim); margin: 0 0 18px; max-width: 760px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  h2.group { font: 800 20px/1.2 Inter, system-ui, sans-serif; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h2.group:first-child { margin-top: 4px; }
+  .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .tcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; text-align: left;
+           font: inherit; color: inherit; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s; }
+  .tcard:hover, .tcard:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
+  .tcard h2 { font: 700 16px/1.25 Inter, system-ui, sans-serif; margin: 0; }
+  .tcard .meta { color: var(--ink-dim); font-size: 12.5px; }
+  .faces { display: flex; gap: 6px; }
+  .face { position: relative; width: 54px; height: 54px; border-radius: 7px; overflow: hidden; background: var(--tile-bg); flex: none; }
+  .face img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .face .e-tag, .face .cn-tag { position: absolute; top: 2px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 2px 3px; border-radius: 3px; color: #fff; }
+  .face .e-tag { right: 2px; background: #6b3fa0; }
+  .face .cn-tag { left: 2px; background: #b3261e; }
+  body.blackout .face.cn img, body.blackout .rcard.cn > * { filter: brightness(0); }
+
+  /* rotation overlay */
+  .overlay { position: fixed; inset: 0; z-index: 20; background: #000a; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 4vh 12px; }
+  .sheet { position: relative; width: min(1060px, 100%); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px 30px; box-shadow: 0 20px 60px var(--shadow); }
+  .sheet .close { position: absolute; right: 12px; top: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; width: 32px; height: 32px; font-size: 18px; line-height: 1; cursor: pointer; }
+  .sheet .close:hover { border-color: var(--accent); }
+  .sheet h2.team { font: 800 24px/1.15 Inter, system-ui, sans-serif; margin: 0 40px 10px 0; }
+  .sheet p.tnote { color: var(--ink-dim); white-space: pre-line; margin: 10px 0 0; }
+  .section { margin-top: 26px; }
+  .section h3 { font: 700 17px/1.25 Inter, system-ui, sans-serif; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .turns { --bw: 78px; --mw: 88px; display: grid; grid-template-columns: var(--bw) var(--mw) 62px auto minmax(180px, 1fr); column-gap: 10px; row-gap: 22px; align-items: center; }
+  /* a team with no turn icons (or no repeats) drops that column, gap included */
+  .turns.no-marker { --mw: 0px; margin-left: -10px; }
+  .turns.no-repeat { --bw: 0px; margin-left: -10px; }
+  .turns.no-marker.no-repeat { margin-left: -20px; }
+  .turns .bracket { grid-column: 1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; align-self: stretch; font-size: 14px; }
+  .turns .bracket i { align-self: stretch; width: 10px; border: 2px solid var(--ink-dim); border-right: 0; border-radius: 4px 0 0 4px; margin: 8px 0; }
+  .turns .marker { grid-column: 2; width: 88px; height: 88px; margin: -8px 0; object-fit: contain; }
+  .turns .tb { grid-column: 3 / 6; display: grid; grid-template-columns: subgrid; align-items: center; }
+  .turns .tlabel { grid-column: 1; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .turns .tlabel.wide { grid-column: 1 / span 2; }
+  /* cards joined by MERGE / OR stay together: a row only wraps between groups */
+  .turns .cards .link { display: flex; align-items: flex-end; gap: 6px; flex-wrap: nowrap; }
+  .turns .cards { grid-column: 2; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 6px; max-width: 790px; }
+  .turns .note { grid-column: 3; font-size: 13.5px; white-space: pre-line; padding-left: 14px; border-left: 1px solid var(--line); }
+  /* cards are shaped like the game's: slim skill cards, taller ultimates (bottoms line up); rank stars stick out above the top */
+  .rcard { position: relative; width: 66px; height: 92px; border-radius: 4px; background: #111; flex: none; box-shadow: 0 0 0 1px #0008; }
+  .rcard > img.art { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+  .rcard .stars { position: absolute; left: 0; right: 0; top: -15px; display: flex; justify-content: center; z-index: 1; }
+  .rcard .stars img { width: 26px; height: 26px; margin: 0 -2.5px; filter: drop-shadow(0 0 2px #000); }
+  .rcard .label { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 0 0 4px 4px; overflow: hidden; background: linear-gradient(transparent, #000b 40%); display: flex; justify-content: center; pointer-events: none; }
+  /* the label fills the card's width (its end ornaments may be trimmed) so the text is as big as it can be */
+  .rcard .label img { width: 112%; flex: none; display: block; margin: 0 -6%; filter: brightness(1.35) drop-shadow(0 0 1px #000); }
+  /* "Precast" tag, as in the game: a cream label across the top-left of the card */
+  .rcard .precast { position: absolute; left: 0; top: 22%; padding: 1px 12px 1px 4px; background: linear-gradient(90deg, #f6ecc4 70%, #f6ecc400);
+                    color: #2b2418; font: 600 11px/1.25 Georgia, 'Times New Roman', serif; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+                    box-shadow: 0 1px 2px #0006; pointer-events: none; z-index: 1; }
+  /* merge: this card and the one before it combine; a big MERGE label spans the two cards */
+  .rcard .merge { position: absolute; left: -3px; top: 50%; transform: translate(-50%, -50%); width: 124px; z-index: 3; padding: 3px 0;
+                  background: #c9a65c; color: #1d1914; border: 2px solid #1d1914; border-radius: 5px; box-shadow: 0 2px 8px #000a;
+                  font: 900 17px/1.1 Inter, system-ui, sans-serif; letter-spacing: .18em; text-align: center; text-indent: .18em; }
+  /* or: play this card or the one before it, either one; an OR badge sits between the two */
+  .rcard .or { position: absolute; left: -3px; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; z-index: 3; padding: 0;
+               background: #f6ecc4; color: #1d1914; border: 2px solid #1d1914; box-shadow: 0 2px 8px #000a; font: 900 13px/30px Inter, system-ui, sans-serif; text-align: center; }
+  /* an OR gets its own space, so it reads clearly even between two MERGE pairs */
+  .rcard.or-next { margin-left: 26px; } .rcard.or-next > .or { left: -16px; }
+  @media (max-width: 760px) { .rcard.or-next { margin-left: 20px; } .rcard.or-next > .or { left: -12px; }
+    .rcard .or { width: 26px; height: 26px; font-size: 10px; line-height: 22px; left: -2px; }
+    .rcard .merge { width: 84px; font-size: 12px; left: -2px; } }
+  .rcard.ult { height: 105px; border-radius: 33px 33px 4px 4px; box-shadow: 0 0 0 2px #c9a65c, 0 0 0 3px #0008; }
+  .rcard.ult > img.art { object-position: center top; }   /* trimmed at the bottom, not the top */
+  .rcard .rcard.copy { position: absolute; right: 2px; bottom: 2px; width: 50%; height: auto; aspect-ratio: 66 / 92; border-radius: 3px; box-shadow: 0 0 0 1.5px #f3e7c9, 0 2px 6px #000c; }
+  @media (max-width: 760px) {
+    .sheet { padding: 18px 14px 24px; }
+    .turns { --bw: 44px; --mw: 40px; grid-template-columns: var(--bw) var(--mw) 1fr; column-gap: 6px; row-gap: 20px; }
+    .turns.no-marker, .turns.no-repeat { margin-left: -6px; } .turns.no-marker.no-repeat { margin-left: -12px; }
+    .turns .bracket { font-size: 11px; gap: 4px; }
+    .turns .marker { width: 40px; height: 40px; align-self: start; margin-top: 12px; }
+    .turns .tb { grid-column: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .turns .cards { flex-wrap: wrap; }
+    .turns .note { padding-left: 8px; }
+    .rcard { width: 44px; height: 61px; }
+    .rcard.ult { height: 70px; border-radius: 22px 22px 4px 4px; }
+    .rcard .stars { top: -10px; }
+    .rcard .stars img { width: 18px; height: 18px; margin: 0 -1.5px; }
+    .turns .cards { gap: 14px 4px; }
+    .rcard .precast { font-size: 8px; padding-right: 8px; }
+  }
+  #tip { position: fixed; z-index: 30; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; box-shadow: 0 6px 20px var(--shadow); opacity: 0; }
+  #tip.show { opacity: 1; }
+  footer { margin-top: 28px; color: var(--ink-dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .empty-msg { padding: 28px; text-align: center; color: var(--ink-dim); }
+</style>
+</head>
+<body>
+<div class="side" role="banner">
+  <div class="brand">Reverse: 1999</div>
+  <nav><a href="../">Team Tier List</a><a href="../mane/">Mane's Bulletin Scores</a><a href="./" aria-current="page">Rotations</a></nav>
+  <button class="theme-btn" id="theme-btn" type="button"></button>
+</div>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="updated" id="updated"></div>
+  </header>
+  <p class="lead">Skill card rotations for specific teams. Click a team to see its rotation turn by turn.</p>
+  <div class="controls" id="controls"></div>
+  <div id="teams"></div>
+  <div class="empty-msg" id="empty" hidden>No rotations yet.</div>
+  <footer>Reverse: 1999 and all related artwork belong to Bluepoch. This is an unofficial fan site.</footer>
+</div>
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div></div>
+<div id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  $('#title').textContent = D.title; document.title = D.title;
+  $('#updated').textContent = 'Updated ' + D.updated;
+
+  // ---- spoiler shield, shared with the other pages ----
+  const BO_KEY = 'r1999-blackout-cn-choice';
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only);
+  let blackout = false;
+  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button';
+  function setBlackout(on) { blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on); }
+  boBtn.onclick = () => { setBlackout(!blackout); try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* ignore */ } renderTeams(); if (open) openTeam(open); };
+  if (hasCN) {
+    $('#controls').append(boBtn);
+    let bo = null; try { bo = localStorage.getItem(BO_KEY); } catch (e) { /* ignore */ }
+    setBlackout(bo != null ? bo === '1' : !!D.blackout_cn);
+  }
+
+  const masked = (c) => blackout && c && c.cn_only;
+  function face(key) {
+    const c = D.chars[key]; const f = el('div', 'face');
+    if (!c) return f;
+    if (c.tile) { const i = el('img'); i.src = c.tile; i.alt = ''; i.loading = 'lazy'; f.append(i); }
+    if (c.e) f.append(el('span', 'e-tag', 'E' + c.e));
+    if (c.cn_only) { f.classList.add('cn'); f.append(el('span', 'cn-tag', 'CN')); }
+    f.title = masked(c) ? 'CN-Only Character' : c.name + (c.e ? ' (Euphoria ' + c.e + ')' : '');
+    return f;
+  }
+  const teamName = (t) => {
+    if (t.members.some((m) => masked(D.chars[m]))) return t.members.filter(Boolean).map((m) => masked(D.chars[m]) ? 'CN-Only Character' : D.chars[m].name).join(' / ');
+    return t.name || t.members.filter(Boolean).map((m) => D.chars[m] ? D.chars[m].name : '?').join(' / ');
+  };
+
+  function renderTeams() {
+    const box = $('#teams'); box.replaceChildren();
+    $('#empty').hidden = D.teams.length > 0;
+    // teams under their group headings, in the editor's order; teams without a group come last
+    const order = [...(D.groups || []), ''];
+    for (const gname of order) {
+      const list = D.teams.filter((t) => (t.group || '') === gname);
+      if (!list.length) continue;
+      if (gname || order.length > 1 && D.teams.some((t) => t.group)) box.append(el('h2', 'group', gname || 'Other'));
+      const grid = el('div', 'teams'); box.append(grid);
+      list.forEach((t) => {
+      const b = el('button', 'tcard'); b.type = 'button';
+      b.append(el('h2', null, teamName(t)));
+      const faces = el('div', 'faces'); t.members.forEach((m) => faces.append(face(m))); b.append(faces);
+      const n = t.sections.length;
+      b.append(el('div', 'meta', n === 1 ? '1 rotation' : n + ' rotations'));
+      b.onclick = () => openTeam(t);
+      grid.append(b);
+      });
+    }
+  }
+
+  // ---- one card, drawn like the game: art, rank stars on top, type label at the bottom ----
+  const tip = $('#tip');
+  function card(c, mini) {
+    const d = D.cards[c.c + '/' + c.k]; const n = el('div', 'rcard' + (mini ? ' copy' : d && d.ult ? ' ult' : ''));
+    if (!d) return n;
+    const art = el('img', 'art'); art.src = d.art; art.alt = ''; art.loading = 'lazy'; n.append(art);
+    if (!mini && d.ranks && c.r >= 2) {  // rank 1 is the default: no stars, less clutter
+      const s = el('div', 'stars');
+      for (let i = 1; i <= 3; i++) { const im = el('img'); im.src = D.label_dir + (i <= c.r ? 'star_lit.png' : 'star_unlit.png'); im.alt = ''; s.append(im); }
+      n.append(s);
+    }
+    if (!mini && c.p) n.append(el('div', 'precast', 'Precast'));
+    if (!mini && c.m) n.append(el('span', 'merge', 'MERGE'));
+    else if (!mini && c.o) { n.classList.add('or-next'); n.append(el('span', 'or', 'OR')); }
+    if (!mini && d.tag && !d.ult) { const l = el('div', 'label'); const im = el('img'); im.src = D.label_dir + 'label_' + d.tag + '.png'; im.alt = ''; l.append(im); n.append(l); }
+    if (d.cn_only) n.classList.add('cn');
+    const slot = d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
+    const say = () => masked(d) ? 'CN-Only Character' : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
+    if (mini) { n.say = say; return n; }
+    let x = null;
+    if (c.x) { x = card(c.x, true); n.append(x); }   // the card this one copies, in its bottom-right quarter
+    const desc = () => say() + (x && x.say ? '\nCopies: ' + x.say() : '');
+    n.setAttribute('aria-label', desc());
+    n.addEventListener('mouseenter', () => {
+      tip.textContent = desc(); tip.classList.add('show'); const r = n.getBoundingClientRect();
+      tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + 'px';
+    });
+    n.addEventListener('mouseleave', () => tip.classList.remove('show'));
+    return n;
+  }
+
+  let open = null;
+  function openTeam(t) {
+    open = t;
+    const sh = $('#sheet'); sh.replaceChildren();
+    const x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = closeTeam; sh.append(x);
+    const h = el('h2', 'team', teamName(t)); h.id = 'sheet-title'; sh.append(h);
+    const faces = el('div', 'faces'); t.members.forEach((m) => faces.append(face(m))); sh.append(faces);
+    if (t.note) sh.append(el('p', 'tnote', t.note));
+    for (const s of t.sections) {
+      const sec = el('section', 'section'); if (s.title) sec.append(el('h3', null, s.title));
+      const g = el('div', 'turns');
+      if (!t.sections.some((x) => x.turns.some((tu) => tu.marker))) g.classList.add('no-marker');
+      if (!t.sections.some((x) => x.repeat)) g.classList.add('no-repeat');
+      s.turns.forEach((turn, i) => {
+        const row = i + 1;
+        if (turn.marker) { const m = el('img', 'marker'); m.src = D.marker_dir + turn.marker + '.png'; m.alt = ''; m.style.gridRow = row; g.append(m); }
+        const tb = el('div', 'tb'); tb.style.gridRow = row; g.append(tb);
+        tb.append(el('div', 'tlabel' + (turn.cards.length ? '' : ' wide'), turn.label || 'Turn ' + row));
+        if (turn.cards.length) { const cs = el('div', 'cards'); let grp = null; turn.cards.forEach((c, i) => { if (!(i > 0 && (c.m || c.o)) || !grp) { grp = el('span', 'link'); cs.append(grp); } grp.append(card(c)); }); tb.append(cs); }
+        if (turn.note) tb.append(el('div', 'note', turn.note));
+      });
+      if (s.repeat && s.repeat.from <= s.turns.length) {
+        const b = el('div', 'bracket'); b.style.gridRow = s.repeat.from + ' / ' + (Math.min(s.repeat.to, s.turns.length) + 1);
+        b.append(el('span', null, s.repeat.label || 'Repeat'), el('i')); g.append(b);
+      }
+      sec.append(g); sh.append(sec);
+    }
+    $('#overlay').hidden = false; document.body.style.overflow = 'hidden';
+    if (t.id) history.replaceState(null, '', '#' + encodeURIComponent(t.id));
+  }
+  function closeTeam() { open = null; $('#overlay').hidden = true; document.body.style.overflow = ''; tip.classList.remove('show'); history.replaceState(null, '', location.pathname); }
+  $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeTeam(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeTeam(); });
+
+  renderTeams();
+  const want = decodeURIComponent(location.hash.slice(1));
+  const t0 = want && D.teams.find((t) => t.id === want); if (t0) openTeam(t0);
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
+})();
+</script>
+</body>
+</html>

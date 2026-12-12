@@ -145,8 +145,7 @@ def split_key(key) -> tuple:
 def resolve_tiers(tiers: list, lookup: dict):
     """Replace member names with pick keys ("3003e2"). Returns (placed_keys, errors).
 
-    Characters with euphorias are only picked as a euphoria version: "Druvis III E2".
-    A name without "E1"/"E2" for such a character means E1.
+    A plain name is the base form; "Druvis III E2" picks a euphoria version.
     """
     errors, placed = [], set()
 
@@ -162,8 +161,6 @@ def resolve_tiers(tiers: list, lookup: dict):
             errors.append(f"line {lineno}: unknown character '{name}'{sug}")
             return None
         count = len(c.get("euphorias") or [])
-        if count and not e:
-            e = 1
         if e and not count:
             errors.append(f"line {lineno}: {c['name']} has no euphoria (remove 'E{e}')")
             return None

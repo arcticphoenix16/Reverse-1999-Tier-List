@@ -37,9 +37,10 @@ from common import (
 HERE = Path(__file__).resolve().parent
 EDITOR_HTML = HERE / "editor.html"
 MANE_EDITOR_HTML = HERE / "mane_editor.html"
+ROTATION_EDITOR_HTML = HERE / "rotation_editor.html"
 # Python only reads its code at startup; if these change while the editor runs,
 # the page shows a "restart the editor" banner instead of silently running old code.
-CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py", "mane.py")]
+CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py", "mane.py", "rotations.py")]
 STARTED_WITH = {p: p.stat().st_mtime for p in CODE_FILES if p.exists()}
 
 
@@ -108,7 +109,8 @@ def load_state() -> dict:
             "released": c["released"],
             "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
         }
-        for eu in (c.get("euphorias") or [{"e": 0, "new": False, "patch": None}]):
+        # the base form, then each euphoria as its own pick ("Druvis III", "Druvis III E1", "Druvis III E2")
+        for eu in [{"e": 0, "new": False, "patch": None}] + (c.get("euphorias") or []):
             new = bool(eu["new"]) and ahead_of_global(eu["patch"], meta.get("global_patch"))
             picks[member_key(c["id"], eu["e"])] = {**base, "e": eu["e"], "e_new": new, "e_patch": eu["patch"] if new else None}
     return {
@@ -255,6 +257,33 @@ def save_mane_state(payload: dict) -> dict:
             "version": file_version(mane.MANE_TXT)}
 
 
+# --- skill rotations (rotations.json) -----------------------------------------------
+
+def load_rotation_state() -> dict:
+    import rotations
+    base = load_state()  # characters for the member picker
+    catalog = rotations.load_catalog() or rotations.build_catalog()
+    return {
+        "data": rotations.load_rotations(), "version": file_version(rotations.ROT_JSON), "restart_needed": code_changed(),
+        "chars": base["chars"], "afflatus_icons": base["afflatus_icons"],
+        "catalog": {k: v for k, v in catalog.items() if any(p.split("e")[0] == k for p in base["chars"])},
+        "markers": rotations.markers(), "tags": rotations.TAGS, "copy_cards": sorted(rotations.COPY_CARDS),
+    }
+
+
+def save_rotation_state(payload: dict) -> dict:
+    import rotations
+    check_version(payload, rotations.ROT_JSON, "rotations.json")
+    data, errors = rotations.clean_rotations(payload.get("data") or {}, rotations.load_catalog())
+    if errors:
+        raise ValueError("; ".join(errors))
+    data["updated"] = __import__("datetime").date.today().isoformat()
+    rotations.ROT_JSON.write_text(rotations.dump_rotations(data), encoding="utf-8", newline="\n")
+    build = subprocess.run([sys.executable, str(HERE / "rotations.py")], capture_output=True, text=True)
+    return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed(),
+            "version": file_version(rotations.ROT_JSON)}
+
+
 # --- server -------------------------------------------------------------------
 
 class Handler(SimpleHTTPRequestHandler):
@@ -278,8 +307,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path in ("/editor", "/editor/", "/mane-editor", "/mane-editor/"):
-            page = MANE_EDITOR_HTML if path.startswith("/mane") else EDITOR_HTML
+        if path in ("/editor", "/editor/", "/mane-editor", "/mane-editor/", "/rotation-editor", "/rotation-editor/"):
+            page = MANE_EDITOR_HTML if path.startswith("/mane") else ROTATION_EDITOR_HTML if path.startswith("/rotation") else EDITOR_HTML
             body = page.read_text(encoding="utf-8").replace("__TOKEN__", TOKEN).encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -295,6 +324,13 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(load_mane_state())
             except Exception as e:  # noqa: BLE001
                 return self._json({"error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+        if path == "/api/rotations/state":
+            if not self._authorized():
+                return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+            try:
+                return self._json(load_rotation_state())
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
         if path == "/api/state":
             if not self._authorized():
                 return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
@@ -305,14 +341,15 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if self.path not in ("/api/save", "/api/mane/save"):
+        if self.path not in ("/api/save", "/api/mane/save", "/api/rotations/save"):
             return self._json({"error": "not found"}, HTTPStatus.NOT_FOUND)
         if not self._authorized():
             return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            return self._json(save_mane_state(payload) if self.path == "/api/mane/save" else save_state(payload))
+            save = {"/api/mane/save": save_mane_state, "/api/rotations/save": save_rotation_state}.get(self.path, save_state)
+            return self._json(save(payload))
         except Conflict as e:
             return self._json({"ok": False, "error": str(e)}, HTTPStatus.CONFLICT)
         except Exception as e:  # noqa: BLE001
@@ -356,9 +393,13 @@ def main() -> None:
     mane_txt = TIERS_TXT.parent / "mane.txt"
     if mane_txt.exists():
         (TIERS_TXT.parent / "cache" / "mane.backup.txt").write_text(mane_txt.read_text(encoding="utf-8"), encoding="utf-8")
+    rot_json = TIERS_TXT.parent / "rotations.json"
+    if rot_json.exists():
+        (TIERS_TXT.parent / "cache" / "rotations.backup.json").write_text(rot_json.read_text(encoding="utf-8"), encoding="utf-8")
     server = Server(("127.0.0.1", free_port(args.port)), Handler)
     url = f"http://127.0.0.1:{server.server_address[1]}/editor"
-    print(f"Team tier list editor: {url}\nMane score editor:     {url.replace('/editor', '/mane-editor')}\nPress Ctrl+C to stop.", flush=True)
+    print(f"Team tier list editor: {url}\nMane score editor:     {url.replace('/editor', '/mane-editor')}\n"
+          f"Rotation editor:       {url.replace('/editor', '/rotation-editor')}\nPress Ctrl+C to stop.", flush=True)
     if not args.no_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

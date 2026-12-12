@@ -27,3 +27,4 @@ if __name__ == "__main__":
         run("fetch_art.py")
     run("build_site.py")
     run("mane.py", *([] if args.build_only else ["--fetch"]))
+    run("rotations.py", *([] if args.build_only else ["--fetch"]))

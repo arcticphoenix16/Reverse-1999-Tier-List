@@ -161,6 +161,7 @@
   <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
   <span class="btn current" aria-current="page">Team Tier List Editor</span>
   <a class="btn" href="/mane-editor">Mane Score Editor</a>
+  <a class="btn" href="/rotation-editor">Rotation Editor</a>
   <a class="btn" href="/" target="_blank" rel="noopener">View Site ↗</a>
 </div>
 <div class="dock" id="dock" hidden><span>Drop into tier</span></div>
@@ -202,7 +203,7 @@
   let S = null, CH = {}, ICONS = {}, SIZE = 4;
   let past = [], future = [], dirty = false;
   let target = null; // {team, slot}: the slot that picker clicks fill (object references into S)
-  const pf = { aff: new Set(), star: new Set(['6★']), q: '' };  // 6★ selected on load
+  const pf = { aff: new Set(), star: new Set(['6★']), ver: new Set(), q: '' };  // 6★ selected on load
 
   // ---------- state helpers ----------
   const snap = () => JSON.stringify(S);
@@ -460,9 +461,11 @@
     // picks are "3003" or "3003e2" (character + euphoria); newest characters first, then E1 before E2
     const ids = Object.keys(CH).filter((k) => CH[k].released)
       .sort((a, b) => (CH[b].order ?? -1) - (CH[a].order ?? -1) || parseInt(b, 10) - parseInt(a, 10) || (CH[a].e || 0) - (CH[b].e || 0));
+    const latest = {}; for (const k of ids) latest[parseInt(k, 10)] = Math.max(latest[parseInt(k, 10)] ?? 0, CH[k].e || 0);
     const pk = $('#picker'); pk.replaceChildren();
     for (const id of ids) {
       const c = CH[id];
+      if (!pf.ver.has('all') && (c.e || 0) !== latest[parseInt(id, 10)]) continue;
       if (pf.aff.size && !pf.aff.has(c.afflatus)) continue;
       if (pf.star.size && !pf.star.has(starKey(c.stars))) continue;
       if (q && !`${c.name}${c.e ? ' e' + c.e : ''}`.toLowerCase().includes(q) && !(c.name_cn || '').includes(q)) continue;
@@ -486,6 +489,8 @@
       f.append(a); chip('#f-aff', a, pf.aff, f);
     }
     for (const s of ['6★', '5★', '≤4★']) chip('#f-star', s, pf.star, s);
+    // each character shows at their latest euphoria; this also shows the base form and older euphorias
+    chip('#f-star', 'all', pf.ver, 'All Versions');
     $('#q').addEventListener('input', (e) => { pf.q = e.target.value; renderPicker(); });
   }
 

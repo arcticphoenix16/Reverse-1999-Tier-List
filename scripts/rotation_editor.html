@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotation Editor · R1999</title>
+<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  /* colors: light (default) and dark; the toggle sets data-theme on <html> */
+  :root {
+    color-scheme: light;
+    --bg: #d9d2c3; --panel: #e5dfd2; --panel-2: #ddd6c8; --card: #ebe6db; --line: #bfb5a1; --ink: #1d1914;
+    --ink-dim: #5e5547; --accent: #93221b; --gold: #93221b; --danger: #b3261e; --on-accent: #fff8f0; --tile-bg: #cdc4b2;
+    --chip-bg: #cfc6b4; --hover: #d3cbbb; --total-bg: #e0d9cb; --drop: #e2d3b8; --dash: #a89d88; --dash-2: #b3a892;
+    --bar-bg: #d9d2c3eb; --banner-bg: #ecd9cf; --banner-line: #e2b4a8; --banner-ink: #8a2c1e; --warn-bg: #f8d7d2; --warn-ink: #7a1d14;
+    --stripe: #0000000a; --shadow: #1d191426; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #b59a2e; --Special: #9aa3ad;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121416; --panel: #1a1d21; --panel-2: #1e2226; --card: #1f2327; --line: #2d3238; --ink: #eceef0;
+    --ink-dim: #8f959d; --accent: #5eb1ff; --gold: #5eb1ff; --danger: #f0776a; --on-accent: #061a2e; --tile-bg: #0c0e10;
+    --chip-bg: #2a2f35; --hover: #23282d; --total-bg: #16191c; --drop: #1d2a38; --dash: #4a5058; --dash-2: #383d44;
+    --bar-bg: #121416e8; --banner-bg: #2a1d16; --banner-line: #6b4a35; --banner-ink: #f3c9a8; --warn-bg: #3a1714; --warn-ink: #ffd2cb;
+    --stripe: #ffffff06; --shadow: #00000080; --Mineral: #c08a4a; --Star: #6fa8dc; --Plant: #7fb069; --Beast: #e0663f;
+    --Spirit: #a27ad1; --Intellect: #e6d38a; --Special: #9aa3ad;
+  }
+  :root {
+    --tile: 52px; --mini: 32px; --col: 160px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+         background: var(--bar-bg); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar h1 { font: 700 22px/1 Georgia, serif; margin: 0 12px 0 0; }
+  .bar .status { color: var(--ink-dim); font-size: 13px; margin-right: auto; }
+  .bar .status.dirty { color: var(--accent); }
+  .bar .status.err { color: var(--danger); }
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 6px 12px; }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.small { padding: 2px 8px; font-size: 12px; border-radius: 6px; }
+  a.btn { text-decoration: none; color: var(--ink); }
+  .btn.current { border-color: var(--accent); color: var(--accent); cursor: default; }
+  .icon-btn { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--ink-dim); padding: 1px 5px; line-height: 1.2; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--line); color: var(--ink); }
+  .icon-btn:disabled { opacity: .3; cursor: default; }
+  .icon-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
+  .icon-btn.on { color: var(--accent); }
+  .banner { margin: 12px 18px 0; padding: 10px 14px; border: 1px solid var(--banner-line); background: var(--banner-bg); border-radius: 8px; color: var(--banner-ink); }
+  .banner.restart { border-color: var(--danger); background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+  input[type=text], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; padding: 18px; align-items: start; }
+  .teamlist { position: sticky; top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .teamlist h2 { font: 700 16px Georgia, serif; margin: 2px 2px 4px; }
+  .titem { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 8px; cursor: pointer; user-select: none; font-size: 13px; }
+  .titem:hover { border-color: var(--accent); }
+  .titem[aria-current="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+  .titem .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ghead { display: flex; align-items: center; gap: 2px; margin-top: 8px; border-radius: 6px; }
+  .ghead.drop-over { box-shadow: 0 0 0 2px var(--accent); }
+  .ghead .gname { flex: 1; min-width: 0; font: 700 14px Georgia, serif; background: transparent; border: 1px solid transparent; padding: 2px 5px; }
+  .ghead input.gname:hover { border-color: var(--line); } .ghead input.gname:focus { border-color: var(--accent); background: var(--panel-2); }
+  .ghead .gname.none { color: var(--ink-dim); font-style: italic; }
+  .add-team-line { width: 100%; padding: 5px; border: 1px dashed var(--line); border-radius: 8px; background: none; color: var(--ink-dim); font-size: 12.5px; }
+  .add-team-line:hover { border-color: var(--accent); color: var(--accent); }
+  .tl-btns { display: flex; gap: 6px; margin-top: 6px; } .tl-btns .btn { flex: 1; }
+  .titem.drop-before { box-shadow: 0 -3px 0 var(--accent); } .titem.drop-after { box-shadow: 0 3px 0 var(--accent); }
+  .title-in { width: 100%; font: 700 26px/1.15 Georgia, serif; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 2px 8px; margin: 0 0 8px -9px; }
+  .title-in:hover { border-color: var(--line); }
+  .title-in:focus { border-color: var(--accent); background: var(--panel); }
+  .title-in::placeholder { color: var(--ink-dim); opacity: .8; }
+  .head-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  .members { display: flex; gap: 8px; }
+  .mslot { position: relative; width: 58px; height: 58px; border-radius: 7px; border: 1px dashed var(--dash); background: none; padding: 0; color: var(--ink-dim); font-size: 20px; overflow: hidden; }
+  .mslot:hover { border-color: var(--accent); color: var(--accent); }
+  .mslot.filled { cursor: grab; }
+  .mslot.drop-over { border: 2px solid var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .mslot.dragging { opacity: .35; }
+  .mslot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .mslot.filled { border: 1px solid var(--line); background: var(--tile-bg); }
+  .mslot .e-tag { position: absolute; left: 1px; bottom: 1px; font: 700 8px/1 Inter, system-ui, sans-serif; padding: 1px 3px; border-radius: 2px; background: #6b3fa0; color: #fff; }
+  .team-note { flex: 1; min-width: 260px; min-height: 58px; resize: vertical; font-size: 13px; }
+
+  /* card palette: the team's cards, sticky while you scroll through the turns */
+  .palette { position: sticky; top: 52px; z-index: 4; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 14px; box-shadow: 0 6px 16px var(--shadow); }
+  .palette .prow { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .palette .prow + .prow { border-top: 1px solid var(--line); }
+  .palette .who { width: 110px; font-size: 12px; font-weight: 600; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .palette .pcards { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 5px; padding-top: 8px; }
+  .palette .opts { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-dim); margin-bottom: 6px; }
+  .rank-pick { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .rank-pick button { border: 0; background: var(--panel-2); padding: 2px 9px; font-size: 12px; color: var(--ink-dim); }
+  .rank-pick button + button { border-left: 1px solid var(--line); }
+  .rank-pick button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+  .rcard { position: relative; width: 46px; height: 64px; border-radius: 4px; background: #111; flex: none; box-shadow: 0 0 0 1px #0008; cursor: grab; user-select: none; }
+  .rcard > img.art { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; border-radius: inherit; }
+  .rcard .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9px; color: #ccc; padding: 2px; }
+  .rcard .stars { position: absolute; left: 0; right: 0; top: -10px; z-index: 1; display: flex; justify-content: center; pointer-events: none; }
+  .rcard .stars img { width: 18px; height: 18px; margin: 0 -1.5px; filter: drop-shadow(0 0 2px #000); }
+  .rcard .label { position: absolute; left: 0; right: 0; bottom: 0; height: 15px; border-radius: 0 0 4px 4px; overflow: hidden; background: linear-gradient(transparent, #000d 60%); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+  .rcard .label img { width: 94%; display: block; }
+  .rcard.ult { height: 73px; border-radius: 23px 23px 4px 4px; box-shadow: 0 0 0 2px #c9a65c, 0 0 0 3px #0008; }
+  .rcard .rm { position: absolute; right: 1px; top: 1px; width: 15px; height: 15px; border-radius: 50%; border: 0; background: rgba(13,11,9,.9); color: #fff; font-size: 10px; line-height: 15px; padding: 0; display: none; z-index: 1; }
+  .track .rcard:hover .rm { display: block; }
+  .rcard .rm:hover { background: var(--danger); }
+  /* "Precast" tag, as in the game: a cream label across the top-left of the card */
+  .rcard .precast { position: absolute; left: 0; top: 22%; padding: 1px 12px 1px 4px; background: linear-gradient(90deg, #f6ecc4 70%, #f6ecc400);
+                    color: #2b2418; font: 600 9.5px/1.25 Georgia, 'Times New Roman', serif; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+                    box-shadow: 0 1px 2px #0006; pointer-events: none; z-index: 1; }
+  .rcard .pc { position: absolute; left: 1px; top: 1px; height: 16px; border-radius: 4px; border: 1px dashed #f6ecc4; background: rgba(13,11,9,.85); color: #f6ecc4; font-size: 9px; line-height: 14px; padding: 0 3px; display: none; z-index: 2; }
+  .track .rcard:hover > .pc { display: block; }
+  .rcard .pc:hover { border-style: solid; }
+  /* merge: this card and the one before it combine; a big MERGE label spans the two cards */
+  .rcard .merge { position: absolute; left: -3px; top: 50%; transform: translate(-50%, -50%); width: 88px; z-index: 3; padding: 2px 0; cursor: pointer;
+                  background: #c9a65c; color: #1d1914; border: 2px solid #1d1914; border-radius: 4px; box-shadow: 0 2px 6px #000a;
+                  font: 900 12px/1.1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-align: center; text-indent: .16em; }
+  .rcard .merge.off { display: none; width: auto; transform: translate(-50%, -50%); padding: 1px 5px; background: rgba(13,11,9,.88); color: #c9a65c; border: 1.5px dashed #c9a65c; font-size: 9px; letter-spacing: .06em; text-indent: 0; }
+  /* or: play this card or the one before it, either one; an OR badge sits between the two */
+  .rcard .or { position: absolute; left: -3px; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; cursor: pointer; border-radius: 50%; z-index: 3; padding: 0;
+               background: #f6ecc4; color: #1d1914; border: 2px solid #1d1914; box-shadow: 0 2px 8px #000a; font: 900 11px/24px Inter, system-ui, sans-serif; text-align: center; }
+  .rcard.or-next { margin-left: 20px; } .rcard.or-next > .or { left: -13px; }
+  .rcard .or.off { display: none; width: auto; height: auto; border-radius: 4px; top: 80%; padding: 1px 5px; background: rgba(13,11,9,.88); color: #f6ecc4; border: 1.5px dashed #f6ecc4; font-size: 9px; line-height: 1.3; }
+  .rcard .merge.off { top: 35%; }
+  .track .rcard:hover > .merge.off, .track .rcard:hover > .or.off { display: block; }
+  .rcard .or:hover { border-color: var(--accent); color: var(--accent); }
+  .rcard .merge:hover { border-color: var(--accent); color: var(--accent); }
+  .rcard.dragging { opacity: .3; }
+  /* a card this card copies (e.g. Lorentz Butterfly's ultimate): bottom-right quarter */
+  .rcard.ult > img.art { object-position: center top; }   /* trimmed at the bottom, not the top */
+  .rcard .rcard.copy { position: absolute; right: 1px; bottom: 1px; width: 50%; height: auto; aspect-ratio: 46 / 64; border-radius: 3px; box-shadow: 0 0 0 1.5px #f3e7c9, 0 2px 6px #000c; cursor: pointer; z-index: 1; }
+  .rcard .rcard.copy .stars, .rcard .rcard.copy .label { display: none; }
+  .rcard .cp { position: absolute; right: 1px; bottom: 1px; width: 50%; height: auto; aspect-ratio: 46 / 64; border-radius: 3px; border: 1.5px dashed #f3e7c9; background: rgba(13,11,9,.8); color: #fff; font-size: 15px; padding: 0; z-index: 1; }
+  .rcard .cp:hover { border-style: solid; background: var(--accent); }
+  .rcard.copy-target::after { content: ''; position: absolute; right: 0; bottom: 0; width: 50%; height: 50%; background: color-mix(in srgb, var(--accent) 55%, transparent); border: 2px solid var(--accent); border-radius: 3px; z-index: 2; }
+  .palette .rcard:hover { box-shadow: 0 0 0 2px var(--accent); }
+
+  .section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px; margin-bottom: 14px; }
+  .sec-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+  .sec-head .sec-title { flex: 1; min-width: 220px; font-weight: 700; font-size: 15px; }
+  .sec-head label { font-size: 12px; color: var(--ink-dim); display: inline-flex; align-items: center; gap: 5px; }
+  .sec-head input.n { width: 46px; text-align: center; }
+  .sec-head input.rl { width: 90px; }
+  .turn { display: grid; grid-template-columns: 18px 52px 120px minmax(0, 1fr) 280px 76px; gap: 8px; align-items: center; padding: 5px 4px; border-radius: 8px; border: 1px solid transparent; }
+  .turn + .turn { margin-top: 2px; }
+  .turn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .turn.in-repeat { box-shadow: inset 4px 0 0 var(--dash); }
+  .turn.drop-before { box-shadow: 0 -3px 0 var(--accent); } .turn.drop-after { box-shadow: 0 3px 0 var(--accent); }
+  .grip { cursor: grab; color: var(--ink-dim); text-align: center; user-select: none; font-size: 14px; }
+  .mk { position: relative; width: 48px; height: 48px; border: 1px dashed var(--dash); border-radius: 8px; background: none; padding: 0; color: var(--ink-dim); font-size: 11px; }
+  .mk img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .mk.set { border-style: solid; border-color: var(--line); }
+  .mk:hover { border-color: var(--accent); }
+  .turn .lab { width: 100%; font-weight: 600; }
+  .turn .lab::placeholder { color: var(--ink); opacity: .55; }
+  /* the snapped card grid: one fixed-size cell per card, drop marker between cells */
+  .track { display: flex; flex-wrap: wrap; align-content: center; gap: 14px 6px; min-height: 90px; align-items: flex-end; padding: 3px 6px; border-radius: 7px; border: 1px dashed transparent;
+           background-image: repeating-linear-gradient(90deg, var(--stripe) 0 46px, transparent 46px 52px); background-position: 6px 0; }
+  .track.over { border-color: var(--accent); }
+  .track .link { display: flex; align-items: flex-end; gap: 6px; flex-wrap: nowrap; }
+  .track .slot-marker { width: 3px; height: 58px; border-radius: 2px; background: var(--accent); flex: none; margin: 0 -4.5px; }
+  .track .empty { color: var(--ink-dim); font-size: 12px; padding-left: 4px; }
+  .turn textarea.note { width: 100%; min-height: 48px; resize: vertical; font-size: 12.5px; }
+  .turn .tbtns { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; }
+  .add-turn { width: 100%; margin-top: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: 8px; background: none; color: var(--ink-dim); }
+  .add-turn:hover { border-color: var(--accent); color: var(--accent); }
+  .add-sec { width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; background: none; color: var(--ink-dim); }
+  .add-sec:hover { border-color: var(--accent); color: var(--accent); }
+  .hint { font-size: 12px; color: var(--ink-dim); margin: 6px 0 0; }
+  .no-team { padding: 40px; text-align: center; color: var(--ink-dim); }
+
+  /* pop-up pickers (characters, turn-start icons) */
+  .pop { position: fixed; z-index: 10; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px var(--shadow); padding: 10px; width: 360px; max-height: 420px; display: flex; flex-direction: column; gap: 8px; }
+  .pop input[type=search] { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }
+  .pop .grid { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, 48px); gap: 6px; }
+  .pop .opt { position: relative; width: 48px; height: 48px; border-radius: 6px; border: 2px solid transparent; background: var(--tile-bg); padding: 0; overflow: hidden; }
+  .pop .opt:hover, .pop .opt:focus-visible { border-color: var(--accent); outline: none; }
+  .pop .opt img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .pop .opt.mkopt img { object-fit: contain; }
+  .pop .opt .e-tag { position: absolute; left: 1px; bottom: 1px; font: 700 7px/1 Inter, system-ui, sans-serif; padding: 1px 2px; border-radius: 2px; background: #6b3fa0; color: #fff; }
+  .pop .opt .ph { font-size: 9px; color: var(--ink-dim); display: flex; align-items: center; justify-content: center; height: 100%; text-align: center; line-height: 1.1; }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pop .foot { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--ink-dim); align-items: center; }
+  #tip { position: fixed; z-index: 30; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: 12px; box-shadow: 0 6px 20px var(--shadow); opacity: 0; max-width: 300px; }
+  #tip.show { opacity: 1; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 12; background: var(--card); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; max-width: 80vw; white-space: pre-wrap; font-size: 13px; }
+  body.is-dragging input, body.is-dragging textarea { pointer-events: none; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .teamlist { position: static; } .turn { grid-template-columns: 18px 52px 100px minmax(0, 1fr) 76px; } .turn textarea.note { grid-column: 2 / -1; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Rotation Editor</h1>
+  <span class="status" id="status">Loading…</span>
+  <button class="btn" id="theme-btn" type="button"></button>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+  <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+  <a class="btn" href="/editor">Team Tier List Editor</a>
+  <a class="btn" href="/mane-editor">Mane Score Editor</a>
+  <span class="btn current" aria-current="page">Rotation Editor</span>
+  <a class="btn" id="view" href="/rotations/" target="_blank" rel="noopener">View Page ↗</a>
+</div>
+<div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page.</div>
+<div class="banner restart" id="savefail" hidden></div>
+<div class="layout">
+  <nav class="teamlist" aria-label="Teams">
+    <h2>Teams</h2>
+    <div id="teams"></div>
+    <div class="tl-btns"><button class="btn small" id="add-group" type="button">+ Add Group</button></div>
+    <p class="hint">Groups are headings on the page (e.g. "4.0", "Legacy"). Drag teams to reorder them or move them to another group.</p>
+  </nav>
+  <main id="main"></main>
+</div>
+<div id="tip" role="tooltip"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const TOKEN = '__TOKEN__';
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const btn = (cls, text, title, onclick) => { const b = el('button', cls, text); b.type = 'button'; if (title) { b.title = title; b.setAttribute('aria-label', title); } if (onclick) b.onclick = onclick; return b; };
+  const cidOf = (key) => String(key).split('e')[0];
+
+  let VERSION = null, S = null, CH = {}, CAT = {}, MARKERS = [], TAGS = {}, COPY = [];
+  let past = [], future = [], dirty = false;
+  let cur = 0;                       // index of the team being edited
+  let active = null;                 // {s, t}: the turn that clicked palette cards go into
+  let newRank = 1;
+  let allVersions = false;         // member picker: base forms and older euphorias too                   // rank for newly added cards
+  let artBust = '';                  // cache-buster after a save fetched new card art
+
+  // ---------- state, undo / redo ----------
+  const snap = () => JSON.stringify(S);
+  function commit(fn, { rerender = true } = {}) {
+    past.push(snap()); if (past.length > 300) past.shift(); future = [];
+    fn(); setDirty(true); if (rerender) render();
+  }
+  function restore(json) { S = JSON.parse(json); cur = Math.min(cur, Math.max(0, S.teams.length - 1)); active = null; setDirty(true); render(); }
+  function undo() { if (!past.length) return; future.push(snap()); restore(past.pop()); }
+  function redo() { if (!future.length) return; past.push(snap()); restore(future.pop()); }
+  function setStatus(text, cls) { const st = $('#status'); st.className = 'status' + (cls ? ' ' + cls : ''); st.textContent = text; }
+  function setDirty(d, { pending = false } = {}) {
+    dirty = d;
+    if (d && pending) setStatus('Editing…', 'dirty');
+    else if (d) save();
+    $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
+  }
+  // a text field: live edits without a re-render, one undo step per field visit
+  function bindText(inp, get, set) {
+    inp.value = get() || ''; let before = null;
+    inp.addEventListener('focus', () => { before = snap(); });
+    inp.addEventListener('input', () => { set(inp.value); setDirty(true, { pending: true }); });
+    inp.addEventListener('change', () => { if (before && before !== snap()) { past.push(before); future = []; } before = snap(); setDirty(true); });
+    if (inp.tagName === 'INPUT') inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+    return inp;
+  }
+
+  const team = () => S.teams[cur];
+  const cardInfo = (c, k) => (CAT[c] || []).find((x) => x.key === k);
+  const charName = (key) => key && CH[key] ? CH[key].name + (CH[key].e ? ' E' + CH[key].e : '') : '';
+  const teamLabel = (t) => t.name || t.members.filter(Boolean).map((m) => CH[m] ? CH[m].name : '?').join(' / ') || 'New Team';
+  const slotName = (d) => d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
+  const newTurn = () => ({ label: '', marker: '', cards: [], note: '' });
+  const newSection = (title) => ({ title: title || '', repeat: null, turns: [newTurn()] });   // starts with one turn; "+ Add Turn" adds more
+
+  // ---------- one card, like the public page ----------
+  const tip = $('#tip');
+  function showTip(n, text) {
+    tip.textContent = text; tip.classList.add('show'); const r = n.getBoundingClientRect();
+    tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + 'px';
+  }
+  function cardEl(c, k, r) {
+    const d = cardInfo(c, k); const n = el('div', 'rcard' + (d && d.slot === 'Ultimate' ? ' ult' : ''));
+    if (!d) { n.append(el('span', 'ph', '?')); return n; }
+    const img = el('img', 'art'); img.src = `/assets/skill/${d.icon}.png${artBust}`; img.alt = '';
+    img.onerror = () => { img.remove(); n.prepend(el('span', 'ph', d.name_cn + '\n(art after save)')); };
+    n.append(img);
+    if (d.ranks && r >= 2) {  /* rank 1: no stars, as on the public page */ const s = el('div', 'stars'); for (let i = 1; i <= 3; i++) { const im = el('img'); im.src = '/assets/skill/' + (i <= r ? 'star_lit.png' : 'star_unlit.png'); im.alt = ''; s.append(im); } n.append(s); }
+    if (d.tag && d.slot !== 'Ultimate') { const l = el('div', 'label'); const im = el('img'); im.src = `/assets/skill/label_${d.tag}.png`; im.alt = ''; l.append(im); n.append(l); }
+    const chName = Object.keys(CH).find((m) => cidOf(m) === c);
+    const text = `${chName ? CH[chName].name : c} · ${slotName(d)}${d.tag && d.slot !== 'Ultimate' ? ' (' + (TAGS[d.tag] || '') + ')' : ''} · ${d.name_cn}`;
+    n.addEventListener('mouseenter', () => showTip(n, text + (n.closest('.track') && d.ranks ? ' · Rank ' + r + '\nClick: change rank' : '')));
+    n.addEventListener('mouseleave', () => tip.classList.remove('show'));
+    return n;
+  }
+
+  // ---------- drag and drop ----------
+  // drag = {kind: 'new', c, k} from the palette, {kind: 'card', s, t, i} from a turn, {kind: 'turn', s, t}, {kind: 'team', i}
+  let drag = null;
+  function startDrag(e, d, node) {
+    drag = d; e.dataTransfer.effectAllowed = d.kind === 'new' ? 'copy' : 'move'; e.dataTransfer.setData('text/plain', 'x');
+    document.body.classList.add('is-dragging'); tip.classList.remove('show');
+    if (node) requestAnimationFrame(() => node.classList.add('dragging'));
+  }
+  function endDrag() {
+    drag = null; document.body.classList.remove('is-dragging');
+    document.querySelectorAll('.dragging, .over, .drop-before, .drop-after, .drop-over').forEach((n) => n.classList.remove('dragging', 'over', 'drop-before', 'drop-after'));
+    document.querySelectorAll('.slot-marker').forEach((n) => n.remove());
+  }
+  document.addEventListener('dragend', endDrag);
+  // index where a card dropped at clientX lands in a track
+  // (rows can wrap: a card counts as "before" the pointer if its row is above, or it's on the pointer's row and left of it)
+  function dropIndex(track, x, y) {
+    const cards = [...track.querySelectorAll('.placed')];
+    let i = 0;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      if (y != null && r.bottom < y) i++;
+      else if ((y == null || r.top <= y) && x > r.left + r.width / 2) i++;
+    }
+    return i;
+  }
+  function showMarker(track, i) {
+    track.querySelectorAll('.slot-marker').forEach((n) => n.remove());
+    const cards = [...track.querySelectorAll('.placed')];
+    const m = el('div', 'slot-marker');
+    if (cards[i]) cards[i].parentNode.insertBefore(m, cards[i]); else if (cards.length) cards[cards.length - 1].parentNode.append(m); else track.append(m);
+  }
+
+  // ---------- render ----------
+  function renderTeams() {
+    const box = $('#teams'); box.replaceChildren();
+    // teams sorted under group headings ("4.0", "Legacy", ...); teams without a group come last
+    const order = [...new Set([...S.groups.filter(Boolean), ''])];
+    const moveTeam = (from, to, g) => {   // flat index -> flat index, into group g
+      const keep = S.teams[cur];
+      commit(() => { const [t0] = S.teams.splice(from, 1); if (to > from) to--; t0.group = g; S.teams.splice(Math.max(0, to), 0, t0); cur = S.teams.indexOf(keep); });
+    };
+    order.forEach((g, gi) => {
+      const idxs = S.teams.map((t, i) => i).filter((i) => (S.teams[i].group || '') === g);
+      if (!g && !idxs.length && S.groups.length) return;   // no empty "No Group" once there are groups
+      const head = el('div', 'ghead');
+      if (g) {
+        const inp = el('input', 'gname'); inp.type = 'text'; inp.placeholder = 'Group name'; let name = g;
+        bindText(inp, () => name, (v) => {
+          for (const t of S.teams) if ((t.group || '') === name) t.group = v;
+          const k = S.groups.indexOf(name); if (k >= 0) S.groups[k] = v; name = v;
+        });
+        inp.addEventListener('change', () => render());
+        head.append(inp);
+        const gs = S.groups.filter(Boolean); const k = gs.indexOf(g);
+        head.append(btn('icon-btn', '↑', 'Move group up', () => k > 0 && commit(() => { S.groups = gs; S.groups.splice(k - 1, 0, S.groups.splice(k, 1)[0]); })));
+        head.append(btn('icon-btn', '↓', 'Move group down', () => k < gs.length - 1 && commit(() => { S.groups = gs; S.groups.splice(k + 1, 0, S.groups.splice(k, 1)[0]); })));
+        head.append(btn('icon-btn danger', '✕', 'Delete group (its teams are kept, without a group)', () => {
+          if (idxs.length && !confirm('Delete the group "' + g + '"? Its ' + idxs.length + ' team(s) are kept, without a group.')) return;
+          commit(() => { S.groups = S.groups.filter((x) => x !== g); for (const t of S.teams) if (t.group === g) t.group = ''; });
+        }));
+      } else head.append(el('span', 'gname none', S.groups.length ? 'No Group' : ''));
+      // drop a team on a heading: it joins that group, at the end
+      head.addEventListener('dragover', (e) => { if (!drag || drag.kind !== 'team') return; e.preventDefault(); head.classList.add('drop-over'); });
+      head.addEventListener('dragleave', () => head.classList.remove('drop-over'));
+      head.addEventListener('drop', (e) => {
+        if (!drag || drag.kind !== 'team') return; e.preventDefault(); const from = drag.i; endDrag();
+        const last = idxs.length ? idxs[idxs.length - 1] + 1 : S.teams.length; moveTeam(from, last, g);
+      });
+      if (g || S.groups.length) box.append(head);
+      for (const i of idxs) {
+        const t = S.teams[i];
+        const it = el('div', 'titem'); it.setAttribute('aria-current', i === cur); it.draggable = true;
+        it.append(el('span', 'nm', teamLabel(t)));
+        it.onclick = () => { cur = i; active = null; render(); };
+        it.addEventListener('dragstart', (e) => startDrag(e, { kind: 'team', i }, it));
+        it.addEventListener('dragover', (e) => {
+          if (!drag || drag.kind !== 'team') return; e.preventDefault();
+          const r = it.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
+          it.classList.toggle('drop-after', after); it.classList.toggle('drop-before', !after);
+        });
+        it.addEventListener('dragleave', () => it.classList.remove('drop-before', 'drop-after'));
+        it.addEventListener('drop', (e) => {
+          if (!drag || drag.kind !== 'team') return; e.preventDefault();
+          const r = it.getBoundingClientRect(); const to = i + (e.clientY > r.top + r.height / 2 ? 1 : 0); const from = drag.i;
+          endDrag(); if ((to === from || to === from + 1) && (S.teams[from].group || '') === g) return;
+          moveTeam(from, to, g);
+        });
+        box.append(it);
+      }
+      box.append(btn('add-team-line', '+ Add Team', null, () => addTeam(g)));
+    });
+  }
+  function addTeam(g) {
+    commit(() => { S.teams.push({ id: '', name: '', group: g || '', members: [null, null, null, null], note: '', sections: [newSection('')] }); cur = S.teams.length - 1; active = { s: 0, t: 0 }; });
+  }
+
+  function render() {
+    renderTeams();
+    const main = $('#main'); const y = window.scrollY; main.replaceChildren();
+    const t = team();
+    if (!t) { main.append(el('div', 'no-team', 'No teams yet. Click "+ Add Team" to start one.')); return; }
+
+    const name = el('input', 'title-in'); name.type = 'text'; name.placeholder = teamLabel({ ...t, name: '' }) + '  (team name; blank uses the members)';
+    bindText(name, () => t.name, (v) => { t.name = v; renderTeams(); }); main.append(name);
+
+    const head = el('div', 'head-row'); const mem = el('div', 'members');
+    t.members.forEach((m, i) => {
+      const b = btn('mslot' + (m ? ' filled' : ''), m ? '' : '+', m ? charName(m) + ' (click to change, drag to reorder)' : 'Pick a member');
+      if (m && CH[m]) { if (CH[m].tile) { const im = el('img'); im.src = '/' + CH[m].tile; im.alt = ''; b.append(im); } if (CH[m].e) b.append(el('span', 'e-tag', 'E' + CH[m].e)); }
+      b.onclick = () => pickMember(b, i);
+      // drag a member onto another slot to change the order (the palette and the public page follow it)
+      if (m) { b.draggable = true; b.addEventListener('dragstart', (e) => startDrag(e, { kind: 'member', i }, b)); }
+      b.addEventListener('dragover', (e) => { if (!drag || drag.kind !== 'member' || drag.i === i) return; e.preventDefault(); b.classList.add('drop-over'); });
+      b.addEventListener('dragleave', () => b.classList.remove('drop-over'));
+      b.addEventListener('drop', (e) => {
+        if (!drag || drag.kind !== 'member') return; e.preventDefault();
+        const from = drag.i; endDrag(); if (from === i) return;
+        commit(() => { const [mv] = t.members.splice(from, 1); t.members.splice(i, 0, mv); });
+      });
+      mem.append(b);
+    });
+    head.append(mem);
+    const note = el('textarea', 'team-note'); note.placeholder = 'Team note (optional): investment, which ranks are assumed…';
+    bindText(note, () => t.note, (v) => { t.note = v; }); head.append(note);
+    const gsel = el('select', 'gsel'); gsel.title = 'Group (a heading on the page)';
+    for (const g of ['', ...S.groups.filter(Boolean)]) { const o = el('option', null, g || 'No Group'); o.value = g; o.selected = (t.group || '') === g; gsel.append(o); }
+    gsel.onchange = () => commit(() => { t.group = gsel.value; });
+    head.append(gsel);
+    const del = btn('btn small', 'Delete Team', 'Delete this team', () => { if (confirm('Delete "' + teamLabel(t) + '" and its rotations?')) commit(() => { S.teams.splice(cur, 1); cur = Math.max(0, cur - 1); active = null; }); });
+    head.append(del);
+    main.append(head);
+
+    main.append(renderPalette(t));
+    t.sections.forEach((s, si) => main.append(renderSection(t, s, si)));
+    main.append(btn('add-sec', '+ Add Section (e.g. "If your 37 is P1+")', null, () => commit(() => { t.sections.push(newSection()); active = { s: t.sections.length - 1, t: 0 }; })));
+    window.scrollTo(0, y);
+  }
+
+  function renderPalette(t) {
+    const p = el('div', 'palette');
+    const opts = el('div', 'opts');
+    opts.append(el('span', null, 'Click a card to add it to the highlighted turn, or drag it onto any turn. New cards start at'));
+    const rp = el('span', 'rank-pick');
+    for (const r of [1, 2, 3]) { const b = btn('', '★'.repeat(r), 'Rank ' + r, () => { newRank = r; render(); }); b.setAttribute('aria-pressed', newRank === r); rp.append(b); }
+    opts.append(rp); p.append(opts);
+    const members = t.members.filter(Boolean);
+    if (!members.length) { p.append(el('div', 'hint', 'Pick the team members first; their cards show up here.')); return p; }
+    for (const m of members) {
+      const row = el('div', 'prow'); row.append(el('div', 'who', charName(m)));
+      const cards = el('div', 'pcards'); const c = cidOf(m);
+      for (const d of CAT[c] || []) {
+        const n = cardEl(c, d.key, d.ranks ? newRank : 0); n.draggable = true;
+        n.addEventListener('dragstart', (e) => startDrag(e, { kind: 'new', c, k: d.key }));
+        n.onclick = () => {
+          if (!active || !t.sections[active.s] || !t.sections[active.s].turns[active.t]) { toast('Click a turn first (it gets a highlighted border), or drag the card onto a turn.'); return; }
+          commit(() => t.sections[active.s].turns[active.t].cards.push({ c, k: d.key, r: d.ranks ? newRank : 0 }));
+        };
+        cards.append(n);
+      }
+      if (!(CAT[c] || []).length) cards.append(el('span', 'hint', 'No cards found for this character.'));
+      row.append(cards); p.append(row);
+    }
+    return p;
+  }
+
+  function renderSection(t, s, si) {
+    const sec = el('section', 'section');
+    const h = el('div', 'sec-head');
+    const ti = el('input', 'sec-title'); ti.type = 'text'; ti.placeholder = 'Section title (optional), e.g. "If your 37 happens to be P1+"';
+    bindText(ti, () => s.title, (v) => { s.title = v; }); h.append(ti);
+    const rl = el('label', null, 'Repeat turns');
+    const num = (val, set) => { const i = el('input', 'n'); i.type = 'text'; i.inputMode = 'numeric'; i.value = val || ''; i.onchange = () => commit(() => set(parseInt(i.value, 10) || 0)); return i; };
+    const rep = s.repeat || {};
+    const fixRep = () => { if (!s.repeat) s.repeat = { from: 0, to: 0, label: 'Repeat' }; };
+    rl.append(num(rep.from, (v) => { fixRep(); s.repeat.from = v; if (!v) s.repeat = null; }), el('span', null, 'to'), num(rep.to, (v) => { fixRep(); s.repeat.to = v; if (!v) s.repeat = null; }));
+    const lab = el('input', 'rl'); lab.type = 'text'; lab.placeholder = 'Repeat'; bindText(lab, () => rep.label === 'Repeat' ? '' : rep.label, (v) => { fixRep(); s.repeat.label = v || 'Repeat'; });
+    rl.append(lab); h.append(rl);
+    h.append(btn('icon-btn', '↑', 'Move section up', () => si > 0 && commit(() => { t.sections.splice(si - 1, 0, t.sections.splice(si, 1)[0]); active = null; })));
+    h.append(btn('icon-btn', '↓', 'Move section down', () => si < t.sections.length - 1 && commit(() => { t.sections.splice(si + 1, 0, t.sections.splice(si, 1)[0]); active = null; })));
+    h.append(btn('icon-btn', '⧉', 'Duplicate section', () => commit(() => t.sections.splice(si + 1, 0, JSON.parse(JSON.stringify(s))))));
+    h.append(btn('icon-btn danger', '✕', 'Delete section', () => { if (confirm('Delete this section and its turns?')) commit(() => { t.sections.splice(si, 1); active = null; }); }));
+    sec.append(h);
+
+    s.turns.forEach((turn, ti2) => sec.append(renderTurn(t, s, si, turn, ti2)));
+    sec.append(btn('add-turn', '+ Add Turn', null, () => commit(() => { s.turns.push(newTurn()); active = { s: si, t: s.turns.length - 1 }; })));
+    return sec;
+  }
+
+  function renderTurn(t, s, si, turn, ti) {
+    const row = el('div', 'turn');
+    if (active && active.s === si && active.t === ti) row.classList.add('active');
+    if (s.repeat && ti + 1 >= s.repeat.from && ti + 1 <= s.repeat.to) row.classList.add('in-repeat');
+    row.addEventListener('mousedown', () => { if (!(active && active.s === si && active.t === ti)) { active = { s: si, t: ti }; document.querySelectorAll('.turn.active').forEach((n) => n.classList.remove('active')); row.classList.add('active'); } });
+
+    const grip = el('div', 'grip', '⋮⋮'); grip.title = 'Drag to move this turn'; grip.draggable = true;
+    grip.addEventListener('dragstart', (e) => startDrag(e, { kind: 'turn', s: si, t: ti }, row));
+    row.append(grip);
+
+    const mk = btn('mk' + (turn.marker ? ' set' : ''), turn.marker ? '' : 'Icon', 'Turn-start icon (e.g. a special skill used before the turn)');
+    if (turn.marker) { const im = el('img'); im.src = `/assets/markers/${turn.marker}.png${artBust}`; im.alt = ''; mk.append(im); }
+    mk.onclick = () => pickMarker(mk, turn);
+    row.append(mk);
+
+    const lab = el('input', 'lab'); lab.type = 'text'; lab.placeholder = 'Turn ' + (ti + 1);
+    lab.title = 'Leave blank for "Turn ' + (ti + 1) + '". Type text like "Turn 4-7 copy above" for a text-only row.';
+    bindText(lab, () => turn.label, (v) => { turn.label = v; }); row.append(lab);
+
+    const track = el('div', 'track');
+    let grp = null;
+    turn.cards.forEach((c, i) => {
+      const n = cardEl(c.c, c.k, c.r); n.draggable = true;
+      const d = cardInfo(c.c, c.k);
+      n.addEventListener('dragstart', (e) => startDrag(e, { kind: 'card', s: si, t: ti, i }, n));
+      n.onclick = (e) => { if (e.target.closest('button, .copy')) return; if (d && d.ranks) commit(() => { c.r = c.r % 3 + 1; }); };
+      n.append(btn('rm', '×', 'Remove card', () => commit(() => turn.cards.splice(i, 1))));
+      if (c.p) n.append(el('div', 'precast', 'Precast'));
+      // merge: two identical cards placed side by side combine; the link sits between this card and the one before it
+      // only two copies of the same card at the same rank can merge, and a rank 3 card can't go higher
+      const prev = turn.cards[i - 1];
+      const canMerge = prev && prev.c === c.c && prev.k === c.k && d && d.ranks && prev.r === c.r && c.r < 3;
+      if (canMerge && !c.o) n.append(btn('merge' + (c.m ? '' : ' off'), c.m ? 'MERGE' : 'Merge?', c.m ? 'Merged with the card before it (click to undo)' : 'Merge with the card before it', () => commit(() => { if (c.m) delete c.m; else { c.m = true; delete c.o; } })));
+      // or: either this card or the one before it (any two cards)
+      if (c.o && !(c.m && canMerge)) n.classList.add('or-next');
+      if (i > 0 && !(c.m && canMerge)) n.append(btn('or' + (c.o ? '' : ' off'), c.o ? 'OR' : 'Or?', c.o ? 'Either this card or the one before it (click to undo)' : 'Make this an either/or with the card before it', () => commit(() => { if (c.o) delete c.o; else { c.o = true; delete c.m; } })));
+      n.append(btn('pc', c.p ? 'Unset' : 'Precast', c.p ? 'Remove the Precast tag' : 'Tag this card as Precast', () => commit(() => { if (c.p) delete c.p; else c.p = true; })));
+      // the card this one copies (Lorentz Butterfly's ultimate, ...), shown in the bottom-right quarter
+      if (c.x) {
+        const x = cardEl(c.x.c, c.x.k, 0); x.classList.add('copy'); x.classList.remove('ult');
+        x.addEventListener('mouseenter', (e) => { e.stopPropagation(); showTip(x, 'Copies this card. Click to change or remove it.'); });
+        x.onclick = () => pickCopy(x, c); n.append(x);
+      } else if (COPY.includes(c.k)) {   // a card that copies another one: an empty slot in its corner until you pick
+        const cp = btn('cp', '+', 'Pick the card this copies (or drop a card on this corner)'); cp.onclick = () => pickCopy(cp, c); n.append(cp);
+      }
+      n.classList.add('placed');
+      // cards joined by MERGE / OR stay together: a row only wraps between groups
+      const linked = i > 0 && (c.m || c.o);
+      if (!linked || !grp) { grp = el('div', 'link'); track.append(grp); }
+      grp.append(n);
+    });
+    if (!turn.cards.length) track.append(el('span', 'empty', turn.label ? 'Text-only row' : 'Drop cards here'));
+    // a card dropped on the bottom-right quarter of a placed card becomes the card it copies
+    const copyTarget = (e) => {
+      const n = e.target.closest && e.target.closest('.track .placed'); if (!n || !track.contains(n)) return null;
+      const placed = turn.cards[[...track.querySelectorAll('.placed')].indexOf(n)]; if (!placed || !COPY.includes(placed.k)) return null;
+      const r = n.getBoundingClientRect();
+      return e.clientX > r.left + r.width / 2 && e.clientY > r.top + r.height / 2 ? n : null;
+    };
+    const clearCopyTarget = () => track.querySelectorAll('.copy-target').forEach((n) => n.classList.remove('copy-target'));
+    track.addEventListener('dragover', (e) => {
+      if (!drag || (drag.kind !== 'new' && drag.kind !== 'card')) return;
+      e.preventDefault(); track.classList.add('over'); clearCopyTarget();
+      const ct = copyTarget(e);
+      if (ct) { ct.classList.add('copy-target'); track.querySelectorAll('.slot-marker').forEach((n) => n.remove()); }
+      else showMarker(track, dropIndex(track, e.clientX, e.clientY));
+    });
+    track.addEventListener('dragleave', (e) => { if (!track.contains(e.relatedTarget)) { track.classList.remove('over'); track.querySelectorAll('.slot-marker').forEach((n) => n.remove()); } });
+    track.addEventListener('drop', (e) => {
+      if (!drag || (drag.kind !== 'new' && drag.kind !== 'card')) return; e.preventDefault();
+      track.querySelectorAll('.slot-marker').forEach((n) => n.remove());
+      const ct = copyTarget(e); clearCopyTarget();
+      let at = dropIndex(track, e.clientX, e.clientY); const d = drag; endDrag();
+      if (ct) {
+        const target = turn.cards[[...track.querySelectorAll('.placed')].indexOf(ct)];
+        const src = d.kind === 'new' ? { c: d.c, k: d.k } : t.sections[d.s].turns[d.t].cards[d.i];
+        const info = cardInfo(src.c, src.k);
+        if (target && src !== target) commit(() => { target.x = { c: src.c, k: src.k, r: info && info.ranks ? (d.kind === 'new' ? newRank : src.r) : 0 }; });
+        return;
+      }
+      commit(() => {
+        let card;
+        if (d.kind === 'new') { const info = cardInfo(d.c, d.k); card = { c: d.c, k: d.k, r: info && info.ranks ? newRank : 0 }; }
+        else {
+          const src = t.sections[d.s].turns[d.t].cards; card = src.splice(d.i, 1)[0];
+          if (d.s === si && d.t === ti && d.i < at) at--;
+          if (e.ctrlKey || e.altKey) src.splice(d.i, 0, { ...card });   // Ctrl/Alt-drag copies
+        }
+        turn.cards.splice(at, 0, card); active = { s: si, t: ti };
+      });
+    });
+    row.append(track);
+
+    const note = el('textarea', 'note'); note.placeholder = 'Note';
+    bindText(note, () => turn.note, (v) => { turn.note = v; }); row.append(note);
+
+    const b = el('div', 'tbtns');
+    b.append(btn('icon-btn', '+', 'Insert a turn below', () => commit(() => { s.turns.splice(ti + 1, 0, newTurn()); active = { s: si, t: ti + 1 }; })));
+    b.append(btn('icon-btn', '⧉', 'Duplicate this turn', () => commit(() => { s.turns.splice(ti + 1, 0, JSON.parse(JSON.stringify(turn))); active = { s: si, t: ti + 1 }; })));
+    b.append(btn('icon-btn danger', '✕', 'Delete this turn', () => commit(() => { s.turns.splice(ti, 1); active = null; })));
+    row.append(b);
+
+    // turns can be dragged to reorder, also into another section
+    row.addEventListener('dragover', (e) => {
+      if (!drag || drag.kind !== 'turn') return; e.preventDefault();
+      const r = row.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
+      row.classList.toggle('drop-after', after); row.classList.toggle('drop-before', !after);
+    });
+    row.addEventListener('dragleave', (e) => { if (!row.contains(e.relatedTarget)) row.classList.remove('drop-before', 'drop-after'); });
+    row.addEventListener('drop', (e) => {
+      if (!drag || drag.kind !== 'turn') return; e.preventDefault();
+      const r = row.getBoundingClientRect(); let to = ti + (e.clientY > r.top + r.height / 2 ? 1 : 0); const d = drag; endDrag();
+      if (d.s === si && (to === d.t || to === d.t + 1)) return;
+      commit(() => {
+        const [moved] = t.sections[d.s].turns.splice(d.t, 1);
+        if (d.s === si && d.t < to) to--;
+        s.turns.splice(to, 0, moved); active = { s: si, t: to };
+      });
+    });
+    return row;
+  }
+
+  // ---------- pop-up pickers ----------
+  let popEl = null;
+  function closePop() { if (popEl) { popEl.remove(); popEl = null; } }
+  document.addEventListener('mousedown', (e) => { if (popEl && !popEl.contains(e.target)) closePop(); });
+  function openPop(anchor, build) {
+    closePop(); popEl = el('div', 'pop'); build(popEl); document.body.append(popEl);
+    const r = anchor.getBoundingClientRect();
+    popEl.style.left = Math.min(innerWidth - popEl.offsetWidth - 8, r.left) + 'px';
+    popEl.style.top = (r.bottom + popEl.offsetHeight + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - popEl.offsetHeight - 6)) + 'px';
+  }
+  function pickMember(anchor, i) {
+    const t = team();
+    openPop(anchor, (p) => {
+      const q = el('input'); q.type = 'search'; q.placeholder = 'Search (EN / 中文)'; p.append(q);
+      const g = el('div', 'grid'); p.append(g);
+      const foot = el('div', 'foot'); const av = btn('chip', 'All Versions', 'Also show base forms and older euphorias'); av.setAttribute('aria-pressed', allVersions);
+      av.onclick = () => { allVersions = !allVersions; av.setAttribute('aria-pressed', allVersions); fill(); }; foot.append(av);
+      if (t.members[i]) foot.append(btn('btn small', 'Clear Slot', null, () => { closePop(); commit(() => { t.members[i] = null; }); }));
+      p.append(foot);
+      // 6★ characters first, then the rest; each newest patch first (same order as the other editors), base form before its euphorias
+      const six = (k) => (CH[k].stars >= 6 ? 0 : 1);
+      // only characters with skill cards (leaves out entries like Impromptu Incantation)
+      const keys = Object.keys(CH).filter((k) => (CAT[cidOf(k)] || []).length || t.members.includes(k)).sort((a, b) => six(a) - six(b) || (CH[b].order ?? -1) - (CH[a].order ?? -1) || parseInt(b, 10) - parseInt(a, 10) || (CH[a].e || 0) - (CH[b].e || 0));
+      // each character shows at their latest euphoria; "All Versions" also shows the base form and older euphorias
+      const latest = {}; for (const k of keys) latest[cidOf(k)] = Math.max(latest[cidOf(k)] ?? 0, CH[k].e || 0);
+      const fill = () => {
+        g.replaceChildren(); const s = q.value.trim().toLowerCase();
+        for (const k of keys) {
+          const c = CH[k]; if (!c.released && !t.members.includes(k)) continue;
+          if (!allVersions && (c.e || 0) !== latest[cidOf(k)]) continue;
+          if (s && !(c.name.toLowerCase().includes(s) || (c.name_cn || '').includes(s))) continue;
+          const o = btn('opt', '', c.name + (c.e ? ' E' + c.e : ''));
+          if (c.tile) { const im = el('img'); im.src = '/' + c.tile; im.alt = ''; im.loading = 'lazy'; o.append(im); } else o.append(el('span', 'ph', c.name));
+          if (c.e) o.append(el('span', 'e-tag', 'E' + c.e));
+          o.onclick = () => { closePop(); commit(() => { t.members[i] = k; }); };
+          g.append(o);
+        }
+      };
+      q.addEventListener('input', fill); fill(); setTimeout(() => q.focus(), 0);
+    });
+  }
+  // which card a placed card copies: any card of the team
+  function pickCopy(anchor, card) {
+    const t = team();
+    openPop(anchor, (p) => {
+      p.append(el('div', 'foot', 'Pick the card this one copies:'));
+      const g = el('div', 'grid'); p.append(g);
+      for (const m of t.members.filter(Boolean)) {
+        const c = cidOf(m);
+        for (const d of CAT[c] || []) {
+          const o = cardEl(c, d.key, 0); o.style.cursor = 'pointer';
+          o.onclick = () => { closePop(); tip.classList.remove('show'); commit(() => { card.x = { c, k: d.key, r: d.ranks ? newRank : 0 }; }); };
+          g.append(o);
+        }
+      }
+      const foot = el('div', 'foot'); foot.append(el('span', null, 'You can also drop a card on the corner.'));
+      if (card.x) foot.append(btn('btn small', 'Remove', null, () => { closePop(); tip.classList.remove('show'); commit(() => { delete card.x; }); }));
+      p.append(foot);
+    });
+  }
+  function pickMarker(anchor, turn) {
+    openPop(anchor, (p) => {
+      const g = el('div', 'grid'); p.append(g);
+      for (const m of MARKERS) {
+        const o = btn('opt mkopt', '', m.label); const im = el('img'); im.src = `/assets/markers/${m.id}.png${artBust}`; im.alt = ''; o.append(im);
+        o.onclick = () => { closePop(); commit(() => { turn.marker = m.id; }); };
+        g.append(o);
+      }
+      const foot = el('div', 'foot'); foot.append(el('span', null, 'Add more icons as PNG files in art/markers/.'));
+      if (turn.marker) foot.append(btn('btn small', 'No Icon', null, () => { closePop(); commit(() => { turn.marker = ''; }); }));
+      p.append(foot);
+    });
+  }
+
+  // ---------- save / load ----------
+  let toastTimer;
+  function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
+  let saveTimer = null, saving = false, again = false, retryDelay = 2000;
+  const body = () => JSON.stringify({ data: S, version: VERSION });
+  async function save() {
+    clearTimeout(saveTimer);
+    if (saving) { again = true; return; }
+    saving = true; again = false;
+    const sent = snap();
+    setStatus('Saving…', 'dirty');
+    try {
+      const r = await fetch('/api/rotations/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: body() });
+      const res = await r.json();
+      if (r.status === 409) { const err = new Error(res.error); err.permanent = true; throw err; }
+      if (r.status === 403) { const err = new Error('this tab is out of date; reload the page'); err.permanent = true; throw err; }
+      if (!r.ok || res.error) { const err = new Error(res.error || r.statusText); err.permanent = r.status === 400; throw err; }
+      retryDelay = 2000; if (res.version) VERSION = res.version; $('#savefail').hidden = true;
+      if (res.restart_needed) $('#restart').hidden = false;
+      if (snap() === sent) { dirty = false; setStatus(res.ok ? 'All changes saved' : 'Saved, but the page build failed', res.ok ? '' : 'err'); }
+      if (!res.ok) toast(res.build_log, 8000);
+      // the build fetches art for new members; show it
+      if (/card art:/.test(res.build_log || '')) { artBust = '?' + Date.now(); render(); }
+    } catch (e) {
+      if (e.permanent) { setStatus('NOT SAVED', 'err'); const b = $('#savefail'); b.textContent = 'Your changes are not being saved: ' + e.message; b.hidden = false; }
+      else { setStatus('Not saved yet, retrying… (is the editor window still running?)', 'err'); saveTimer = setTimeout(save, retryDelay); retryDelay = Math.min(retryDelay * 2, 30000); }
+    } finally {
+      saving = false;
+      if (again) save();
+    }
+  }
+  async function load() {
+    const r = await fetch('/api/rotations/state', { headers: { 'X-Editor-Token': TOKEN } });
+    const data = await r.json();
+    if (!r.ok) { setStatus(data.error || 'Could not load', 'err'); return; }
+    VERSION = data.version; CH = data.chars; CAT = data.catalog || {}; MARKERS = data.markers || []; TAGS = data.tags || {}; COPY = data.copy_cards || [];
+    $('#restart').hidden = !data.restart_needed;
+    S = data.data || {}; S.teams = S.teams || []; S.groups = S.groups || []; S.title = S.title || 'Team Rotations';
+    // a member saved without a euphoria, for a character that only has euphoria picks, becomes the latest euphoria
+    const fixKey = (k) => { if (!k || CH[k]) return k; const c = cidOf(k); const alts = Object.keys(CH).filter((x) => cidOf(x) === c).sort(); return alts.length ? alts[alts.length - 1] : k; };
+    for (const t of S.teams) { t.group = t.group || ''; t.members = (t.members || []).concat([null, null, null, null]).slice(0, 4).map(fixKey); t.sections = t.sections || []; }
+    const want = decodeURIComponent(location.hash.slice(1)); const i = S.teams.findIndex((t) => t.id === want); if (i >= 0) cur = i;
+    render(); setDirty(false); setStatus(Object.keys(CAT).length ? 'All changes saved' : 'No card data: run py scripts\\rotations.py --fetch', Object.keys(CAT).length ? '' : 'err');
+  }
+
+  // ---------- wiring ----------
+  $('#add-group').onclick = () => {
+    let n = 1; while (S.groups.includes('New Group' + (n > 1 ? ' ' + n : ''))) n++;
+    commit(() => S.groups.unshift('New Group' + (n > 1 ? ' ' + n : '')));
+    setTimeout(() => { const i = document.querySelector('.ghead input.gname'); if (i) { i.focus(); i.select(); } }, 0);
+  };
+  $('#undo').onclick = undo; $('#redo').onclick = redo;
+  document.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+    else if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); }
+    else if (e.key === 'Escape') closePop();
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (!dirty) return;
+    try { fetch('/api/rotations/save', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: body() }); } catch (err) { /* best effort */ }
+    e.preventDefault(); e.returnValue = '';
+  });
+  load().catch((e) => setStatus('Could not reach the editor server: ' + e.message, 'err'));
+})();
+</script>
+<script>
+(() => {  // light / dark toggle, remembered across pages
+  const b = document.getElementById('theme-btn'); if (!b) return;
+  const root = document.documentElement;
+  const label = () => { const dark = root.dataset.theme === 'dark'; b.textContent = dark ? '☀ Light Mode' : '☾ Dark Mode'; b.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme'; };
+  b.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('r1999-theme', t); } catch (e) { /* ignore */ } label(); };
+  label();
+})();
+</script>
+</body>
+</html>
