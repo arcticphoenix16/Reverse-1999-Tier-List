@@ -551,9 +551,15 @@
     "icon": "assets/art/icon/316001.png",
     "portrait": "assets/art/portrait/316001.png"
   },
+  "3161": {
+    "icon": "assets/art/icon/316101.png"
+  },
   "3163": {
     "icon": "assets/art/icon/316301.png",
     "portrait": "assets/art/portrait/316301.png"
+  },
+  "3167": {
+    "icon": "assets/art/icon/316701.png"
   },
   "9901": {
     "icon": "assets/art/icon/manual_9901.png",

@@ -148,5 +148,15 @@
   "on_global": false,
   "sprite": "v4a1_bossrush_boss3",
   "art": "assets/boss/v4a1_bossrush_boss3_02.png"
+ },
+ {
+  "name": "Remains of the Era",
+  "name_cn": "时代遗留物",
+  "patch": "4.2",
+  "era": 2,
+  "special": false,
+  "on_global": false,
+  "sprite": "v4a2_bossrush_boss1",
+  "art": null
  }
 ]
