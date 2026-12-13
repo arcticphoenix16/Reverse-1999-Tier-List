@@ -2,13 +2,14 @@
   "title": "Team Rotations",
   "updated": "2026-12-12",
   "groups": [
-    "Current (Patch 4.0)"
+    "Current (Patch 4.0) Focused Flashback",
+    "Current (Patch 4.0) General Rotations"
   ],
   "teams": [
     {
       "id": "huntsworn-lilya",
-      "name": "Pursuit General Rotation",
-      "group": "Current (Patch 4.0)",
+      "name": "Pursuit",
+      "group": "Current (Patch 4.0) General Rotations",
       "members": [
         "3155",
         "3066e1",
@@ -164,8 +165,8 @@
     },
     {
       "id": "4-0-lg-basics",
-      "name": "Lingering Glow General Rotation",
-      "group": "Current (Patch 4.0)",
+      "name": "Lingering Glow",
+      "group": "Current (Patch 4.0) General Rotations",
       "members": [
         "3158",
         "3134e1",
@@ -257,8 +258,8 @@
     },
     {
       "id": "lingering-glow-fun-comp",
-      "name": "Lingering Glow Fun Comp",
-      "group": "Current (Patch 4.0)",
+      "name": "Lingering Glow alternative",
+      "group": "Current (Patch 4.0) General Rotations",
       "members": [
         "3134e1",
         "3041e2",
@@ -361,6 +362,199 @@
             "to": 6,
             "label": "Repeat"
           }
+        }
+      ]
+    },
+    {
+      "id": "ff1-i-used-j-for-ff2",
+      "name": "FF1: I used J for FF2",
+      "group": "Current (Patch 4.0) Focused Flashback",
+      "members": [
+        "3155",
+        "3066e1",
+        "3146",
+        "3117"
+      ],
+      "note": "P0R10",
+      "sections": [
+        {
+          "title": "Source: 射线质态@bilibili",
+          "turns": [
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3117", "k": "31170121", "r": 1},
+                {"c": "3146", "k": "31460121", "r": 1},
+                {"c": "3117", "k": "31170111", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": "Spam Kiperina's cards in the beginning to build moxie. Getting Kiperina's Ult to help out with damage. It should be much easier if you use a sustain that has better moxie cycling."
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3117", "k": "31170111", "r": 1},
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3117", "k": "31170121", "r": 1},
+                {"c": "3066", "k": "30660121", "r": 1}
+              ],
+              "note": "We are delaying Pursuit to turn 5 and after. Keep playing Kiperina cards."
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3117", "k": "31170121", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": "play free Rhiannon cards from now on"
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3117", "k": "31170131", "r": 0},
+                {"c": "3117", "k": "31170121", "r": 1},
+                {"c": "3117", "k": "31170111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3117", "k": "31170111", "r": 1},
+                {"c": "3117", "k": "move", "r": 0},
+                {"c": "3117", "k": "31170121", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550111", "r": 3}
+              ],
+              "note": "Activate Rhiannon's timestop to delay the healer. Make sure you kill the healer before the heal comes out."
+            },
+            {
+              "label": "Fake Turn 5",
+              "marker": "",
+              "cards": [
+                {"c": "3117", "k": "31170131", "r": 0},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Fight ends after second Full Pursuit",
+              "marker": "breakthrough_1",
+              "cards": [],
+              "note": ""
+            }
+          ],
+          "repeat": null
+        }
+      ]
+    },
+    {
+      "id": "ff2-lg-isolde-6t",
+      "name": "FF2: I don't want pull Drake",
+      "group": "Current (Patch 4.0) Focused Flashback",
+      "members": [
+        "3134e1",
+        "3081e1",
+        "3139",
+        "3127"
+      ],
+      "note": "Doable with P0R10. Amp psychube as necessary.\n\nPlay more Beryl cards on Turn 5 to get another ult for Turn 6",
+      "sections": [
+        {
+          "title": "",
+          "turns": [
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3139", "k": "31390121", "r": 1},
+                {"c": "3134", "k": "31340121", "r": 1},
+                {"c": "3081", "k": "30810111", "r": 1},
+                {"c": "3127", "k": "31270111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3081", "k": "30810121", "r": 1},
+                {"c": "3134", "k": "31340164", "r": 1},
+                {"c": "3139", "k": "31390131", "r": 0, "x": {"c": "3134", "k": "31340121", "r": 1}},
+                {"c": "3134", "k": "31340121", "r": 1},
+                {"c": "3139", "k": "31390111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3134", "k": "31340164", "r": 1},
+                {"c": "3139", "k": "31390121", "r": 1},
+                {"c": "3134", "k": "31340121", "r": 1, "p": true},
+                {"c": "3134", "k": "31340121", "r": 1, "p": true},
+                {"c": "3134", "k": "31340121", "r": 1, "p": true},
+                {"c": "3127", "k": "31270131", "r": 0},
+                {"c": "3139", "k": "31390111", "r": 1},
+                {"c": "3081", "k": "30810131", "r": 0},
+                {"c": "3134", "k": "31340131", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3081", "k": "30810121", "r": 1},
+                {"c": "3134", "k": "31340164", "r": 1},
+                {"c": "3139", "k": "31390131", "r": 0, "x": {"c": "3139", "k": "31390111", "r": 1}},
+                {"c": "3139", "k": "31390111", "r": 1},
+                {"c": "3134", "k": "31340111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3134", "k": "31340164", "r": 1},
+                {"c": "3127", "k": "31270131", "r": 0},
+                {"c": "3134", "k": "31340131", "r": 0},
+                {"c": "3134", "k": "31340111", "r": 1},
+                {"c": "3139", "k": "31390111", "r": 1, "p": true},
+                {"c": "3139", "k": "31390111", "r": 1, "p": true},
+                {"c": "3139", "k": "31390111", "r": 1, "p": true},
+                {"c": "3134", "k": "move", "r": 0},
+                {"c": "3134", "k": "31340121", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3081", "k": "30810121", "r": 1},
+                {"c": "3134", "k": "31340164", "r": 1},
+                {"c": "3081", "k": "30810131", "r": 0},
+                {"c": "3134", "k": "31340111", "r": 1},
+                {"c": "3134", "k": "31340131", "r": 0}
+              ],
+              "note": ""
+            }
+          ],
+          "repeat": null
         }
       ]
     }

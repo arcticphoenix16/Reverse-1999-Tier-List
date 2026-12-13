@@ -131,6 +131,10 @@
   .track .rcard:hover > .merge.off, .track .rcard:hover > .or.off { display: block; }
   .rcard .or:hover { border-color: var(--accent); color: var(--accent); }
   .rcard .merge:hover { border-color: var(--accent); color: var(--accent); }
+  /* "Move <character> card": the character's portrait on a dark card, MOVE across the bottom */
+  .rcard.move { width: 46px; height: 64px; background: linear-gradient(#2b2f36, #14161a); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #8a94a6; }
+  .rcard.move > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #8a94a6; }
+  .rcard.move .mv { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; color: #e8ecf2; font: 900 7px/1.15 Inter, system-ui, sans-serif; letter-spacing: .12em; text-indent: .12em; }
   .rcard.dragging { opacity: .3; }
   /* a card this card copies (e.g. Lorentz Butterfly's ultimate): bottom-right quarter */
   .rcard.ult > img.art { object-position: center top; }   /* trimmed at the bottom, not the top */
@@ -267,7 +271,7 @@
   const cardInfo = (c, k) => (CAT[c] || []).find((x) => x.key === k);
   const charName = (key) => key && CH[key] ? CH[key].name + (CH[key].e ? ' E' + CH[key].e : '') : '';
   const teamLabel = (t) => t.name || t.members.filter(Boolean).map((m) => CH[m] ? CH[m].name : '?').join(' / ') || 'New Team';
-  const slotName = (d) => d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
+  const slotName = (d) => d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : d.slot === 'Move' ? 'Move Card' : 'Skill ' + d.slot.slice(1);
   const newTurn = () => ({ label: '', marker: '', cards: [], note: '' });
   const newSection = (title) => ({ title: title || '', repeat: null, turns: [newTurn()] });   // starts with one turn; "+ Add Turn" adds more
 
@@ -281,12 +285,21 @@
   function cardEl(c, k, r) {
     const d = cardInfo(c, k); const n = el('div', 'rcard' + (d && d.slot === 'Ultimate' ? ' ult' : ''));
     if (!d) { n.append(el('span', 'ph', '?')); return n; }
+    const chName = Object.keys(CH).find((m) => cidOf(m) === c);
+    if (d.move) {   // "Move <character> card": the character's portrait, MOVE across the bottom
+      n.classList.add('move');
+      const face = chName && CH[chName].tile; if (face) { const im = el('img', 'art'); im.src = '/' + face; im.alt = ''; n.append(im); }
+      const mv = el('div', 'mv'); mv.append('MOVE', el('br'), 'CARD'); n.append(mv);
+      const who = chName ? CH[chName].name : c;
+      n.addEventListener('mouseenter', () => showTip(n, 'Move a ' + who + ' card'));
+      n.addEventListener('mouseleave', () => tip.classList.remove('show'));
+      return n;
+    }
     const img = el('img', 'art'); img.src = `/assets/skill/${d.icon}.png${artBust}`; img.alt = '';
     img.onerror = () => { img.remove(); n.prepend(el('span', 'ph', d.name_cn + '\n(art after save)')); };
     n.append(img);
     if (d.ranks && r >= 2) {  /* rank 1: no stars, as on the public page */ const s = el('div', 'stars'); for (let i = 1; i <= 3; i++) { const im = el('img'); im.src = '/assets/skill/' + (i <= r ? 'star_lit.png' : 'star_unlit.png'); im.alt = ''; s.append(im); } n.append(s); }
     if (d.tag && d.slot !== 'Ultimate') { const l = el('div', 'label'); const im = el('img'); im.src = `/assets/skill/label_${d.tag}.png`; im.alt = ''; l.append(im); n.append(l); }
-    const chName = Object.keys(CH).find((m) => cidOf(m) === c);
     const text = `${chName ? CH[chName].name : c} · ${slotName(d)}${d.tag && d.slot !== 'Ultimate' ? ' (' + (TAGS[d.tag] || '') + ')' : ''} · ${d.name_cn}`;
     n.addEventListener('mouseenter', () => showTip(n, text + (n.closest('.track') && d.ranks ? ' · Rank ' + r + '\nClick: change rank' : '')));
     n.addEventListener('mouseleave', () => tip.classList.remove('show'));
@@ -307,6 +320,9 @@
     document.querySelectorAll('.slot-marker').forEach((n) => n.remove());
   }
   document.addEventListener('dragend', endDrag);
+  // a drag can end without a 'dragend' reaching the page (e.g. its source card was re-drawn mid-drag); then text boxes
+  // would stay unclickable. No mouse click or key press can happen during a real drag, so either one means it's over.
+  for (const t of ['mousedown', 'keydown']) document.addEventListener(t, () => { if (document.body.classList.contains('is-dragging')) endDrag(); }, true);
   // index where a card dropped at clientX lands in a track
   // (rows can wrap: a card counts as "before" the pointer if its row is above, or it's on the pointer's row and left of it)
   function dropIndex(track, x, y) {
@@ -654,6 +670,7 @@
       for (const m of t.members.filter(Boolean)) {
         const c = cidOf(m);
         for (const d of CAT[c] || []) {
+          if (d.move) continue;
           const o = cardEl(c, d.key, 0); o.style.cursor = 'pointer';
           o.onclick = () => { closePop(); tip.classList.remove('show'); commit(() => { card.x = { c, k: d.key, r: d.ranks ? newRank : 0 }; }); };
           g.append(o);

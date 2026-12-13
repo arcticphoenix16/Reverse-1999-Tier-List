@@ -67,7 +67,7 @@ def build_catalog() -> dict:
     """
     paths = [CACHE_DIR / "cn" / f for f in SKILL_FILES] + [CACHE_DIR / "cn" / "character.json"]
     if not all(p.exists() for p in paths):
-        return load_json(CARDS_JSON, {}) or {}
+        return load_catalog()
     skills = {r["id"]: r for r in load_json(paths[0], [])}
     effects = {r["id"]: r for r in load_json(paths[1], [])}
     raw = {c["id"]: c for c in load_json(paths[2], [])}
@@ -114,11 +114,23 @@ def build_catalog() -> dict:
         cards += list(extras.values())
         out[str(cid)] = cards
     CARDS_JSON.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return out
+    return with_moves(out)
 
 
 def load_catalog() -> dict:
-    return load_json(CARDS_JSON, {}) or {}
+    return with_moves(load_json(CARDS_JSON, {}) or {})
+
+
+# Moving a card in battle (any character's) costs an action, like playing one. Every character gets a "Move" card
+# for that: it isn't in the game data, so it's added here (key "move", drawn with the character's portrait).
+MOVE_KEY = "move"
+
+
+def with_moves(catalog: dict) -> dict:
+    for cards in catalog.values():
+        if cards and not any(c["key"] == MOVE_KEY for c in cards):
+            cards.append({"key": MOVE_KEY, "slot": "Move", "name_cn": "移动卡牌", "tag": 0, "ranks": False, "icon": None, "move": True})
+    return catalog
 
 
 # --- art ---------------------------------------------------------------------
@@ -290,7 +302,7 @@ def build(fetch: bool = False) -> int:
     member_ids = {split_key(m)[0] for t in data["teams"] for m in t["members"] if m}
     used = {c2["c"] for t in data["teams"] for s in t["sections"] for turn in s["turns"] for c in turn["cards"]
             for c2 in [c] + ([c["x"]] if c.get("x") else [])}
-    icons = [c["icon"] for cid in {str(i) for i in member_ids} | used for c in catalog.get(cid, [])]
+    icons = [c["icon"] for cid in {str(i) for i in member_ids} | used for c in catalog.get(cid, []) if c["icon"]]
     missing = ensure_card_art(icons)
     copy_ui_assets()
 
@@ -320,6 +332,11 @@ def build(fetch: bool = False) -> int:
                         continue
                     cd = next(x for x in catalog[c["c"]] if x["key"] == c["k"])
                     ch = by_id.get(int(c["c"]), {})
+                    if cd.get("move"):   # "Move <character> card": the character's portrait instead of card art
+                        face = manifest.get(str(c["c"]), {}).get(tile_kind)
+                        cards[k] = {"art": up + face if face else "", "tag": 0, "ult": False, "ranks": False, "slot": "Move", "move": True,
+                                    "char": ch.get("name", c["c"]), "cn_only": ch.get("cn_only", False) and ahead_of_global(ch.get("patch"), gp)}
+                        continue
                     cards[k] = {"art": f"{up}assets/skill/{cd['icon']}.png", "tag": cd["tag"], "ult": cd["slot"] == "Ultimate",
                                 "ranks": cd["ranks"], "slot": cd["slot"], "char": ch.get("name", c["c"]),
                                 "cn_only": ch.get("cn_only", False) and ahead_of_global(ch.get("patch"), gp)}

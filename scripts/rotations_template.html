@@ -124,6 +124,10 @@
   @media (max-width: 760px) { .rcard.or-next { margin-left: 20px; } .rcard.or-next > .or { left: -12px; }
     .rcard .or { width: 26px; height: 26px; font-size: 10px; line-height: 22px; left: -2px; }
     .rcard .merge { width: 84px; font-size: 12px; left: -2px; } }
+  /* "Move <character> card": the character's portrait on a dark card, MOVE across the bottom */
+  .rcard.move { width: 66px; height: 92px; background: linear-gradient(#2b2f36, #14161a); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #8a94a6; }
+  .rcard.move > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #8a94a6; }
+  .rcard.move .mv { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; color: #e8ecf2; font: 900 10px/1.15 Inter, system-ui, sans-serif; letter-spacing: .12em; text-indent: .12em; }
   .rcard.ult { height: 105px; border-radius: 33px 33px 4px 4px; box-shadow: 0 0 0 2px #c9a65c, 0 0 0 3px #0008; }
   .rcard.ult > img.art { object-position: center top; }   /* trimmed at the bottom, not the top */
   .rcard .rcard.copy { position: absolute; right: 2px; bottom: 2px; width: 50%; height: auto; aspect-ratio: 66 / 92; border-radius: 3px; box-shadow: 0 0 0 1.5px #f3e7c9, 0 2px 6px #000c; }
@@ -137,6 +141,7 @@
     .turns .cards { flex-wrap: wrap; }
     .turns .note { padding-left: 8px; }
     .rcard { width: 44px; height: 61px; }
+    .rcard.move { width: 44px; height: 61px; } .rcard.move .mv { font-size: 7px; }
     .rcard.ult { height: 70px; border-radius: 22px 22px 4px 4px; }
     .rcard .stars { top: -10px; }
     .rcard .stars img { width: 18px; height: 18px; margin: 0 -1.5px; }
@@ -234,6 +239,7 @@
     const d = D.cards[c.c + '/' + c.k]; const n = el('div', 'rcard' + (mini ? ' copy' : d && d.ult ? ' ult' : ''));
     if (!d) return n;
     const art = el('img', 'art'); art.src = d.art; art.alt = ''; art.loading = 'lazy'; n.append(art);
+    if (d.move) { n.classList.add('move'); const mv = el('div', 'mv'); mv.append('MOVE', el('br'), 'CARD'); n.append(mv); }
     if (!mini && d.ranks && c.r >= 2) {  // rank 1 is the default: no stars, less clutter
       const s = el('div', 'stars');
       for (let i = 1; i <= 3; i++) { const im = el('img'); im.src = D.label_dir + (i <= c.r ? 'star_lit.png' : 'star_unlit.png'); im.alt = ''; s.append(im); }
@@ -245,7 +251,7 @@
     if (!mini && d.tag && !d.ult) { const l = el('div', 'label'); const im = el('img'); im.src = D.label_dir + 'label_' + d.tag + '.png'; im.alt = ''; l.append(im); n.append(l); }
     if (d.cn_only) n.classList.add('cn');
     const slot = d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
-    const say = () => masked(d) ? 'CN-Only Character' : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
+    const say = () => masked(d) ? 'CN-Only Character' : d.move ? 'Move a ' + d.char + ' card' + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
     if (mini) { n.say = say; return n; }
     let x = null;
     if (c.x) { x = card(c.x, true); n.append(x); }   // the card this one copies, in its bottom-right quarter

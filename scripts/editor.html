@@ -302,6 +302,9 @@
     document.querySelectorAll('.drop-over, .drop-before, .drop-after, .dragging').forEach((n) => n.classList.remove('drop-over', 'drop-before', 'drop-after', 'dragging'));
   }
   document.addEventListener('dragend', dragFinish);
+  // a drag can end without a 'dragend' reaching the page (e.g. its source card was re-drawn mid-drag); then text boxes
+  // would stay unclickable. No mouse click or key press can happen during a real drag, so either one means it's over.
+  for (const t of ['mousedown', 'keydown']) document.addEventListener(t, () => { if (document.body.classList.contains('is-dragging')) dragFinish(); }, true);
   function showDock() {
     const dock = $('#dock'); dock.replaceChildren(el('span', null, 'Drop into tier'));
     S.tiers.forEach((tier, i) => {

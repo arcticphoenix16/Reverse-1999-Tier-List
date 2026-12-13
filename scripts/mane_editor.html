@@ -304,6 +304,9 @@
   function dragStart(e, d) { drag = d; e.dataTransfer.effectAllowed = 'copyMove'; e.dataTransfer.setData('text/plain', String(d.id)); document.body.classList.add('is-dragging'); }
   function dragEnd() { drag = null; document.body.classList.remove('is-dragging'); document.querySelectorAll('.drop-over').forEach((n) => n.classList.remove('drop-over')); }
   document.addEventListener('dragend', dragEnd);
+  // a drag can end without a 'dragend' reaching the page (e.g. its source card was re-drawn mid-drag); then text boxes
+  // would stay unclickable. No mouse click or key press can happen during a real drag, so either one means it's over.
+  for (const t of ['mousedown', 'keydown']) document.addEventListener(t, () => { if (document.body.classList.contains('is-dragging')) dragEnd(); }, true);
 
   // ---------- rendering ----------
   function render() {
