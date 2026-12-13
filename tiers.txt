@@ -16,17 +16,18 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 title: Reverse: 1999 P0 Tier List
-patch: 4.1
+patch: 4.2
 global_patch: 4.0
 blackout_cn: yes
-updated: 2026-12-08
+updated: 2026-12-12
 
 [S | #e8573f | The Top Dogs]
 The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E2, Perchta | Can't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
-BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
 Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Narcissus / J E1 | This team actually has the highest theoretical DPT.\n\nHowever, multiple euphorias are expensive. The playstyle (no auto) can also be a turn-off for a lot of people.
-Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | The Twins automatically deal AoE damage, which makes the team very strong.\n\nSurprising BP is still shilling for this team.
+Return To Glory: Nautika E1, Aisling, Semmelweis E1, Rubuska E1 | The new support and Rubuska's euphoria brought Nautika back to the top.\n\nNautika able to do a ton of damage in "one" hit, makes the team performs extremely well in Mane.
+BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
 The Highest Earning Employee: Beryl E1, Drake / Isolde E1, Lorentz Butterfly, Marsha / J E1 | $$$ BP has to treat this team well $$$\n\nBut note that the Isolde variant isn't being shilled for anymore.
+Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | The Twins automatically deal AoE damage, which makes the team very strong.\n\nSurprisingly BP is still shilling for this team.
 
 [S- | #ec8a3a | Could Be With The Previous Tier On A Good Day]
 The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nAnd BP seems to have a Mineral shill streak recently.
@@ -52,6 +53,5 @@ FF = Screw You: Corvus, Ulrich E1, Rhiannon / Charon, Enigma | FF is basically a
 Hello? Where Are My Numbers?: Cornerstone, Flutterpage, Lopera E1, J E1 | The weakest P0 since a long time.
 
 [C | #6f7fc9 | Should Be Getting Upgraded Soon, Maybe]
-What Happened To Us?: Nautika E1, Semmelweis E1, Rhiannon / Sentinel, Rubuska / Fatutu | Waiting for 4.2
 Could REALLY Use A Euphoria Right Now: Barcarola, Aleph / 37 E1, Rhiannon, Kiperina | Waiting for 4.3
 I Guess...: Anjo Nala E1, -, -, J E1 | Variations of Anjo and J are doing alright. But unlike the previous two, they are probably not getting upgrades
