@@ -27,6 +27,7 @@ from common import (
 
 MANE_TXT = ROOT / "mane.txt"
 BOSSES_JSON = DATA_DIR / "mane_bosses.json"
+ROTATIONS_JSON = DATA_DIR / "mane_rotations.json"   # which 3 bosses each patch's rotation has
 BOSS_ART_DIR = SITE_DIR / "assets" / "boss"
 TEMPLATE = ROOT / "scripts" / "mane_template.html"
 OUT_HTML = SITE_DIR / "mane" / "index.html"
@@ -49,6 +50,32 @@ def rotation_patch(activity_id) -> tuple:
     """Rotation ids start with the patch: 13230 -> 3.2, 14110 -> 4.1, 138520 -> 3.8."""
     s = str(activity_id)
     return int(s[1]), int(s[2])
+
+
+def boss_rotations(table: list) -> list:
+    """[{patch, activity, special, bosses: [names in stage order]}] for every regular rotation (era 1+), oldest first.
+
+    One activity id = one rotation of 3 bosses; its first two digits after the leading 1 are the patch.
+    Event reruns (isActivity) are left out; a patch's special rotation (boss sprite "sp...") is marked special.
+    """
+    rots = {}
+    for r in sorted(table, key=lambda r: (rotation_patch(r["activityId"]), r["activityId"], r["stage"])):
+        name = (r.get("name_en") or "").strip()
+        if r.get("isActivity") or not name or int(r.get("version") or 0) < MIN_ERA:
+            continue
+        p = rotation_patch(r["activityId"])
+        rot = rots.setdefault(r["activityId"], {"patch": f"{p[0]}.{p[1]}", "activity": r["activityId"], "special": False, "bosses": []})
+        rot["bosses"].append(name)
+        if r.get("stage") == 1 and (r.get("bossRushMainItemBossSprite") or "").startswith("sp"):
+            rot["special"] = True
+    return list(rots.values())
+
+
+def load_rotations() -> list:
+    rots = load_json(ROTATIONS_JSON, None)
+    if rots is None:   # not fetched yet: use the cached stage table
+        rots = boss_rotations(load_json(CACHE_DIR / "cn" / STAGE_FILE, []) or [])
+    return rots
 
 
 def fetch_bosses(offline: bool = False) -> list:
@@ -93,6 +120,7 @@ def fetch_bosses(offline: bool = False) -> list:
         if dest.exists():
             b["art"] = dest.relative_to(SITE_DIR).as_posix()
     out = list(bosses.values())
+    ROTATIONS_JSON.write_text(json.dumps(boss_rotations(tables["cn"]), ensure_ascii=False, indent=1), encoding="utf-8")
     BOSSES_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"Mane's Bulletin: {len(out)} bosses in eras {sorted({b['era'] for b in out})}"
         + (f"; not on Global yet: {', '.join(b['name'] for b in out if not b['on_global'])}" if any(not b['on_global'] for b in out) else ""))
@@ -137,6 +165,10 @@ def parse_mane(text: str):
             if not m:
                 raise ValueError(f"mane.txt line {lineno}: expected 'key: value' or a [Carry] header, got: {raw!r}")
             v = m.group(2).strip()
+            if m.group(1) == "boss_desc":   # boss_desc: Boss name | your description (for the patch rankings page)
+                name, _, desc = v.partition("|")
+                meta.setdefault("boss_desc", {})[name.strip()] = unescape_note(desc.strip())
+                continue
             meta[m.group(1)] = unescape_note(v) if m.group(1) in MULTILINE_META else v
             continue
         boss, sep, rest = line.partition(":")
@@ -274,12 +306,18 @@ def serialize_mane(state: dict, chars: list, header: str) -> str:
     bosses = [clean(b, ";:|") for b in state.get("bosses") or [] if clean(b, ";:|")]
     lines = [header, ""] if header else []
     meta["bosses"] = "; ".join(bosses)
+    descs = meta.pop("boss_desc", None) or {}
     for k in [k for k in META_ORDER if k in meta] + [k for k in meta if k not in META_ORDER]:
-        if not re.fullmatch(r"[a-z_]+", k):
+        if not re.fullmatch(r"[a-z_]+", k) or isinstance(meta[k], dict):
             continue
         v = escape_note(meta[k]) if k in MULTILINE_META else clean(meta[k])
         if v:
             lines.append(f"{k}: {v}")
+    # boss descriptions, in the bosses' order
+    for name in sorted(descs, key=lambda n: (bosses.index(n) if n in bosses else len(bosses), n)):
+        d, n = escape_note(descs[name]), clean(name, "|")
+        if d and n:
+            lines.append(f"boss_desc: {n} | {d}")
     rows = list(state.get("rows") or [])
     eras = sorted({int(r.get("era") or 1) for r in rows})
     ordered = []

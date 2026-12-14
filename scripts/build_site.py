@@ -222,7 +222,7 @@ def main() -> None:
             "e": e,                                               # euphoria picked (0 = character has none)
             "e_new": bool(eu and eu["new"] and ahead_of_global(eu["patch"], gp)),
             "e_patch": eu["patch"] if eu and eu["new"] and ahead_of_global(eu["patch"], gp) else None,
-            "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"],
+            "stars": c["stars"], "afflatus": c["afflatus"], "damage": c["damage"], "placeholder": bool(c.get("placeholder")),
             "tile": art.get(site_cfg["tile"]),
             "alt": art.get(site_cfg["alt"]) if site_cfg["alt"] else None,
         }

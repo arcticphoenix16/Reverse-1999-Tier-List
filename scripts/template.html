@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>/* dark by default; a saved choice wins */ document.documentElement.dataset.theme = 'dark'; try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
   /* colors: light (default) and dark; the toggle sets data-theme on <html> */
   :root {
@@ -379,7 +379,8 @@
       meta.append(c.patch ? `Released on CN in ${c.patch}; not on Global yet` : 'Not on the Global server yet');
       tip.append(el('h3', null, 'CN-only character'), meta);
     } else {
-      meta.append(el('span', null, '★'.repeat(c.stars)), el('span', null, '· ' + c.afflatus));
+      if (c.placeholder) meta.append('Any character that fits this slot');   // e.g. Any Sustain
+      else meta.append(el('span', null, '★'.repeat(c.stars)), el('span', null, '· ' + c.afflatus));
       if (c.cn_only) meta.append(el('span', null, c.patch ? `· CN ${c.patch}, not on Global yet` : '· CN only'));
       tip.append(el('h3', null, c.name));
       tip.append(meta);

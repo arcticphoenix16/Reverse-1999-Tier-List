@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* newsprint: off-white paper, black ink, black-and-white photos */
+  :root { --paper: #f4f0e6; --ink: #161514; --ink-2: #4a4741; --rule: #161514; --tint: #e9e4d6; }
+  * { box-sizing: border-box; }
+  html { background: #cfc9bb; }
+  body { margin: 0; padding: 12px 12px 24px; color: var(--ink); font: 15px/1.45 'Old Standard TT', Georgia, 'Times New Roman', serif; }
+  .paper { margin: 0 auto; background: var(--paper); padding: 26px 34px 30px; box-shadow: 0 2px 18px #0004;
+           background-image: radial-gradient(ellipse at 50% 0%, #fbf8f1 0%, transparent 70%), radial-gradient(ellipse at 50% 100%, #ebe5d6 0%, transparent 70%); }
+
+  /* masthead */
+  .ears { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .nameplate { margin: 4px 0 6px; text-align: center; font: 400 64px/1.05 'UnifrakturMaguntia', 'Old English Text MT', serif; letter-spacing: .01em; }
+  .dateline { display: flex; justify-content: space-between; gap: 10px; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule);
+              padding: 5px 2px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* about these rankings: right under the masthead */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; padding: 10px 2px 12px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+  .about h3, .foot h3 { margin: 0 0 3px; font: 700 11px/1.2 'Old Standard TT', Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .about p { margin: 0; } .about .credits { border-left: 1px solid #16151455; padding-left: 28px; }
+  .about .rights { grid-column: 1 / -1; font-style: italic; font-size: 12px; }
+  /* additional credits for this patch */
+  .foot .extra { font-size: 13.5px; color: var(--ink); } .foot .extra p { margin: 0 0 5px; }
+  .foot h3 { margin-top: 10px; } .foot .key { font-style: italic; }
+  /* lead story */
+  .lead { text-align: center; padding: 16px 0 12px; border-bottom: 1px solid var(--rule); }
+  .headline { margin: 0 0 8px; font: 900 40px/1.08 'Playfair Display', Georgia, serif; }
+  .dek { margin: 0 auto; max-width: 760px; font-style: italic; font-size: 16px; color: var(--ink-2); }
+  .dek p { margin: 0 0 6px; }
+  .dek b { font-style: normal; color: var(--ink); }
+
+  /* the three bosses, as photos with captions */
+  .bosses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 0; border-bottom: 3px double var(--rule); }
+  .bosses figure { margin: 0; }
+  .bosses img, .bosses .noart { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; border: 1px solid var(--rule); background: var(--tint); }
+  .bosses figcaption { margin-top: 5px; font: 700 14px/1.25 'Playfair Display', Georgia, serif; text-align: center; }
+  .bosses .desc { margin-top: 6px; font-size: 13.5px; line-height: 1.45; text-align: justify; hyphens: auto; }
+  .bosses .desc p { margin: 0 0 6px; }
+  .bosses figcaption em { display: block; font: italic 400 12px 'Old Standard TT', Georgia, serif; color: var(--ink-2); }
+
+  /* rankings table */
+  .ranks { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+  /* fixed columns: the three boss columns share the space evenly; the carry column fits "Huntsworn Lilya" on one line */
+  .c-rank { width: 60px; } .c-carry { width: 250px; } .c-total { width: 140px; }
+  .ranks th { font: 700 10.5px/1.25 'Old Standard TT', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; text-align: left; overflow-wrap: break-word;
+              padding: 7px 8px; border-bottom: 2px solid var(--rule); vertical-align: bottom; }
+  .ranks th.score, .ranks th.total { text-align: right; }
+  .ranks td { padding: 7px 8px; border-bottom: 1px solid #16151433; vertical-align: middle; }
+  .ranks td.rank { width: 46px; font: 900 28px/1 'Playfair Display', Georgia, serif; text-align: center; }
+  .cw { display: flex; align-items: center; } .cw .faces { flex: none; }
+  .faces { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 9px; }
+  .faces img { width: 52px; height: 52px; object-fit: cover; object-position: top; border: 1px solid var(--rule); display: block; }
+  .nm { font: 700 18px/1.2 'Playfair Display', Georgia, serif; overflow-wrap: break-word; min-width: 0; }
+  .ranks td.score { text-align: right; font-size: 20px; }
+  .ranks td.score b { font-variant-numeric: tabular-nums; }
+  /* gold, silver and bronze medals for the top 3 scores on each boss */
+  .medal { display: inline-block; width: 24px; height: 24px; border-radius: 50%; margin-right: 7px; vertical-align: 2px; text-align: center;
+           font: 700 13px/22px 'Old Standard TT', Georgia, serif; color: #2a1e05; border: 1px solid #0006; box-shadow: inset 0 1px 0 #fff8, 0 1px 1px #0003; }
+  .medal.gold { background: radial-gradient(circle at 35% 30%, #fff3b0, #e0b432 55%, #a77a10); }
+  .medal.silver { background: radial-gradient(circle at 35% 30%, #ffffff, #c7c9cc 55%, #8a8e94); }
+  .medal.bronze { background: radial-gradient(circle at 35% 30%, #ffd9b0, #c98946 55%, #8a5622); color: #2a1404; }
+  .ranks td.none { color: #16151466; }
+  .team { display: flex; justify-content: flex-end; gap: 3px; margin-top: 5px; }
+  .mate { position: relative; width: 44px; height: 44px; flex: none; border: 1px solid #16151488; background: var(--tint); }
+  .mate img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .mate i { position: absolute; right: 0; bottom: 0; font: 700 9.5px/1 Georgia, serif; font-style: normal; padding: 1px 2px; background: var(--ink); color: var(--paper); }
+  .ranks td.total { text-align: right; font: 700 25px/1.1 'Old Standard TT', Georgia, serif; font-variant-numeric: tabular-nums lining-nums; }
+  .part { display: block; font: italic 400 11px 'Old Standard TT', Georgia, serif; color: var(--ink-2); }
+  .ranks tr.first td { background: var(--tint); }
+  .ranks tr.first td.rank { font-size: 34px; }
+  sup.fn { font-size: 10px; margin-left: 2px; }
+
+  .foot { margin-top: 16px; border-top: 3px double var(--rule); padding-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+  .foot p, .foot ol { margin: 0 0 8px; break-inside: avoid; }
+  .foot ol { padding-left: 18px; }
+  .foot .rights { font-style: italic; }
+
+  @media (max-width: 720px) {
+    body { padding: 0; } .paper { padding: 16px 12px 20px; box-shadow: none; }
+    .nameplate { font-size: 40px; } .headline { font-size: 28px; }
+    .ears, .dateline { font-size: 9.5px; letter-spacing: .06em; }
+    .bosses { gap: 8px; } .bosses figcaption { font-size: 11.5px; }
+    .ranks th, .ranks td { padding: 6px 4px; } .faces img { width: 28px; height: 28px; } .nm { font-size: 13px; }
+    .ranks td.carry { white-space: normal; } .mate { width: 20px; height: 20px; } .mate i { display: none; } .ranks td.total { font-size: 15px; }
+    .medal { width: 15px; height: 15px; font-size: 9px; line-height: 13px; margin-right: 3px; }
+    .about { grid-template-columns: 1fr; } .about .credits { border-left: 0; padding-left: 0; }
+    .c-rank { width: 28px; } .c-carry { width: 92px; } .c-total { width: 62px; } .team { flex-wrap: wrap; }
+  }
+  @media print { html { background: none; } body { padding: 0; } .paper { box-shadow: none; max-width: none; } }
+</style>
+</head>
+<body>
+<article class="paper">
+__BODY__
+</article>
+</body>
+</html>

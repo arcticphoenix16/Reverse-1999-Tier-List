@@ -4,8 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mane Score Editor · R1999</title>
-<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>/* dark by default; a saved choice wins */ document.documentElement.dataset.theme = 'dark'; try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
+  /* patch rankings panel */
+  .exp-back { position: fixed; inset: 0; z-index: 30; background: #0008; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 5vh 12px; }
+  .exp-back[hidden] { display: none; }
+  .exp-box { width: min(760px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 16px 50px var(--shadow); }
+  .exp-box h2 { margin: 0 0 4px; font: 700 20px Georgia, serif; }
+  .exp-hint { margin: 0 0 12px; font-size: 13px; color: var(--ink-dim); }
+  .exp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+  .exp-row.col { flex-direction: column; align-items: stretch; gap: 4px; }
+  .exp-box input, .exp-box textarea, .exp-box select { font: inherit; font-weight: 400; font-size: 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .exp-box textarea { resize: vertical; }
+  .exp-boss { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+  .exp-boss img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .exp-boss b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .exp-desc { margin: 0 0 6px; font-size: 13px; white-space: pre-line; max-height: 7.5em; overflow: auto; } .exp-desc.none { color: var(--ink-dim); font-style: italic; }
+  .desc-box textarea { width: 100%; min-height: 160px; }
+  .exp-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   /* colors: light (default) and dark; the toggle sets data-theme on <html> */
   :root {
     color-scheme: light;
@@ -80,6 +97,9 @@
   .bcard .num { position: absolute; left: 4px; top: 4px; background: #1d1914d0; color: #fff8f0; font: 700 11px/1 Inter, system-ui, sans-serif; padding: 3px 5px; border-radius: 4px; }
   .bcard .icon-btn { position: absolute; right: 3px; top: 3px; background: #1d1914d0; color: #fff8f0; padding: 0 5px; font-size: 12px; }
   .bcard.dragging { opacity: .35; }
+  .bcard .desc-btn { display: block; width: 100%; border: 0; border-top: 1px dashed var(--line); background: none; padding: 3px 7px 4px; text-align: left; font-size: 11px; color: var(--ink-dim); cursor: pointer; }
+  .bcard .desc-btn.set { color: var(--accent); border-top-style: solid; }
+  .bcard .desc-btn:hover { color: var(--accent); background: var(--hover); }
   .bcard.drop-before::before, .bcard.drop-after::after { content: ''; position: absolute; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; background: var(--accent); z-index: 1; }
   .bcard.drop-before::before { left: 0; } .bcard.drop-after::after { right: 0; }
   .tools { display: flex; gap: 8px; margin: 0 0 10px; align-items: center; color: var(--ink-dim); font-size: 12.5px; }
@@ -168,6 +188,25 @@
   <span class="btn current" aria-current="page">Mane Score Editor</span>
   <a class="btn" href="/rotation-editor">Rotation Editor</a>
   <a class="btn" href="/mane/" target="_blank" rel="noopener">View Page ↗</a>
+  <button class="btn" id="exp-open" type="button" title="Rank every carry by its total on one patch's three bosses, on a newspaper-style page">Patch Rankings…</button>
+</div>
+<div class="exp-back" id="exp-panel" hidden>
+  <div class="exp-box" role="dialog" aria-modal="true" aria-labelledby="exp-h">
+    <h2 id="exp-h">Patch Rankings</h2>
+    <p class="exp-hint">A newspaper-style page ranking every carry by its total on one patch's three bosses. Boss descriptions are edited on the boss cards.</p>
+    <label class="exp-row">Patch <select id="exp-patch"></select></label>
+    <label class="exp-row col">Additional Credits <textarea id="exp-credits" rows="3" placeholder="Optional, for this patch: e.g. who recorded these scores or helped compile them. Shown in its own section near the top of the page."></textarea></label>
+    <div id="exp-bosses"></div>
+    <div class="exp-btns"><button class="btn" id="exp-close" type="button">Close</button><button class="btn primary" id="exp-btn" type="button">Save &amp; Open Page ↗</button></div>
+  </div>
+</div>
+<div class="exp-back" id="desc-panel" hidden>
+  <div class="exp-box desc-box" role="dialog" aria-modal="true" aria-labelledby="desc-h">
+    <h2 id="desc-h">Boss Description</h2>
+    <p class="exp-hint">Shown under the boss on every patch rankings page it appears in. A blank line starts a new paragraph.</p>
+    <textarea id="desc-text"></textarea>
+    <div class="exp-btns"><button class="btn" id="desc-cancel" type="button">Cancel</button><button class="btn primary" id="desc-ok" type="button">Done</button></div>
+  </div>
 </div>
 <div class="banner restart" id="restart" hidden>The editor was updated while it was running. Close its command window (or press Ctrl+C there), run <code>py scripts\editor.py</code> again, then refresh this page.</div>
 <div class="banner restart" id="savefail" hidden></div>
@@ -334,6 +373,10 @@
       if (b.art) { const img = el('img'); img.src = '/' + b.art; img.alt = ''; card.append(img); }
       const bt = el('div', 'bt', name); bt.append(el('small', null, [b.name_cn, b.patch].filter(Boolean).join(' · ')));
       card.append(el('span', 'num', String(i + 1)), bt);
+      // your description of the boss, shown on the patch rankings pages
+      const has = !!((S.meta.boss_desc || {})[name] || '').trim();
+      const db = btn('desc-btn' + (has ? ' set' : ''), has ? '✎ Description' : '+ Description', has ? (S.meta.boss_desc[name].slice(0, 200)) : 'Add a description (shown on the patch rankings pages)', () => editDesc(name));
+      card.append(db);
       const n = S.rows.filter((row) => row.cells[name]).length;
       card.append(btn('icon-btn danger', '✕', `Remove ${name}`, () => {
         if (n && !confirm(`Remove ${name} and its ${n} score(s)?`)) return;
@@ -567,6 +610,10 @@
     VERSION = data.version; CH = data.chars; ICONS = data.afflatus_icons; CATALOG = data.catalog || []; SIZE = data.team_size || 4;
     $('#restart').hidden = !data.restart_needed;
     S = { meta: data.meta || {}, bosses: data.bosses || [], rows: data.rows || [] };
+    PATCHES = data.patches || []; TEXTS = data.export_texts || { bosses: {}, patches: {} };
+    const ps = $('#exp-patch'); ps.replaceChildren();
+    for (const p of PATCHES) { const o = document.createElement('option'); o.value = p.patch; o.textContent = 'Patch ' + p.patch; ps.append(o); }
+    if (PATCHES.some((p) => p.patch === '4.0')) ps.value = '4.0';
     if (data.warnings && data.warnings.length) {
       $('#banner').hidden = false;
       $('#banner').textContent = 'Some entries in mane.txt were not recognized and were left out: ' + data.warnings.join('; ') + '. Saving will drop them.';
@@ -599,6 +646,59 @@
   $('#add-row').onclick = addRow; $('#add-row-top').onclick = addRow;
   $('#sort-total').onclick = () => { sortEra(era); render(); };   // sorts only the era you're looking at
   $('#undo').onclick = undo; $('#redo').onclick = redo;
+  // patch rankings: a panel for this patch's additional credits (boss descriptions are on the boss cards), then build docs/mane/patch/<patch>/ and open it
+  let PATCHES = [], TEXTS = { bosses: {}, patches: {} };
+  function fillExport() {
+    const p = PATCHES.find((x) => x.patch === $('#exp-patch').value); if (!p) return;
+    const mine = TEXTS.patches[p.patch] || {};
+    $('#exp-credits').value = mine.credits || '';
+    const box = $('#exp-bosses'); box.replaceChildren();
+    for (const b of p.bosses) {
+      const row = document.createElement('div'); row.className = 'exp-boss';
+      const cat = CATALOG.find((c) => c.name === b);
+      const img = document.createElement('img'); img.alt = ''; if (cat && cat.art) img.src = '/' + cat.art; row.append(img);
+      const right = document.createElement('div'); const nm = document.createElement('b'); nm.textContent = b; right.append(nm);
+      const d = ((S.meta.boss_desc || {})[b] || '').trim();
+      const pv = document.createElement('p'); pv.className = 'exp-desc' + (d ? '' : ' none'); pv.textContent = d || 'No description yet.';
+      const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'btn small'; eb.textContent = d ? 'Edit Description' : 'Add Description';
+      eb.onclick = () => editDesc(b, fillExport);
+      right.append(pv, eb); row.append(right); box.append(row);
+    }
+  }
+  $('#exp-patch').onchange = fillExport;
+  // boss descriptions live in mane.txt (boss_desc lines), so they autosave and undo like everything else
+  let descFor = null, descThen = null;
+  function editDesc(name, then) {
+    descFor = name; descThen = then || null;
+    $('#desc-h').textContent = name;
+    $('#desc-text').value = (S.meta.boss_desc || {})[name] || '';
+    $('#desc-panel').hidden = false; $('#desc-text').focus();
+  }
+  $('#desc-cancel').onclick = () => { $('#desc-panel').hidden = true; };
+  $('#desc-ok').onclick = () => {
+    const v = $('#desc-text').value.trim(); const name = descFor; $('#desc-panel').hidden = true;
+    if (v !== (((S.meta.boss_desc || {})[name]) || '').trim()) commit(() => { S.meta.boss_desc = { ...(S.meta.boss_desc || {}) }; if (v) S.meta.boss_desc[name] = v; else delete S.meta.boss_desc[name]; });
+    if (descThen) descThen();
+  };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#desc-panel').hidden) { e.stopImmediatePropagation(); $('#desc-panel').hidden = true; } }, true);
+  $('#exp-open').onclick = () => { fillExport(); $('#exp-panel').hidden = false; $('#exp-credits').focus(); };
+  $('#exp-close').onclick = () => { $('#exp-panel').hidden = true; };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#exp-panel').hidden) $('#exp-panel').hidden = true; });
+  $('#exp-panel').addEventListener('mousedown', (e) => { if (e.target.id === 'exp-panel') $('#exp-panel').hidden = true; });
+  $('#exp-btn').onclick = async () => {
+    const patch = $('#exp-patch').value; if (!patch) return;
+    const texts = { patches: { [patch]: { credits: $('#exp-credits').value } } };
+    const w = window.open('about:blank', '_blank');   // opened now, so the browser doesn't block it
+    try {
+      if (dirty) await save();
+      const r = await fetch('/api/mane/export', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': TOKEN }, body: JSON.stringify({ patch, texts }) });
+      const res = await r.json();
+      if (!r.ok || !res.ok) throw new Error(res.error || r.statusText);
+      if (res.texts) TEXTS = res.texts;
+      if (w) w.location = res.url; else window.open(res.url, '_blank');
+    } catch (e) { if (w) w.close(); toast('Could not export patch ' + patch + ': ' + e.message, 8000); }
+  };
+
   document.addEventListener('keydown', (e) => {
     const mod = e.ctrlKey || e.metaKey;
     const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);

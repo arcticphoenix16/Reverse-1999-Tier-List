@@ -176,6 +176,7 @@ def extra_characters(data: list, overrides: dict) -> list:
             "stars": int(x.get("stars", 6)), "afflatus": x.get("afflatus", "Special"), "damage": x.get("damage", "?"),
             "order": top + 1 + i, "default_skin": None, "skins": [], "released": True, "released_global": True,
             "cn_only": False, "patch": x.get("patch"), "patch_inferred": False, "euphorias": [], "extra": True,
+            "placeholder": bool(x.get("placeholder")),   # stands for "anyone fitting", e.g. Any Sustain
         })
     return out
 

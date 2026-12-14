@@ -26,6 +26,10 @@
     "9902": {
       "icon": "impromptu_star.png",
       "portrait": "impromptu_star.png"
+    },
+    "9903": {
+      "icon": "any_sustain.png",
+      "portrait": "any_sustain.png"
     }
   },
   "extra_characters": [
@@ -49,6 +53,18 @@
       "aliases": [
         "Star Inspiration",
         "Impromptu Incantation Star"
+      ]
+    },
+    {
+      "id": 9903,
+      "name": "Any Sustain",
+      "name_cn": "任意奶位",
+      "afflatus": "Special",
+      "stars": 6,
+      "placeholder": true,
+      "aliases": [
+        "Any Healer",
+        "Any Sustain Character"
       ]
     }
   ]

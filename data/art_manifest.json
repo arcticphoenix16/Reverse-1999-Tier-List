@@ -568,5 +568,9 @@
   "9902": {
     "icon": "assets/art/icon/manual_9902.png",
     "portrait": "assets/art/portrait/manual_9902.png"
+  },
+  "9903": {
+    "icon": "assets/art/icon/manual_9903.png",
+    "portrait": "assets/art/portrait/manual_9903.png"
   }
 }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>/* dark by default; a saved choice wins */ document.documentElement.dataset.theme = 'dark'; try { var t = localStorage.getItem('r1999-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
   /* colors: light (default) and dark; the toggle sets data-theme on <html> */
   :root {
@@ -75,6 +75,10 @@
   .face .e-tag { right: 2px; background: #6b3fa0; }
   .face .cn-tag { left: 2px; background: #b3261e; }
   body.blackout .face.cn img, body.blackout .rcard.cn > * { filter: brightness(0); }
+  /* a spoiler group: every portrait and card blacked out, its text blurred */
+  .spoil .face img, .spoil .rcard > *, .spoil .marker { filter: brightness(0); }
+  .sheet.spoil .tnote, .sheet.spoil h3, .sheet.spoil .note, .sheet.spoil .tlabel { filter: blur(6px); user-select: none; }
+  h2.group .cn-patch { display: inline-block; margin-left: 10px; vertical-align: 3px; font: 700 11px/1 Inter, system-ui, sans-serif; padding: 3px 6px; border-radius: 4px; background: #b3261e; color: #fff; }
 
   /* rotation overlay */
   .overlay { position: fixed; inset: 0; z-index: 20; background: #000a; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 4vh 12px; }
@@ -85,7 +89,9 @@
   .sheet p.tnote { color: var(--ink-dim); white-space: pre-line; margin: 10px 0 0; }
   .section { margin-top: 26px; }
   .section h3 { font: 700 17px/1.25 Inter, system-ui, sans-serif; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .turns { --bw: 78px; --mw: 88px; display: grid; grid-template-columns: var(--bw) var(--mw) 62px auto minmax(180px, 1fr); column-gap: 10px; row-gap: 22px; align-items: center; }
+  .turns { --bw: 78px; --mw: 88px; display: grid; grid-template-columns: var(--bw) var(--mw) fit-content(130px) auto minmax(180px, 1fr); column-gap: 10px; row-gap: 36px; align-items: center; }
+  /* a faint line between turns, across the whole row, halfway through the gap */
+  .turns .sep { grid-column: 1 / -1; align-self: start; height: 0; border-top: 1px solid var(--line); margin-top: -18px; pointer-events: none; }
   /* a team with no turn icons (or no repeats) drops that column, gap included */
   .turns.no-marker { --mw: 0px; margin-left: -10px; }
   .turns.no-repeat { --bw: 0px; margin-left: -10px; }
@@ -94,7 +100,8 @@
   .turns .bracket i { align-self: stretch; width: 10px; border: 2px solid var(--ink-dim); border-right: 0; border-radius: 4px 0 0 4px; margin: 8px 0; }
   .turns .marker { grid-column: 2; width: 88px; height: 88px; margin: -8px 0; object-fit: contain; }
   .turns .tb { grid-column: 3 / 6; display: grid; grid-template-columns: subgrid; align-items: center; }
-  .turns .tlabel { grid-column: 1; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  /* the turn label column grows with long labels (up to 130px), then they wrap onto more lines */
+  .turns .tlabel { grid-column: 1; min-width: 62px; font-size: 14px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
   .turns .tlabel.wide { grid-column: 1 / span 2; }
   /* cards joined by MERGE / OR stay together: a row only wraps between groups */
   .turns .cards .link { display: flex; align-items: flex-end; gap: 6px; flex-wrap: nowrap; }
@@ -125,15 +132,26 @@
     .rcard .or { width: 26px; height: 26px; font-size: 10px; line-height: 22px; left: -2px; }
     .rcard .merge { width: 84px; font-size: 12px; left: -2px; } }
   /* "Move <character> card": the character's portrait on a dark card, MOVE across the bottom */
+  /* the "AP" card: one action point, spent however the player likes */
+  .rcard.ap { background: radial-gradient(circle at 50% 38%, #4b3d22, #1a1712 70%); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #c9a65c; }
+  .rcard.ap .apx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #f3d58a; font: 900 15px/1.15 Inter, system-ui, sans-serif; letter-spacing: .06em; text-shadow: 0 1px 3px #000; }
+  .rcard.ap .apl { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; color: #e8dcc0; font: 800 8.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .1em; text-indent: .1em; }
+  .rcard.ap { width: 66px; height: 92px; }
+  /* a character's Any Action: their portrait, ANY ACTION underneath */
+  .rcard.ap.face > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #c9a65c; }
+  .rcard.ap.face .apx { top: auto; transform: none; bottom: 5%; font-size: 10px; }
+
   .rcard.move { width: 66px; height: 92px; background: linear-gradient(#2b2f36, #14161a); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #8a94a6; }
   .rcard.move > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #8a94a6; }
   .rcard.move .mv { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; color: #e8ecf2; font: 900 10px/1.15 Inter, system-ui, sans-serif; letter-spacing: .12em; text-indent: .12em; }
+  .turns .rcard.mcard { width: 56px; height: 78px; justify-self: center; } .turns .rcard.mcard.ult { height: 89px; border-radius: 28px 28px 4px 4px; }
   .rcard.ult { height: 105px; border-radius: 33px 33px 4px 4px; box-shadow: 0 0 0 2px #c9a65c, 0 0 0 3px #0008; }
   .rcard.ult > img.art { object-position: center top; }   /* trimmed at the bottom, not the top */
   .rcard .rcard.copy { position: absolute; right: 2px; bottom: 2px; width: 50%; height: auto; aspect-ratio: 66 / 92; border-radius: 3px; box-shadow: 0 0 0 1.5px #f3e7c9, 0 2px 6px #000c; }
   @media (max-width: 760px) {
     .sheet { padding: 18px 14px 24px; }
-    .turns { --bw: 44px; --mw: 40px; grid-template-columns: var(--bw) var(--mw) 1fr; column-gap: 6px; row-gap: 20px; }
+    .turns { --bw: 44px; --mw: 40px; grid-template-columns: var(--bw) var(--mw) 1fr; column-gap: 6px; row-gap: 30px; }
+    .turns .sep { margin-top: -15px; }
     .turns.no-marker, .turns.no-repeat { margin-left: -6px; } .turns.no-marker.no-repeat { margin-left: -12px; }
     .turns .bracket { font-size: 11px; gap: 4px; }
     .turns .marker { width: 40px; height: 40px; align-self: start; margin-top: 12px; }
@@ -142,6 +160,8 @@
     .turns .note { padding-left: 8px; }
     .rcard { width: 44px; height: 61px; }
     .rcard.move { width: 44px; height: 61px; } .rcard.move .mv { font-size: 7px; }
+    .rcard.ap { width: 44px; height: 61px; } .rcard.ap .apx { font-size: 10px; } .rcard.ap.face .apx { font-size: 7px; }
+    .turns .rcard.mcard { width: 40px; height: 56px; margin-top: 10px; } .turns .rcard.mcard.ult { height: 64px; border-radius: 20px 20px 4px 4px; }
     .rcard.ult { height: 70px; border-radius: 22px 22px 4px 4px; }
     .rcard .stars { top: -10px; }
     .rcard .stars img { width: 18px; height: 18px; margin: 0 -1.5px; }
@@ -185,7 +205,7 @@
 
   // ---- spoiler shield, shared with the other pages ----
   const BO_KEY = 'r1999-blackout-cn-choice';
-  const hasCN = Object.values(D.chars).some((c) => c.cn_only);
+  const hasCN = Object.values(D.chars).some((c) => c.cn_only) || (D.spoil_groups || []).length > 0;
   let blackout = false;
   const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button';
   function setBlackout(on) { blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on); }
@@ -196,7 +216,11 @@
     setBlackout(bo != null ? bo === '1' : !!D.blackout_cn);
   }
 
-  const masked = (c) => blackout && c && c.cn_only;
+  // a group marked with a CN patch Global hasn't reached is a spoiler as a whole: everything in it is blacked out
+  const spoilGroup = (g) => (D.spoil_groups || []).includes(g || '');
+  const hiddenTeam = (t) => blackout && spoilGroup(t.group);
+  let inSpoiler = false;   // drawing a team from a spoiler group
+  const masked = (c) => blackout && c && (c.cn_only || inSpoiler);
   function face(key) {
     const c = D.chars[key]; const f = el('div', 'face');
     if (!c) return f;
@@ -207,6 +231,7 @@
     return f;
   }
   const teamName = (t) => {
+    if (hiddenTeam(t)) return 'CN Spoiler Rotation';
     if (t.members.some((m) => masked(D.chars[m]))) return t.members.filter(Boolean).map((m) => masked(D.chars[m]) ? 'CN-Only Character' : D.chars[m].name).join(' / ');
     return t.name || t.members.filter(Boolean).map((m) => D.chars[m] ? D.chars[m].name : '?').join(' / ');
   };
@@ -219,15 +244,20 @@
     for (const gname of order) {
       const list = D.teams.filter((t) => (t.group || '') === gname);
       if (!list.length) continue;
-      if (gname || order.length > 1 && D.teams.some((t) => t.group)) box.append(el('h2', 'group', gname || 'Other'));
+      if (gname || order.length > 1 && D.teams.some((t) => t.group)) {
+        const h = el('h2', 'group', gname || 'Other');
+        if (spoilGroup(gname)) h.append(el('span', 'cn-patch', 'CN ' + D.group_patches[gname]));
+        box.append(h);
+      }
       const grid = el('div', 'teams'); box.append(grid);
       list.forEach((t) => {
-      const b = el('button', 'tcard'); b.type = 'button';
+      inSpoiler = hiddenTeam(t);   // portrait tooltips too
+      const b = el('button', 'tcard' + (hiddenTeam(t) ? ' spoil' : '')); b.type = 'button';
       b.append(el('h2', null, teamName(t)));
       const faces = el('div', 'faces'); t.members.forEach((m) => faces.append(face(m))); b.append(faces);
       const n = t.sections.length;
       b.append(el('div', 'meta', n === 1 ? '1 rotation' : n + ' rotations'));
-      b.onclick = () => openTeam(t);
+      b.onclick = () => openTeam(t); inSpoiler = false;
       grid.append(b);
       });
     }
@@ -239,6 +269,11 @@
     const d = D.cards[c.c + '/' + c.k]; const n = el('div', 'rcard' + (mini ? ' copy' : d && d.ult ? ' ult' : ''));
     if (!d) return n;
     const art = el('img', 'art'); art.src = d.art; art.alt = ''; art.loading = 'lazy'; n.append(art);
+    if (d.ap) {   // "Any Action": a character's shows their portrait
+      const a = el('div', 'apx'); a.append('ANY', el('br'), 'ACTION');
+      if (d.art) n.classList.add('ap', 'face'); else { n.classList.add('ap'); art.remove(); }
+      n.append(a);
+    }
     if (d.move) { n.classList.add('move'); const mv = el('div', 'mv'); mv.append('MOVE', el('br'), 'CARD'); n.append(mv); }
     if (!mini && d.ranks && c.r >= 2) {  // rank 1 is the default: no stars, less clutter
       const s = el('div', 'stars');
@@ -251,7 +286,7 @@
     if (!mini && d.tag && !d.ult) { const l = el('div', 'label'); const im = el('img'); im.src = D.label_dir + 'label_' + d.tag + '.png'; im.alt = ''; l.append(im); n.append(l); }
     if (d.cn_only) n.classList.add('cn');
     const slot = d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
-    const say = () => masked(d) ? 'CN-Only Character' : d.move ? 'Move a ' + d.char + ' card' + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
+    const say = () => masked(d) ? 'CN-Only Character' : d.ap ? (d.char && d.char !== 'Any' ? 'Any action with a ' + d.char + ' card (play, merge or move)' : 'Any action, your choice (merge, play another card or move)') + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.move ? 'Move a ' + d.char + ' card' + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
     if (mini) { n.say = say; return n; }
     let x = null;
     if (c.x) { x = card(c.x, true); n.append(x); }   // the card this one copies, in its bottom-right quarter
@@ -269,7 +304,7 @@
   let open = null;
   function openTeam(t) {
     open = t;
-    const sh = $('#sheet'); sh.replaceChildren();
+    const sh = $('#sheet'); sh.replaceChildren(); sh.classList.toggle('spoil', hiddenTeam(t)); inSpoiler = hiddenTeam(t);
     const x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = closeTeam; sh.append(x);
     const h = el('h2', 'team', teamName(t)); h.id = 'sheet-title'; sh.append(h);
     const faces = el('div', 'faces'); t.members.forEach((m) => faces.append(face(m))); sh.append(faces);
@@ -281,7 +316,10 @@
       if (!t.sections.some((x) => x.repeat)) g.classList.add('no-repeat');
       s.turns.forEach((turn, i) => {
         const row = i + 1;
-        if (turn.marker) { const m = el('img', 'marker'); m.src = D.marker_dir + turn.marker + '.png'; m.alt = ''; m.style.gridRow = row; g.append(m); }
+        const mc = /^card:(\d+)\/(\w+)$/.exec(turn.marker || '');   // a skill card used before the turn, in the icon column
+        if (mc) { const m = card({ c: mc[1], k: mc[2], r: 0 }); m.classList.add('marker', 'mcard'); m.style.gridRow = row; g.append(m); }
+        else if (turn.marker) { const m = el('img', 'marker'); m.src = D.marker_dir + turn.marker + '.png'; m.alt = ''; m.style.gridRow = row; g.append(m); }
+        if (i > 0) { const sp = el('div', 'sep'); sp.style.gridRow = row; g.append(sp); }
         const tb = el('div', 'tb'); tb.style.gridRow = row; g.append(tb);
         tb.append(el('div', 'tlabel' + (turn.cards.length ? '' : ' wide'), turn.label || 'Turn ' + row));
         if (turn.cards.length) { const cs = el('div', 'cards'); let grp = null; turn.cards.forEach((c, i) => { if (!(i > 0 && (c.m || c.o)) || !grp) { grp = el('span', 'link'); cs.append(grp); } grp.append(card(c)); }); tb.append(cs); }
@@ -296,7 +334,7 @@
     $('#overlay').hidden = false; document.body.style.overflow = 'hidden';
     if (t.id) history.replaceState(null, '', '#' + encodeURIComponent(t.id));
   }
-  function closeTeam() { open = null; $('#overlay').hidden = true; document.body.style.overflow = ''; tip.classList.remove('show'); history.replaceState(null, '', location.pathname); }
+  function closeTeam() { open = null; inSpoiler = false; $('#overlay').hidden = true; document.body.style.overflow = ''; tip.classList.remove('show'); history.replaceState(null, '', location.pathname); }
   $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeTeam(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeTeam(); });
 

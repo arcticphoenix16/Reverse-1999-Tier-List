@@ -19,7 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from build_site import ahead_of_global, parse_tiers, split_key
+from build_site import ahead_of_global, parse_patch, parse_tiers, split_key
 from common import (
     ART_MANIFEST_JSON, CACHE_DIR, CHARACTERS_JSON, DATA_DIR, DATA_SOURCES, ROOT, SITE_DIR, TIERS_TXT,
     http_get, load_art_sources, load_json, log,
@@ -42,6 +42,7 @@ LOCAL_ASSETS = Path(os.environ.get("R1999_CN_ASSETS") or ROOT.parent / "Reverse-
 COPY_CARDS = {
     "31390131",  # Lorentz Butterfly, ultimate
 }
+MANUAL_SKILL_DIR = ROOT / "art" / "skill"   # hand-added card art, named <icon>.png (see README)
 SKILL_FILES = ["skill.json", "skill_effect.json"]
 # skill_effect "showTag" -> the label printed on the card (art/ui/label_<tag>.png)
 TAGS = {1: "Attack", 2: "Attack", 3: "Debuff", 4: "Buff", 5: "Counter", 6: "Health", 8: "Versatile", 9: "Channel",
@@ -51,7 +52,8 @@ TAGS = {1: "Attack", 2: "Attack", 3: "Debuff", 4: "Buff", 5: "Counter", 6: "Heal
 # --- card catalog ---------------------------------------------------------------
 
 def fetch_tables() -> None:
-    for f in SKILL_FILES:
+    # character.json too: the catalog takes each character's skills from it, so a stale copy leaves new characters out
+    for f in SKILL_FILES + ["character.json"]:
         log(f"  fetching CN {f} ...")
         body = http_get(f"{DATA_SOURCES['cn']}/{f}", timeout=180)
         if body:
@@ -126,10 +128,16 @@ def load_catalog() -> dict:
 MOVE_KEY = "move"
 
 
+AP_CHAR, AP_KEY = "0", "ap"   # the "AP" card: spend an action point however you like (merge, play or move); not tied to a character
+
+
 def with_moves(catalog: dict) -> dict:
     for cards in catalog.values():
         if cards and not any(c["key"] == MOVE_KEY for c in cards):
             cards.append({"key": MOVE_KEY, "slot": "Move", "name_cn": "移动卡牌", "tag": 0, "ranks": False, "icon": None, "move": True})
+        if cards and not any(c["key"] == AP_KEY for c in cards):   # "<character> AP": any action with that character's cards
+            cards.append({"key": AP_KEY, "slot": "AP", "name_cn": "行动点", "tag": 0, "ranks": False, "icon": None, "ap": True})
+    catalog[AP_CHAR] = [{"key": AP_KEY, "slot": "AP", "name_cn": "行动点", "tag": 0, "ranks": False, "icon": None, "ap": True}]
     return catalog
 
 
@@ -144,8 +152,10 @@ def ensure_card_art(icons, offline: bool = False) -> list:
         dest = SKILL_ART_DIR / f"{icon}.png"
         if dest.exists():
             continue
+        manual = MANUAL_SKILL_DIR / f"{icon}.png"   # your own file wins (e.g. a new patch's art the asset repo doesn't have yet)
         local = LOCAL_ASSETS / "singlebg" / "fight" / "skill" / f"{icon}.png"
-        body = local.read_bytes() if local.exists() else None if offline else http_get(SKILL_ART_URL.format(icon=icon, **bases))
+        src = manual if manual.exists() else local if local.exists() else None
+        body = src.read_bytes() if src else None if offline else http_get(SKILL_ART_URL.format(icon=icon, **bases))
         if not body:
             missing.append(icon)
             continue
@@ -215,6 +225,12 @@ def slug(text: str, taken: set) -> str:
     return s
 
 
+def marker_card(marker):
+    """A turn-start icon can be a skill card instead of an icon file: "card:<char id>/<card key>"."""
+    m = re.fullmatch(r"card:(\d+)/(\w+)", str(marker or ""))
+    return {"c": m.group(1), "k": m.group(2), "r": 0} if m else None
+
+
 def clean_card(c, catalog, errors, team):
     cid, key = str(c.get("c")), str(c.get("k"))
     cd = next((x for x in catalog.get(cid, []) if x["key"] == key), None)
@@ -272,10 +288,20 @@ def clean_rotations(data: dict, catalog: dict) -> tuple[dict, list]:
                     elif c.get("o") and prev:   # either this card or the one before it
                         card["o"] = True
                     cards.append(card)
-                sec["turns"].append({"label": str(turn.get("label") or ""), "marker": str(turn.get("marker") or ""),
+                marker = str(turn.get("marker") or "")
+                if marker_card(marker) and not clean_card(marker_card(marker), catalog, errors, team):
+                    marker = ""
+                sec["turns"].append({"label": str(turn.get("label") or ""), "marker": marker,
                                      "cards": cards, "note": str(turn.get("note") or "")})
             team["sections"].append(sec)
         out["teams"].append(team)
+    # a group's CN patch ("4.2"): while Global is behind it, the whole group counts as a CN spoiler
+    gp = {}
+    for g, p in (data.get("group_patches") or {}).items():
+        g, p = " ".join(str(g or "").split()), str(p or "").strip()
+        if g in groups and p and parse_patch(p):
+            gp[g] = p
+    out["group_patches"] = gp
     return out, errors
 
 
@@ -300,7 +326,8 @@ def build(fetch: bool = False) -> int:
 
     # art for every card of every team member (the editor's palette needs them too)
     member_ids = {split_key(m)[0] for t in data["teams"] for m in t["members"] if m}
-    used = {c2["c"] for t in data["teams"] for s in t["sections"] for turn in s["turns"] for c in turn["cards"]
+    used = {c2["c"] for t in data["teams"] for s in t["sections"] for turn in s["turns"]
+            for c in turn["cards"] + ([marker_card(turn["marker"])] if marker_card(turn["marker"]) else [])
             for c2 in [c] + ([c["x"]] if c.get("x") else [])}
     icons = [c["icon"] for cid in {str(i) for i in member_ids} | used for c in catalog.get(cid, []) if c["icon"]]
     missing = ensure_card_art(icons)
@@ -326,12 +353,18 @@ def build(fetch: bool = False) -> int:
     for t in data["teams"]:
         for s in t["sections"]:
             for turn in s["turns"]:
-                for c in turn["cards"] + [c["x"] for c in turn["cards"] if c.get("x")]:
+                for c in turn["cards"] + [c["x"] for c in turn["cards"] if c.get("x")] + ([marker_card(turn["marker"])] if marker_card(turn["marker"]) else []):
                     k = f"{c['c']}/{c['k']}"
                     if k in cards:
                         continue
                     cd = next(x for x in catalog[c["c"]] if x["key"] == c["k"])
                     ch = by_id.get(int(c["c"]), {})
+                    if cd.get("ap"):   # the "AP" card: any action, player's choice; a character's AP shows their portrait
+                        face = manifest.get(str(c["c"]), {}).get(tile_kind) if c["c"] != AP_CHAR else None
+                        cards[k] = {"art": up + face if face else "", "tag": 0, "ult": False, "ranks": False, "slot": "AP", "ap": True,
+                                    "char": ch.get("name", "Any") if c["c"] != AP_CHAR else "Any",
+                                    "cn_only": ch.get("cn_only", False) and ahead_of_global(ch.get("patch"), gp)}
+                        continue
                     if cd.get("move"):   # "Move <character> card": the character's portrait instead of card art
                         face = manifest.get(str(c["c"]), {}).get(tile_kind)
                         cards[k] = {"art": up + face if face else "", "tag": 0, "ult": False, "ranks": False, "slot": "Move", "move": True,
@@ -343,6 +376,8 @@ def build(fetch: bool = False) -> int:
     payload = {
         "title": data["title"], "updated": data.get("updated") or dt.date.today().isoformat(),
         "groups": data["groups"], "chars": pchars,
+        "group_patches": data.get("group_patches", {}),
+        "spoil_groups": [g for g, p in data.get("group_patches", {}).items() if ahead_of_global(p, gp)],
         # a team with no members yet is a draft from the editor: not shown on the page
         "teams": [t for t in data["teams"] if any(t["members"])], "cards": cards, "tags": TAGS,
         "label_dir": f"{up}assets/skill/", "marker_dir": f"{up}assets/markers/",

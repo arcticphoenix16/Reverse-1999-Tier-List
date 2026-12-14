@@ -40,7 +40,7 @@ MANE_EDITOR_HTML = HERE / "mane_editor.html"
 ROTATION_EDITOR_HTML = HERE / "rotation_editor.html"
 # Python only reads its code at startup; if these change while the editor runs,
 # the page shows a "restart the editor" banner instead of silently running old code.
-CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py", "mane.py", "rotations.py")]
+CODE_FILES = [HERE / n for n in ("editor.py", "build_site.py", "common.py", "fetch_data.py", "mane.py", "mane_export.py", "rotations.py")]
 STARTED_WITH = {p: p.stat().st_mtime for p in CODE_FILES if p.exists()}
 
 
@@ -106,7 +106,7 @@ def load_state() -> dict:
         base = {
             "name": c["name"], "name_cn": c.get("name_cn", ""), "cn_only": c.get("cn_only", False) and ahead_of_global(c.get("patch"), meta.get("global_patch")), "patch": c.get("patch"),
             "stars": c["stars"], "afflatus": c["afflatus"], "order": c.get("order"),
-            "released": c["released"],
+            "released": c["released"], "placeholder": bool(c.get("placeholder")),
             "tile": manifest.get(str(c["id"]), {}).get(site["tile"]),
         }
         # the base form, then each euphoria as its own pick ("Druvis III", "Druvis III E1", "Druvis III E2")
@@ -237,7 +237,16 @@ def load_mane_state() -> dict:
         **state, "warnings": errors, "restart_needed": code_changed(), "team_size": mane.TEAM_SIZE,
         "version": file_version(mane.MANE_TXT),
         "chars": base["chars"], "afflatus_icons": base["afflatus_icons"], "catalog": mane.load_bosses(),
+        "patches": __import__("mane_export").patches(), "export_texts": __import__("mane_export").load_texts(),
     }
+
+
+def export_patch(payload: dict) -> dict:
+    """Build the newspaper-style rankings page for one patch (docs/mane/patch/<patch>/) and return its URL."""
+    import mane_export
+    if isinstance(payload.get("texts"), dict):
+        mane_export.save_texts(payload["texts"])
+    return {"ok": True, "url": "/" + mane_export.export(str(payload.get("patch") or "")), "texts": mane_export.load_texts()}
 
 
 def save_mane_state(payload: dict) -> dict:
@@ -266,7 +275,7 @@ def load_rotation_state() -> dict:
     return {
         "data": rotations.load_rotations(), "version": file_version(rotations.ROT_JSON), "restart_needed": code_changed(),
         "chars": base["chars"], "afflatus_icons": base["afflatus_icons"],
-        "catalog": {k: v for k, v in catalog.items() if any(p.split("e")[0] == k for p in base["chars"])},
+        "catalog": {k: v for k, v in catalog.items() if k == rotations.AP_CHAR or any(p.split("e")[0] == k for p in base["chars"])},
         "markers": rotations.markers(), "tags": rotations.TAGS, "copy_cards": sorted(rotations.COPY_CARDS),
     }
 
@@ -341,14 +350,14 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if self.path not in ("/api/save", "/api/mane/save", "/api/rotations/save"):
+        if self.path not in ("/api/save", "/api/mane/save", "/api/rotations/save", "/api/mane/export"):
             return self._json({"error": "not found"}, HTTPStatus.NOT_FOUND)
         if not self._authorized():
             return self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            save = {"/api/mane/save": save_mane_state, "/api/rotations/save": save_rotation_state}.get(self.path, save_state)
+            save = {"/api/mane/save": save_mane_state, "/api/rotations/save": save_rotation_state, "/api/mane/export": export_patch}.get(self.path, save_state)
             return self._json(save(payload))
         except Conflict as e:
             return self._json({"ok": False, "error": str(e)}, HTTPStatus.CONFLICT)

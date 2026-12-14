@@ -47,6 +47,7 @@ A second page, `docs/mane/` (linked from the tier list), shows each main carry's
 
 - **Data:** `mane.txt`. Rows are grouped by boss era under `[[Era 1]]`, `[[Era 2]]` lines; each era has its own list of carries. Each carry is a `[Row name | portrait character | footnote]` header, then one line per boss: `Boss name: score | A, B, C, D | optional note`. Scores are in 万, as in Chinese sources; the page shows millions.
 - **Editing:** run the editor (`py scripts\editor.py`) and click **Mane score editor**, or go to `/mane-editor`. It autosaves like the team editor. A copy of `mane.txt` from when the editor started is kept in `cache/mane.backup.txt`.
+- **Patch rankings:** in the Mane Score Editor, pick a patch next to **Export Patch Rankings** to build a newspaper-style page at `docs/mane/patch/<patch>/`: every carry ranked by its total on that patch's three bosses. The bosses of each patch's rotation come from the CN stage table (`activity128_stage.json`: one `activityId` = one rotation; `stage` 1–3 = its bosses) and are saved in `data/mane_rotations.json` by `mane.py --fetch`. Boss descriptions are written on the editor's boss cards and kept in `mane.txt` (`boss_desc: Boss | text` lines); each patch's additional credits are entered in the export panel and kept in `mane_export.json`. From the command line: `python scripts/mane_export.py 4.0`.
 - **Build:** `python scripts/mane.py` rebuilds the page. `python scripts/mane.py --fetch` also refreshes the boss list (`data/mane_bosses.json`) and boss art (`docs/assets/boss/`). `update.py` runs both.
 
 ## Rotations page
@@ -118,7 +119,7 @@ Boss art (CN asset repo): `singlebg/bossrush/boss/{bossRushMainItemBossSprite}_0
 | A character's skills | `…/re1999-data/main/data/json/character.json` | `skill` = `"1#S1r1#S1r2#S1r3\|2#S2r1#S2r2#S2r3"`, `exSkill` = ultimate id |
 | Skill list | `…/data/json/skill.json` (CN) | `id`, `name` (CN), `icon` (art file), `skillRank`, `skillEffect`, `heroId` |
 | Card type | `…/data/json/skill_effect.json` (CN) | `showTag` (label: 1/2 Attack, 3 Debuff, 4 Buff, 5 Counter, 6 Health, 8/11/12 Versatile, 9 Channel, 13 Adaptive, 14 Energy), `isBigSkill` |
-| Card art | CN asset repo `singlebg/fight/skill/{icon}.png` | 288×376 (ultimates 256×436); halved when Pillow is installed. A local clone named `Reverse-1999-CN-Asset` next to this repo (or `R1999_CN_ASSETS`) is used first. |
+| Card art | CN asset repo `singlebg/fight/skill/{icon}.png` | 288×376 (ultimates 256×436); halved when Pillow is installed. A file in `art/skill/<icon>.png` wins (for new cards the asset repo doesn't have yet), then a local clone named `Reverse-1999-CN-Asset` next to this repo (or `R1999_CN_ASSETS`), then the download. |
 | Type labels | CN asset repo `singlebg/fight/attribute/attribute_{showTag}.png` | copied to `art/ui/label_{N}.png` |
 | Rank stars | UTTU `/ui/xx1.webp` (lit), `/ui/xx2.webp` (unlit) | saved as `art/ui/star_lit.png`, `star_unlit.png` |
 | Rhiannon's special icon | CN asset repo `atlassrc/ui_modules/fight_2/leimeier/fight_leimeier_btn.png` | `art/markers/rhiannon_special.png` |
@@ -131,6 +132,7 @@ Boss art (CN asset repo): `singlebg/bossrush/boss/{bossRushMainItemBossSprite}_0
 | `art/sheets/card_asset.png` | UI sprite sheet holding the six afflatus glyphs (a local copy from the game client). Crop boxes are in `art_sources.json` → `afflatus_icons`. |
 | `art/manual/impromptu_star.png` | Impromptu Incantation (Star) portrait, from the CN asset repo: `singlebg/headicon_small/76008111.png`. |
 | `art/manual/impromptu_plant.png` | Impromptu Incantation (Plant) portrait: no separate file exists in the asset repo, so this is the Star icon recolored to green (hue shifted about -90°). |
+| `art/manual/any_sustain.png` | "Any Sustain" portrait (drawn for this site, not game art): a placeholder pick for a healer slot anyone can fill. Defined in `data/overrides.json` → `extra_characters` with `"placeholder": true`. |
 | `art/manual/` | Hand-picked art for gaps (e.g. saved from [UTTU](https://uttu.merui.net)), mapped in `data/overrides.json` → `manual_art`. |
 
 ## Choosing which art to pull

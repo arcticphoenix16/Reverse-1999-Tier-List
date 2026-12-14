@@ -4929,7 +4929,8 @@
     "patch": null,
     "patch_inferred": false,
     "euphorias": [],
-    "extra": true
+    "extra": true,
+    "placeholder": false
   },
   {
     "id": 9902,
@@ -4951,6 +4952,30 @@
     "patch": null,
     "patch_inferred": false,
     "euphorias": [],
-    "extra": true
+    "extra": true,
+    "placeholder": false
+  },
+  {
+    "id": 9903,
+    "name": "Any Sustain",
+    "aliases": [
+      "Any Healer",
+      "Any Sustain Character"
+    ],
+    "name_cn": "任意奶位",
+    "stars": 6,
+    "afflatus": "Special",
+    "damage": "?",
+    "order": 147,
+    "default_skin": null,
+    "skins": [],
+    "released": true,
+    "released_global": true,
+    "cn_only": false,
+    "patch": null,
+    "patch_inferred": false,
+    "euphorias": [],
+    "extra": true,
+    "placeholder": true
   }
 ]

@@ -1,0 +1,112 @@
+[
+ {
+  "patch": "3.2",
+  "activity": 13230,
+  "special": false,
+  "bosses": [
+   "Distortion of Faith",
+   "The Cocooned Lament",
+   "Captive of Transcendentality"
+  ]
+ },
+ {
+  "patch": "3.3",
+  "activity": 13315,
+  "special": false,
+  "bosses": [
+   "Insatiable Bloodsucker",
+   "Distortion of Faith",
+   "Captive of Transcendentality"
+  ]
+ },
+ {
+  "patch": "3.4",
+  "activity": 13420,
+  "special": false,
+  "bosses": [
+   "Caterpillar of Destruction",
+   "Insatiable Bloodsucker",
+   "Distortion of Faith"
+  ]
+ },
+ {
+  "patch": "3.5",
+  "activity": 13519,
+  "special": false,
+  "bosses": [
+   "Distortion of Faith Type II",
+   "Insatiable Bloodsucker",
+   "The Cocooned Lament"
+  ]
+ },
+ {
+  "patch": "3.6",
+  "activity": 13609,
+  "special": false,
+  "bosses": [
+   "Captive of Transcendentality Type II",
+   "Distortion of Faith Type II",
+   "Caterpillar of Destruction"
+  ]
+ },
+ {
+  "patch": "3.7",
+  "activity": 13742,
+  "special": false,
+  "bosses": [
+   "Glory Days Manifest",
+   "Captive of Transcendentality Type II",
+   "The Cocooned Lament"
+  ]
+ },
+ {
+  "patch": "3.8",
+  "activity": 13809,
+  "special": false,
+  "bosses": [
+   "The Sun's Thrall",
+   "Glory Days Manifest",
+   "Insatiable Bloodsucker"
+  ]
+ },
+ {
+  "patch": "3.8",
+  "activity": 138520,
+  "special": true,
+  "bosses": [
+   "The Self-Pitying Avenger",
+   "Distortion of Faith Type II",
+   "Caterpillar of Destruction"
+  ]
+ },
+ {
+  "patch": "3.9",
+  "activity": 13916,
+  "special": false,
+  "bosses": [
+   "Insatiable Bloodsucker Type II",
+   "The Sun's Thrall",
+   "Glory Days Manifest"
+  ]
+ },
+ {
+  "patch": "4.0",
+  "activity": 14009,
+  "special": false,
+  "bosses": [
+   "The Bullet-Torn Winter",
+   "The Sun's Thrall",
+   "Distortion of Faith Type II"
+  ]
+ },
+ {
+  "patch": "4.1",
+  "activity": 14110,
+  "special": false,
+  "bosses": [
+   "Eidolon of Avarice",
+   "Manifestation of Thought",
+   "Coveter of Eternity"
+  ]
+ }
+]
