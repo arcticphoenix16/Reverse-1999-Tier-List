@@ -6,9 +6,12 @@
 
 title: Mane's Bulletin P0 High Scores
 bosses: The Bullet-Torn Winter; Insatiable Bloodsucker Type II; The Sun's Thrall; Glory Days Manifest; Captive of Transcendentality Type II; Distortion of Faith Type II; Caterpillar of Destruction; Insatiable Bloodsucker; Captive of Transcendentality; The Cocooned Lament; Distortion of Faith; Eidolon of Avarice; Manifestation of Thought; Coveter of Eternity
-updated: 2026-12-09
-rules: • Every 6★ character is at Portrait 0 (P0). Highly encouraged to be Resonance 15, with a fully amplified Psychube.\n• Single-carry teams: the main carry deals at least 50% of the team's damage.\n• Dual-carry teams: the two carries deal at least 80% of the damage together, and each deals at least 35%.\n• Each score is the best one recorded for that main carry on that boss.
-disclaimer: • Scores are compiled from CN community records. I don't take credit for them; all credit goes to the players who achieved them.\n• These are the best scores recorded, out of many attempts. They aren't what a team usually scores: treat them as a ceiling, not an expected result.\n• Mane's Bulletin bosses favor ("shill") different teams. A team that scores poorly on one boss isn't necessarily weak, so look at how it does across all of them.\n• Scores as of December 7, 2026.
+updated: 2026-12-13
+rules: • Every 6★ character is at Portrait 0 (P0). Highly encouraged to be Resonance 15, wearing a fully amplified Psychube.\n• Single-carry teams: the main carry deals at least 50% of the team's damage.\n• Dual-carry teams: the two carries deal at least 80% of the damage together, and each deals at least 35%.\n• Each score is the best one recorded for that main carry on that boss.
+disclaimer: • Scores are compiled from CN community records https://huan-god.github.io/mane-leaderboard/?lang=en. I do not take credit for them; all credit goes to the players who achieved them.\n• These are the best scores recorded, out of many attempts. They aren't what a team usually scores: treat them as a ceiling, not an expected result.\n• Mane's Bulletin bosses favor ("shill") different teams. A team that scores poorly on one boss isn't necessarily weak, so look at how it does across all of them.\n• Scores as of December 7, 2026.
+boss_desc: The Bullet-Torn Winter | Afflatus advantage: Star\nAfflatus disadvantage: Beast\n\nReduce incantation might and ultimate might\n\nStat bonus to Star/Beast\n\nSpawn adds and gains 3 stacks of damage share every round
+boss_desc: The Sun's Thrall | Afflatus advantage: Star, and active skills of all afflatus\nAfflatus defense disadvantage: Beast\n\nSmall bonus to healers, or penalty to shielders depending on how you look at it\n\nStat bonus to Star/Mineral\n\nGiant penalty to Extra Actions
+boss_desc: Distortion of Faith Type II | Afflatus advantage: Intelligence/Beast\n\nSmall bonus to incantation might\nPenalty to ultimate might\n\nAdds do not "die"\n\nStat bonus to Intelligence/Beast\n\nPenalty to teams that can't deal with random [Disarm]
 
 [[Era 1]]
 

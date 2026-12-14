@@ -1,9 +1,11 @@
 {
   "title": "Team Rotations",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "groups": [
     "Current (Patch 4.0) Focused Flashback",
-    "Current (Patch 4.0) General Rotations"
+    "Current (Patch 4.0) General Rotations",
+    "Future CN 4.1 Rotations",
+    "Future CN 4.2 Rotations"
   ],
   "teams": [
     {
@@ -16,7 +18,7 @@
         "3146",
         "3094e1"
       ],
-      "note": "",
+      "note": "This is a generic cookie cutter rotation for DPT calculations.\n\nDoes not work for FF. Look at a sample 6t rotation for FF purposes.",
       "sections": [
         {
           "title": "P0 H.Lilya with P0 37 (source: 米嘉风焰NGA)",
@@ -74,8 +76,7 @@
                 {"c": "3094", "k": "30940131", "r": 0},
                 {"c": "3155", "k": "31550121", "r": 1},
                 {"c": "3155", "k": "31550111", "r": 1},
-                {"c": "3066", "k": "30660111", "r": 1},
-                {"c": "3066", "k": "30660121", "r": 1, "o": true}
+                {"c": "3066", "k": "ap", "r": 0}
               ],
               "note": "Find both Lilya S1 and S2 cards this turn."
             },
@@ -95,8 +96,7 @@
               "label": "",
               "marker": "",
               "cards": [
-                {"c": "3094", "k": "30940111", "r": 1},
-                {"c": "3094", "k": "30940121", "r": 1, "o": true},
+                {"c": "3094", "k": "ap", "r": 0},
                 {"c": "3155", "k": "31550111", "r": 1},
                 {"c": "3155", "k": "31550121", "r": 1},
                 {"c": "3066", "k": "30660121", "r": 1},
@@ -173,7 +173,7 @@
         "3139",
         "3127"
       ],
-      "note": "Drake stands in front of Beryl.\nBeryl uses Long Night Talk.",
+      "note": "Drake stands in front of Beryl.\nBeryl uses A5 Long Night Talk. (A1 LNT sucks, please amplify it)\n\nVery basic and easy rotation for everybody.",
       "sections": [
         {
           "title": "Rotation for Dummies (source: 雪霁霁bilibili)",
@@ -266,7 +266,7 @@
         "3105",
         "3127"
       ],
-      "note": "This team is fun",
+      "note": "Budget team, luxury performance",
       "sections": [
         {
           "title": "Unfinished Tune rotation (source: icehood)",
@@ -309,10 +309,9 @@
                 {"c": "3134", "k": "31340111", "r": 1, "m": true},
                 {"c": "3134", "k": "31340121", "r": 1, "o": true},
                 {"c": "3134", "k": "31340121", "r": 1, "m": true},
-                {"c": "3134", "k": "31340121", "r": 1},
-                {"c": "3134", "k": "31340111", "r": 1, "o": true}
+                {"c": "3134", "k": "ap", "r": 0}
               ],
-              "note": ""
+              "note": "Make sure Beryl ends the turn with 3+ moxie"
             },
             {
               "label": "",
@@ -325,10 +324,9 @@
                 {"c": "3134", "k": "31340111", "r": 1, "m": true},
                 {"c": "3134", "k": "31340121", "r": 1, "o": true},
                 {"c": "3134", "k": "31340121", "r": 1, "m": true},
-                {"c": "3134", "k": "31340121", "r": 1},
-                {"c": "3134", "k": "31340111", "r": 1, "o": true}
+                {"c": "3134", "k": "ap", "r": 0}
               ],
-              "note": ""
+              "note": "Make sure Beryl ends the turn with 3+ moxie"
             },
             {
               "label": "",
@@ -354,7 +352,7 @@
                 {"c": "3127", "k": "31270111", "r": 1},
                 {"c": "3134", "k": "31340111", "r": 1}
               ],
-              "note": ""
+              "note": "Print Flutterpage's cards if you don't have them"
             }
           ],
           "repeat": {
@@ -367,15 +365,15 @@
     },
     {
       "id": "ff1-i-used-j-for-ff2",
-      "name": "FF1: I used J for FF2",
+      "name": "FF1: used J for another stage",
       "group": "Current (Patch 4.0) Focused Flashback",
       "members": [
         "3155",
         "3066e1",
         "3146",
-        "3117"
+        "9903"
       ],
-      "note": "P0R10",
+      "note": "This stage should be very easy with J. But if you had used him for another stage, technically any sustain is okay.\n\nThis is an example of using Kiperina as substitute. Works at P0R10 because Kiperina does offer some buffs for the team. If you are using an older sustain with virtually no buffs, you'll need higher investment on your other characters.",
       "sections": [
         {
           "title": "Source: 射线质态@bilibili",
@@ -461,7 +459,7 @@
     },
     {
       "id": "ff2-lg-isolde-6t",
-      "name": "FF2: I don't want pull Drake",
+      "name": "FF2: I don't want to pull Drake",
       "group": "Current (Patch 4.0) Focused Flashback",
       "members": [
         "3134e1",
@@ -469,10 +467,10 @@
         "3139",
         "3127"
       ],
-      "note": "Doable with P0R10. Amp psychube as necessary.\n\nPlay more Beryl cards on Turn 5 to get another ult for Turn 6",
+      "note": "Doable with P0R10. Amp psychube(s) as necessary.\n\nPlay more Beryl cards on Turn 5 to get another ult for Turn 6.\n\nShould technically be even easier if you replace Marsha with J. Though you probably want to use J for the first stage.",
       "sections": [
         {
-          "title": "",
+          "title": "Source: me",
           "turns": [
             {
               "label": "",
@@ -495,7 +493,7 @@
                 {"c": "3134", "k": "31340121", "r": 1},
                 {"c": "3139", "k": "31390111", "r": 1}
               ],
-              "note": ""
+              "note": "Level up Beryl's Buff card if possible"
             },
             {
               "label": "",
@@ -539,7 +537,7 @@
                 {"c": "3134", "k": "move", "r": 0},
                 {"c": "3134", "k": "31340121", "r": 1}
               ],
-              "note": ""
+              "note": "Make sure Beryl ends the turn with 3+ moxie"
             },
             {
               "label": "",
@@ -557,6 +555,408 @@
           "repeat": null
         }
       ]
+    },
+    {
+      "id": "ff3-what-s-conduit",
+      "name": "FF3: what's conduit?",
+      "group": "Current (Patch 4.0) Focused Flashback",
+      "members": [
+        "3114e1",
+        "3121e1",
+        "3146",
+        "3157"
+      ],
+      "note": "Put Moldir behind Recoleta, put Rhiannon behind Moldir.\n\nDoable with P0R10. \n\nYou might not have Rhiannon's ult every round, just play it if you do have it.",
+      "sections": [
+        {
+          "title": "Source: me",
+          "turns": [
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3157", "k": "31570111", "r": 1},
+                {"c": "3114", "k": "31140151", "r": 0},
+                {"c": "3114", "k": "31140121", "r": 1},
+                {"c": "3146", "k": "31460111", "r": 1},
+                {"c": "3121", "k": "31210121", "r": 1}
+              ],
+              "note": "Start by targeting the rightmost small add."
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3157", "k": "31570131", "r": 0},
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3121", "k": "31210111", "r": 1},
+                {"c": "3114", "k": "31140111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460221", "r": 1},
+                {"c": "3146", "k": "31460211", "r": 1},
+                {"c": "3121", "k": "31210131", "r": 0},
+                {"c": "3121", "k": "31210121", "r": 1},
+                {"c": "3114", "k": "31140131", "r": 0},
+                {"c": "3114", "k": "31140111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1}
+              ],
+              "note": "This Reco ult should kill the first add. \nSwitch the target for last two cards to the big guy."
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3157", "k": "31570131", "r": 0},
+                {"c": "3114", "k": "31140151", "r": 0},
+                {"c": "3146", "k": "31460221", "r": 1},
+                {"c": "3146", "k": "31460211", "r": 1},
+                {"c": "3121", "k": "31210131", "r": 0},
+                {"c": "3121", "k": "31210111", "r": 1},
+                {"c": "3114", "k": "31140111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1}
+              ],
+              "note": "All targets can go on the big guy now."
+            },
+            {
+              "label": "",
+              "marker": "rhiannon_special",
+              "cards": [
+                {"c": "3114", "k": "31140131", "r": 0},
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3121", "k": "31210111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1},
+                {"c": "3146", "k": "31460221", "r": 1},
+                {"c": "3146", "k": "31460211", "r": 1},
+                {"c": "3121", "k": "31210131", "r": 0},
+                {"c": "3121", "k": "31210121", "r": 1}
+              ],
+              "note": "Time stop here. This Reco ult should clear both small adds even though your main target is the big guy."
+            },
+            {
+              "label": "Fake Turn 5",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3157", "k": "31570131", "r": 0},
+                {"c": "3114", "k": "31140111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1},
+                {"c": "3114", "k": "31140151", "r": 0},
+                {"c": "3146", "k": "31460221", "r": 1},
+                {"c": "3146", "k": "31460211", "r": 1},
+                {"c": "3121", "k": "31210131", "r": 0},
+                {"c": "3114", "k": "31140131", "r": 0}
+              ],
+              "note": "Note that if your team's damage is too high here, this Reco ult might kill the big guy, causing Moldir to miss a AP+1 counter. Consider targeting one of the small guys if that's the case. Or else you'll be missing an AP on the next turn."
+            },
+            {
+              "label": "Fake Turn 6",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3157", "k": "31570131", "r": 0},
+                {"c": "3121", "k": "31210111", "r": 1, "o": true},
+                {"c": "3114", "k": "31140111", "r": 1},
+                {"c": "3114", "k": "31140121", "r": 1},
+                {"c": "3114", "k": "31140151", "r": 0},
+                {"c": "3146", "k": "31460221", "r": 1},
+                {"c": "3146", "k": "31460211", "r": 1},
+                {"c": "3121", "k": "31210131", "r": 0},
+                {"c": "3114", "k": "31140131", "r": 0}
+              ],
+              "note": "If your Moldir didn't counter with AP+1 the previous turn, you'll be missing an AP here."
+            }
+          ],
+          "repeat": null
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "4.2 Bloodtithe",
+      "group": "Future CN 4.2 Rotations",
+      "members": [
+        "3120e1",
+        "3088e1",
+        "3161",
+        "3125e1"
+      ],
+      "note": "",
+      "sections": [
+        {
+          "title": "WIP",
+          "turns": [],
+          "repeat": null
+        }
+      ]
+    },
+    {
+      "id": "4-1-pursuit",
+      "name": "4.1 Pursuit 15t",
+      "group": "Future CN 4.1 Rotations",
+      "members": [
+        "3155",
+        "3066e1",
+        "3146",
+        "3159"
+      ],
+      "note": "A lot of the extra AP in this rotation went to 37. If you get lucky with 37's cards causing her moxie to be over the limit, use the extra AP on Lilya to get more ults.",
+      "sections": [
+        {
+          "title": "WIP 15t rotation (source: ???)",
+          "turns": [
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460111", "r": 1},
+                {"c": "3159", "k": "31590111", "r": 1},
+                {"c": "3066", "k": "30660121", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590111", "r": 1},
+                {"c": "3066", "k": "30660121", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": "Start playing Rhiannon's cards as much as possible after this turn. This rotation will only show Rhiannon's ult every 2/3 turns to remind you that you shouldn't forget about it."
+            },
+            {
+              "label": "",
+              "marker": "rhiannon_special",
+              "cards": [
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": "Rhiannon time stop"
+            },
+            {
+              "label": "Turn 3*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660181", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 4*",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 5*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 6*",
+              "marker": "",
+              "cards": [
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 7*",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 8*",
+              "marker": "",
+              "cards": [
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 9*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 10*",
+              "marker": "rhiannon_special",
+              "cards": [
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1}
+              ],
+              "note": "Rhiannon time stop"
+            },
+            {
+              "label": "Turn 10*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 11*",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 12*",
+              "marker": "",
+              "cards": [
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 13*",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 14*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 15*",
+              "marker": "rhiannon_special",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3159", "k": "31590121", "r": 1},
+                {"c": "3066", "k": "30660131", "r": 0},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3066", "k": "30660111", "r": 1}
+              ],
+              "note": "Rhiannon time stop"
+            },
+            {
+              "label": "Turn 15*",
+              "marker": "breakthrough_1",
+              "cards": [
+                {"c": "3159", "k": "31590131", "r": 0},
+                {"c": "3066", "k": "30660111", "r": 1},
+                {"c": "3155", "k": "31550131", "r": 0},
+                {"c": "3155", "k": "31550121", "r": 1},
+                {"c": "3155", "k": "31550111", "r": 3},
+                {"c": "3155", "k": "31550111", "r": 1}
+              ],
+              "note": ""
+            }
+          ],
+          "repeat": null
+        }
+      ]
     }
-  ]
+  ],
+  "group_patches": {
+    "Future CN 4.2 Rotations": "4.2",
+    "Future CN 4.1 Rotations": "4.1"
+  }
 }

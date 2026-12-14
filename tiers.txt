@@ -19,39 +19,39 @@ title: Reverse: 1999 P0 Tier List
 patch: 4.2
 global_patch: 4.0
 blackout_cn: yes
-updated: 2026-12-12
+updated: 2026-12-13
 
 [S | #e8573f | The Top Dogs]
 The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E2, Perchta | Can't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
-Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Narcissus / J E1 | This team actually has the highest theoretical DPT.\n\nHowever, multiple euphorias are expensive. The playstyle (no auto) can also be a turn-off for a lot of people.
-Return To Glory: Nautika E1, Aisling, Semmelweis E1, Rubuska E1 | The new support and Rubuska's euphoria brought Nautika back to the top.\n\nNautika able to do a ton of damage in "one" hit, makes the team performs extremely well in Mane.
+Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Narcissus / J E1 | This team actually has the highest theoretical DPT.\n\nHowever, the playstyle (no auto) can also be a turn-off for a lot of people.
+Return To Glory: Nautika E1, Aisling, Semmelweis E1, Rubuska E1 | The new support and Rubuska's Euphoria brought Nautika back to the top.\n\nNautika able to do a ton of damage in "one" hit, making the team perform extremely well in Mane.
 BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
 The Highest Earning Employee: Beryl E1, Drake / Isolde E1, Lorentz Butterfly, Marsha / J E1 | $$$ BP has to treat this team well $$$\n\nBut note that the Isolde variant isn't being shilled for anymore.
-Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | The Twins automatically deal AoE damage, which makes the team very strong.\n\nSurprisingly BP is still shilling for this team.
+Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | While the P0 single target DPT is starting to fall off compare to everyone else on the list, The Twins is full AoE damage, which makes the team very strong in a lot of content.\n\nSurprisingly though BP is still shilling for this team, so even the single target is doing alright.
 
-[S- | #ec8a3a | Could Be With The Previous Tier On A Good Day]
-The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nAnd BP seems to have a Mineral shill streak recently.
-Really Need Some Multi Targeting Here: Coppélia, Hedone, Rhiannon, Everecho | Single target performance is on par with the top dogs. But it's single target.
+[S- | #ec8a3a | Just A Little Bit Off From The Top]
+The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nBP seems to have a Mineral shill streak recently. Note that I wouldn't rate this team as high without the recent shills.
 
 [A | #e2b84a | Solid All Around]
-Finally Fell Out Of S Tier: Liang Yue E1, Flutterpage, Rhiannon, Lopera E1 | The new Mane mechanics in 4.1 and beyond are unfriendly to Liang Yue.\n\nAlso only the Lopera version can output competitive DPT with the top dogs. If you are using another sustain, performance is much lower.
+Finally Fell Out Of S Tier: Liang Yue E1, Flutterpage, Rhiannon, Lopera E1 / Any Sustain | The new Mane mechanics in 4.1 and beyond are unfriendly to Liang Yue. As a result the real world Mane performance is much lower than theoretical DPT.\n\nAlso only the Lopera version can output competitive DPT with the top dogs. If you are using another sustain, performance is much lower.
 Family: Igor, Lopera E1, Moldir E1, Narcissus / J E1 | Solid performance. Not as good as the Shift archetype if you want to focus on a Beast team.
-Still Got It: Windsong E1, 6 E1, Flutterpage, Rhiannon / J E1 | Very high ceiling, capable of using 6 as a faux sustain.\n\nVery single target, and DPT drops if you need to use a real sustain.
-Mother Daughter: Beryl E1, Matilda E2, Flutterpage, Marsha | This team is really fun.
+Really Need Some Multi Targeting Here: Coppélia, Hedone, Rhiannon, Everecho | Single target performance is on par with the top dogs. But it's single target.
+Still Got It: Windsong E1, 6 E1, Flutterpage, Rhiannon / J E1 | The old Mane queen is finally starting to get fully powercrept by the new archetypes.\n\nStill does good though.
+Mother Daughter: Beryl E1, Matilda E2, Flutterpage, Marsha | This team is really fun and I could be convinced to raise it higher.
 Back On The Wheelchair: Ms. Stranger, Ulrich E1, Rhiannon / Charon, Enigma | New wheelchair. Still weaker than Recoleta.
 Amazing Euphoria: Ulrich E1, Charon, Rhiannon, Enigma | Ulrich is capable of carrying after his euphoria.
 
 [A- | #8fbf5a | Still Okay]
-The Anti-shill: Noire E1, 6 E1 / Hissabeth E1 / Silverwing Eagle, Moldir E1 / Ulrich E1 / Rhiannon, Narcissus | This team does great damage on paper. BP simply doesn't shill for this team outside of one FF stage.
-I've Fallen Off: Brume, Ulrich E1, Rhiannon / Charon, Enigma | While this team technically still clears the Beast FF stage, Igor's team is clearly better, and the Shift team is even stronger.\n\nAlso it's Ulrich that's holding the line here, not Brume.
+The Anti-shill: Noire E1, 6 E1 / Hissabeth E1 / Silverwing Eagle, Moldir E1 / Ulrich E1 / Rhiannon, Narcissus | This team does great damage on paper. BP simply doesn't shill for this team outside of one FF stage, so your actual performance rarely matches up to the theoretical numbers.
 Slowly Fading Away: Ms. Stranger, Rhiannon, Moldir E1, Narcissus | Weaker than the dynamo wheelchair version.
 
 [B | #4fa3a5 | Overall Performance Seems To Be Stuck In The Past]
-Where's My Sustain: Ramona, Willow E1 / Ezio Auditore, Tuesday E1, Perchta / Marsha | While very strong in Mane when the condition is right, FF performance isn't great
+Where's My Sustain: Ramona, Willow E1 / Ezio Auditore, Tuesday E1, Perchta / Marsha | While very strong in Mane when the condition is right, FF performance isn't great at P0.\n\nA real poison sustain incoming??!!
+I've Fallen Off: Brume, Ulrich E1, Rhiannon / Charon, Enigma | While this team technically still clears any Beast FF stage, Igor's team is clearly better, and the Shift team is even stronger.\n\nAlso it's Ulrich that's holding the line here, not Brume.
 Could Use A Euphoria Right Now: Paper Heron, Tooth Fairy E1, Rhiannon / An-an Lee E2, Kiperina | Waiting for 4.3
 FF = Screw You: Corvus, Ulrich E1, Rhiannon / Charon, Enigma | FF is basically a giant middle finger to Corvus. You're better off using Ulrich as main dps.
 Hello? Where Are My Numbers?: Cornerstone, Flutterpage, Lopera E1, J E1 | The weakest P0 since a long time.
 
 [C | #6f7fc9 | Should Be Getting Upgraded Soon, Maybe]
 Could REALLY Use A Euphoria Right Now: Barcarola, Aleph / 37 E1, Rhiannon, Kiperina | Waiting for 4.3
-I Guess...: Anjo Nala E1, -, -, J E1 | Variations of Anjo and J are doing alright. But unlike the previous two, they are probably not getting upgrades
+I Guess...: Anjo Nala E1, -, -, J E1 | Variations of Anjo and J are doing alright. But unlike the teams with real archetypes, they are probably not getting upgrades anytime soon.
