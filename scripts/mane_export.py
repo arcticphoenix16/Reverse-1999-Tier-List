@@ -1,6 +1,6 @@
 """Patch rankings for Mane's Bulletin: one newspaper-style page per patch.
 
-  python scripts/mane_export.py 4.0      # writes docs/mane/patch/4.0/index.html
+  python scripts/mane_export.py 4.0      # writes cache/mane_patch/4.0/index.html (not published)
 
 Each patch's Mane's Bulletin rotation has three bosses (data/mane_rotations.json, from the CN stage table).
 Every carry in mane.txt with a score on any of them is ranked by the total of its best scores on those
@@ -15,13 +15,14 @@ import json
 import sys
 
 from build_site import split_key
-from common import ART_MANIFEST_JSON, CHARACTERS_JSON, ROOT, SITE_DIR, load_art_sources, load_json, log
+from common import ART_MANIFEST_JSON, CHARACTERS_JSON, ROOT, load_art_sources, load_json, log
 import mane
 
 TEMPLATE = ROOT / "scripts" / "mane_patch_template.html"
 TEXTS_JSON = ROOT / "mane_export.json"   # per patch: your additional credits (boss descriptions live in mane.txt)
-OUT_DIR = SITE_DIR / "mane" / "patch"
-UP = "../../../"   # docs/mane/patch/<patch>/ -> docs/
+# Editor-only: pages go to cache/ (not published) and the editor serves them at /mane-patch/<patch>/
+OUT_DIR = ROOT / "cache" / "mane_patch"
+UP = "/"   # the editor serves docs/ at its root
 
 
 def patch_key(p: str) -> tuple:
@@ -80,7 +81,7 @@ def esc(s) -> str:
 
 
 def export(patch: str) -> str:
-    """Build the page for one patch. Returns its path relative to docs/ (e.g. "mane/patch/4.0/")."""
+    """Build the page for one patch. Returns its URL path in the editor (e.g. "mane-patch/4.0/")."""
     rot = next((r for r in patches() if r["patch"] == patch), None)
     if not rot:
         raise ValueError(f"no Mane's Bulletin rotation found for patch {patch}")
@@ -214,8 +215,8 @@ def export(patch: str) -> str:
     out = OUT_DIR / patch / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8", newline="\n")
-    log(f"Built docs/mane/patch/{patch}/index.html: {len(ranked)} carries on {', '.join(bosses)}.")
-    return f"mane/patch/{patch}/"
+    log(f"Built cache/mane_patch/{patch}/index.html (editor only, /mane-patch/{patch}/): {len(ranked)} carries on {', '.join(bosses)}.")
+    return f"mane-patch/{patch}/"
 
 
 if __name__ == "__main__":

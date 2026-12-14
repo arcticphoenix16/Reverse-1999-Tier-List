@@ -242,7 +242,7 @@ def load_mane_state() -> dict:
 
 
 def export_patch(payload: dict) -> dict:
-    """Build the newspaper-style rankings page for one patch (docs/mane/patch/<patch>/) and return its URL."""
+    """Build the newspaper-style rankings page for one patch (cache/mane_patch/<patch>/, editor only) and return its URL."""
     import mane_export
     if isinstance(payload.get("texts"), dict):
         mane_export.save_texts(payload["texts"])
@@ -319,6 +319,22 @@ class Handler(SimpleHTTPRequestHandler):
         if path in ("/editor", "/editor/", "/mane-editor", "/mane-editor/", "/rotation-editor", "/rotation-editor/"):
             page = MANE_EDITOR_HTML if path.startswith("/mane") else ROTATION_EDITOR_HTML if path.startswith("/rotation") else EDITOR_HTML
             body = page.read_text(encoding="utf-8").replace("__TOKEN__", TOKEN).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path.startswith("/mane-patch/"):   # patch rankings pages: editor only, never published (cache/mane_patch/)
+            import mane_export
+            parts = [p for p in path.split("/") if p][1:]
+            f = mane_export.OUT_DIR.joinpath(*parts) if parts else None
+            if f and f.is_dir():
+                f = f / "index.html"
+            if not f or not f.is_file() or mane_export.OUT_DIR.resolve() not in f.resolve().parents:
+                return self._json({"error": "not found"}, HTTPStatus.NOT_FOUND)
+            body = f.read_bytes()
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
