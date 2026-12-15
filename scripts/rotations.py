@@ -126,17 +126,21 @@ def load_catalog() -> dict:
 # Moving a card in battle (any character's) costs an action, like playing one. Every character gets a "Move" card
 # for that: it isn't in the game data, so it's added here (key "move", drawn with the character's portrait).
 MOVE_KEY = "move"
+MERGE_KEY = "merge"   # "Merge <character> card": merging two of their cards, as one compact card (key "merge")
 
 
 AP_CHAR, AP_KEY = "0", "ap"   # the "AP" card: spend an action point however you like (merge, play or move); not tied to a character
 
 
 def with_moves(catalog: dict) -> dict:
+    """Add the made-up cards to every character, after their real ones: Move, Merge, Any Action."""
     for cards in catalog.values():
-        if cards and not any(c["key"] == MOVE_KEY for c in cards):
-            cards.append({"key": MOVE_KEY, "slot": "Move", "name_cn": "移动卡牌", "tag": 0, "ranks": False, "icon": None, "move": True})
-        if cards and not any(c["key"] == AP_KEY for c in cards):   # "<character> AP": any action with that character's cards
-            cards.append({"key": AP_KEY, "slot": "AP", "name_cn": "行动点", "tag": 0, "ranks": False, "icon": None, "ap": True})
+        if not cards:
+            continue
+        cards[:] = [c for c in cards if c["key"] not in (MOVE_KEY, MERGE_KEY, AP_KEY)]
+        cards.append({"key": MOVE_KEY, "slot": "Move", "name_cn": "移动卡牌", "tag": 0, "ranks": False, "icon": None, "move": True})
+        cards.append({"key": MERGE_KEY, "slot": "Merge", "name_cn": "合成卡牌", "tag": 0, "ranks": False, "icon": None, "move": True, "kind": "merge"})
+        cards.append({"key": AP_KEY, "slot": "AP", "name_cn": "行动点", "tag": 0, "ranks": False, "icon": None, "ap": True})
     catalog[AP_CHAR] = [{"key": AP_KEY, "slot": "AP", "name_cn": "行动点", "tag": 0, "ranks": False, "icon": None, "ap": True}]
     return catalog
 
@@ -347,7 +351,10 @@ def build(fetch: bool = False) -> int:
         if not c:
             continue
         art = manifest.get(str(cid), {}).get(tile_kind)
+        eu = next((x for x in c.get("euphorias") or [] if x["e"] == e), None)
+        e_new = bool(eu and eu.get("new") and ahead_of_global(eu.get("patch"), gp))   # euphoria not on Global yet
         pchars[m] = {"name": c["name"], "e": e, "cn_only": c.get("cn_only", False) and ahead_of_global(c.get("patch"), gp),
+                     "e_new": e_new, "e_patch": eu.get("patch") if e_new else None,
                      "patch": c.get("patch"), "tile": up + art if art else None}
     cards = {}
     for t in data["teams"]:
@@ -367,7 +374,8 @@ def build(fetch: bool = False) -> int:
                         continue
                     if cd.get("move"):   # "Move <character> card": the character's portrait instead of card art
                         face = manifest.get(str(c["c"]), {}).get(tile_kind)
-                        cards[k] = {"art": up + face if face else "", "tag": 0, "ult": False, "ranks": False, "slot": "Move", "move": True,
+                        cards[k] = {"art": up + face if face else "", "tag": 0, "ult": False, "ranks": False, "slot": cd["slot"], "move": True,
+                                    "kind": cd.get("kind", "move"),
                                     "char": ch.get("name", c["c"]), "cn_only": ch.get("cn_only", False) and ahead_of_global(ch.get("patch"), gp)}
                         continue
                     cards[k] = {"art": f"{up}assets/skill/{cd['icon']}.png", "tag": cd["tag"], "ult": cd["slot"] == "Ultimate",

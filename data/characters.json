@@ -2136,7 +2136,7 @@
       {
         "e": 2,
         "new": true,
-        "patch": null
+        "patch": "4.2"
       }
     ]
   },
@@ -3918,7 +3918,7 @@
       {
         "e": 1,
         "new": true,
-        "patch": null
+        "patch": "4.2"
       }
     ]
   },

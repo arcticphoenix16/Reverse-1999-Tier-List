@@ -136,6 +136,10 @@
   .rcard.ap { background: radial-gradient(circle at 50% 38%, #4b3d22, #1a1712 70%); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #c9a65c; }
   .rcard.ap .apx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #f3d58a; font: 900 15px/1.15 Inter, system-ui, sans-serif; letter-spacing: .06em; text-shadow: 0 1px 3px #000; }
   .rcard.ap .apl { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; color: #e8dcc0; font: 800 8.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .1em; text-indent: .1em; }
+  /* "Merge <character> card": like Move, in violet */
+  .rcard.move.merge-c { box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #a08ee0; background: linear-gradient(#332d45, #17141f); }
+  .rcard.move.merge-c > img.art { box-shadow: 0 0 0 1.5px #a08ee0; }
+  .rcard.move.merge-c .mv { color: #e4dcff; }
   .rcard.ap { width: 66px; height: 92px; }
   /* a character's Any Action: their portrait, ANY ACTION underneath */
   .rcard.ap.face > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #c9a65c; }
@@ -225,7 +229,7 @@
     const c = D.chars[key]; const f = el('div', 'face');
     if (!c) return f;
     if (c.tile) { const i = el('img'); i.src = c.tile; i.alt = ''; i.loading = 'lazy'; f.append(i); }
-    if (c.e) f.append(el('span', 'e-tag', 'E' + c.e));
+    if (c.e) f.append(el('span', 'e-tag', 'E' + c.e + (c.e_new && c.e_patch ? ' ' + c.e_patch : '')));
     if (c.cn_only) { f.classList.add('cn'); f.append(el('span', 'cn-tag', 'CN')); }
     f.title = masked(c) ? 'CN-Only Character' : c.name + (c.e ? ' (Euphoria ' + c.e + ')' : '');
     return f;
@@ -274,7 +278,7 @@
       if (d.art) n.classList.add('ap', 'face'); else { n.classList.add('ap'); art.remove(); }
       n.append(a);
     }
-    if (d.move) { n.classList.add('move'); const mv = el('div', 'mv'); mv.append('MOVE', el('br'), 'CARD'); n.append(mv); }
+    if (d.move) { n.classList.add('move'); if (d.kind === 'merge') n.classList.add('merge-c'); const mv = el('div', 'mv'); mv.append(d.kind === 'merge' ? 'MERGE' : 'MOVE', el('br'), 'CARD'); n.append(mv); }
     if (!mini && d.ranks && c.r >= 2) {  // rank 1 is the default: no stars, less clutter
       const s = el('div', 'stars');
       for (let i = 1; i <= 3; i++) { const im = el('img'); im.src = D.label_dir + (i <= c.r ? 'star_lit.png' : 'star_unlit.png'); im.alt = ''; s.append(im); }
@@ -286,7 +290,7 @@
     if (!mini && d.tag && !d.ult) { const l = el('div', 'label'); const im = el('img'); im.src = D.label_dir + 'label_' + d.tag + '.png'; im.alt = ''; l.append(im); n.append(l); }
     if (d.cn_only) n.classList.add('cn');
     const slot = d.slot === 'Ultimate' ? 'Ultimate' : d.slot === 'Extra' ? 'Extra Card' : 'Skill ' + d.slot.slice(1);
-    const say = () => masked(d) ? 'CN-Only Character' : d.ap ? (d.char && d.char !== 'Any' ? 'Any action with a ' + d.char + ' card (play, merge or move)' : 'Any action, your choice (merge, play another card or move)') + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.move ? 'Move a ' + d.char + ' card' + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
+    const say = () => masked(d) ? 'CN-Only Character' : d.ap ? (d.char && d.char !== 'Any' ? 'Any action with a ' + d.char + ' card (play, merge or move)' : 'Any action, your choice (merge, play another card or move)') + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.move ? (d.kind === 'merge' ? 'Merge two ' + d.char + ' cards' : 'Move a ' + d.char + ' card') + (c.o && !mini ? ' · Or the card before it (either one)' : '') : d.char + ' · ' + slot + (d.tag && !d.ult ? ' (' + D.tags[d.tag] + ')' : '') + (d.ranks && c.r >= 2 ? ' · Rank ' + c.r : '') + (c.p && !mini ? ' · Precast' : '') + (c.m && !mini ? ' · Merged with the card before it' : '') + (c.o && !c.m && !mini ? ' · Or the card before it (either one)' : '');
     if (mini) { n.say = say; return n; }
     let x = null;
     if (c.x) { x = card(c.x, true); n.append(x); }   // the card this one copies, in its bottom-right quarter

@@ -141,6 +141,10 @@
   .rcard.ap { background: radial-gradient(circle at 50% 38%, #4b3d22, #1a1712 70%); box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #c9a65c; }
   .rcard.ap .apx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #f3d58a; font: 900 10px/1.15 Inter, system-ui, sans-serif; letter-spacing: .06em; text-shadow: 0 1px 3px #000; }
   .rcard.ap .apl { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; color: #e8dcc0; font: 800 6px/1.2 Inter, system-ui, sans-serif; letter-spacing: .1em; text-indent: .1em; }
+  /* "Merge <character> card": like Move, in violet */
+  .rcard.move.merge-c { box-shadow: 0 0 0 1px #0008, inset 0 0 0 1.5px #a08ee0; background: linear-gradient(#332d45, #17141f); }
+  .rcard.move.merge-c > img.art { box-shadow: 0 0 0 1.5px #a08ee0; }
+  .rcard.move.merge-c .mv { color: #e4dcff; }
   .rcard.ap { width: 46px; height: 64px; }
   .rcard.ap.face > img.art { position: absolute; left: 8%; top: 8%; width: 84%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; box-shadow: 0 0 0 1.5px #c9a65c; }
   .rcard.ap.face .apx { top: auto; transform: none; bottom: 5%; font-size: 7px; }
@@ -315,11 +319,12 @@
       return n;
     }
     if (d.move) {   // "Move <character> card": the character's portrait, MOVE across the bottom
-      n.classList.add('move');
+      const merge = d.kind === 'merge';   // "Merge <character> card": same look as Move, in violet
+      n.classList.add('move'); if (merge) n.classList.add('merge-c');
       const face = chName && CH[chName].tile; if (face) { const im = el('img', 'art'); im.src = '/' + face; im.alt = ''; n.append(im); }
-      const mv = el('div', 'mv'); mv.append('MOVE', el('br'), 'CARD'); n.append(mv);
+      const mv = el('div', 'mv'); mv.append(merge ? 'MERGE' : 'MOVE', el('br'), 'CARD'); n.append(mv);
       const who = chName ? CH[chName].name : c;
-      n.addEventListener('mouseenter', () => showTip(n, 'Move a ' + who + ' card'));
+      n.addEventListener('mouseenter', () => showTip(n, merge ? 'Merge two ' + who + ' cards' : 'Move a ' + who + ' card'));
       n.addEventListener('mouseleave', () => tip.classList.remove('show'));
       return n;
     }
@@ -452,7 +457,7 @@
     const head = el('div', 'head-row'); const mem = el('div', 'members');
     t.members.forEach((m, i) => {
       const b = btn('mslot' + (m ? ' filled' : ''), m ? '' : '+', m ? charName(m) + ' (click to change, drag to reorder)' : 'Pick a member');
-      if (m && CH[m]) { if (CH[m].tile) { const im = el('img'); im.src = '/' + CH[m].tile; im.alt = ''; b.append(im); } if (CH[m].e) b.append(el('span', 'e-tag', 'E' + CH[m].e)); }
+      if (m && CH[m]) { if (CH[m].tile) { const im = el('img'); im.src = '/' + CH[m].tile; im.alt = ''; b.append(im); } if (CH[m].e) b.append(el('span', 'e-tag', 'E' + CH[m].e + (CH[m].e_new && CH[m].e_patch ? ' ' + CH[m].e_patch : ''))); }
       b.onclick = () => pickMember(b, i);
       // drag a member onto another slot to change the order (the palette and the public page follow it)
       if (m) { b.draggable = true; b.addEventListener('dragstart', (e) => startDrag(e, { kind: 'member', i }, b)); }
@@ -698,7 +703,7 @@
           if (s && !(c.name.toLowerCase().includes(s) || (c.name_cn || '').includes(s))) continue;
           const o = btn('opt', '', c.name + (c.e ? ' E' + c.e : ''));
           if (c.tile) { const im = el('img'); im.src = '/' + c.tile; im.alt = ''; im.loading = 'lazy'; o.append(im); } else o.append(el('span', 'ph', c.name));
-          if (c.e) o.append(el('span', 'e-tag', 'E' + c.e));
+          if (c.e) o.append(el('span', 'e-tag', 'E' + c.e + (c.e_new && c.e_patch ? ' ' + c.e_patch : '')));
           o.onclick = () => { closePop(); commit(() => { t.members[i] = k; }); };
           g.append(o);
         }

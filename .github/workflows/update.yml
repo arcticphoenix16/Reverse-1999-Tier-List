@@ -22,6 +22,10 @@ jobs:
           python-version: "3.12"
       - name: Run pipeline
         run: python scripts/update.py
+        env:
+          # lets fetch_data.py read the CN data repo's history (which patch each new euphoria came in)
+          # without hitting GitHub's tiny anonymous rate limit, which left euphorias with no patch
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
