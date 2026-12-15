@@ -1,6 +1,6 @@
 {
   "title": "Team Rotations",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "groups": [
     "Current (Patch 4.0) Focused Flashback",
     "Current (Patch 4.0) General Rotations",
@@ -289,13 +289,12 @@
               "cards": [
                 {"c": "3134", "k": "31340164", "r": 1},
                 {"c": "3105", "k": "31050121", "r": 1},
-                {"c": "3105", "k": "31050111", "r": 1},
-                {"c": "3105", "k": "31050121", "r": 1, "o": true},
+                {"c": "3105", "k": "ap", "r": 0},
                 {"c": "3127", "k": "31270111", "r": 1},
                 {"c": "3127", "k": "31270121", "r": 1, "o": true},
                 {"c": "3134", "k": "31340111", "r": 1}
               ],
-              "note": ""
+              "note": "Get Flutterpage enough moxie to ult next turn."
             },
             {
               "label": "",
@@ -305,10 +304,7 @@
                 {"c": "3127", "k": "31270131", "r": 0},
                 {"c": "3105", "k": "31050131", "r": 0},
                 {"c": "3134", "k": "31340131", "r": 0},
-                {"c": "3134", "k": "31340111", "r": 1},
-                {"c": "3134", "k": "31340111", "r": 1, "m": true},
-                {"c": "3134", "k": "31340121", "r": 1, "o": true},
-                {"c": "3134", "k": "31340121", "r": 1, "m": true},
+                {"c": "3134", "k": "merge", "r": 0},
                 {"c": "3134", "k": "ap", "r": 0}
               ],
               "note": "Make sure Beryl ends the turn with 3+ moxie"
@@ -320,10 +316,7 @@
                 {"c": "3134", "k": "31340164", "r": 1},
                 {"c": "3127", "k": "31270111", "r": 1},
                 {"c": "3134", "k": "31340131", "r": 0},
-                {"c": "3134", "k": "31340111", "r": 1},
-                {"c": "3134", "k": "31340111", "r": 1, "m": true},
-                {"c": "3134", "k": "31340121", "r": 1, "o": true},
-                {"c": "3134", "k": "31340121", "r": 1, "m": true},
+                {"c": "3134", "k": "merge", "r": 0},
                 {"c": "3134", "k": "ap", "r": 0}
               ],
               "note": "Make sure Beryl ends the turn with 3+ moxie"
@@ -951,6 +944,153 @@
             }
           ],
           "repeat": null
+        }
+      ]
+    },
+    {
+      "id": "4-1-lucy",
+      "name": "4.1 Lucy 1233133 Rotation",
+      "group": "Future CN 4.1 Rotations",
+      "members": [
+        "3086e1",
+        "3107e1",
+        "3146",
+        "3143"
+      ],
+      "note": "This rotation heavily requires you to know how to charge 120 dynamo in one turn. Just play Charon if you don't know, 133 is very simple with Charon.",
+      "sections": [
+        {
+          "title": "Source: icehood",
+          "turns": [
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3107", "k": "merge", "r": 0},
+                {"c": "3107", "k": "move", "r": 0},
+                {"c": "3107", "k": "31070111", "r": 1},
+                {"c": "3107", "k": "31070121", "r": 1}
+              ],
+              "note": "Restart until you get duplicate Ulrich cards in the 1st and 9th slot. This rotation gets you Ulrich ult on turn 2"
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460121", "r": 1},
+                {"c": "3107", "k": "31070131", "r": 0},
+                {"c": "3086", "k": "merge", "r": 0},
+                {"c": "3086", "k": "30860111", "r": 1},
+                {"c": "3086", "k": "30860121", "r": 1, "o": true}
+              ],
+              "note": "print Lucy cards if you don't have enough for merge. \nNoting \"Lucy card 1 or Lucy card 2\" takes too much space on this rotation list, it will be represented by the Lucy Any Action card from now on."
+            },
+            {
+              "label": "Turn 3 - lv3",
+              "marker": "",
+              "cards": [
+                {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3143", "k": "31430131", "r": 0},
+                {"c": "3086", "k": "30860121", "r": 1},
+                {"c": "3086", "k": "30860111", "r": 1}
+              ],
+              "note": "Play all Rhiannon cards starting next turn. Activate Rhiannon's time stop as you see fit."
+            },
+            {
+              "label": "Turn 4 - lv3",
+              "marker": "rhiannon_special",
+              "cards": [
+                {"c": "3086", "k": "30860131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": "Full Lucy dps"
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3143", "k": "ap", "r": 0},
+                {"c": "3107", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": "If you only has 1 Lucy card but can't print more, an extra Enigma or Ulrich card is fine"
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3143", "k": "31430131", "r": 0},
+                {"c": "3143", "k": "ap", "r": 0},
+                {"c": "3107", "k": "31070131", "r": 0},
+                {"c": "3107", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 7 - lv3",
+              "marker": "",
+              "cards": [
+                {"c": "3086", "k": "30860131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 8 - lv3",
+              "marker": "",
+              "cards": [
+                {"c": "3143", "k": "31430131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": "Save some energy to print Ulrich cards next turn"
+            },
+            {
+              "label": "",
+              "marker": "",
+              "cards": [
+                {"c": "3107", "k": "31070131", "r": 0},
+                {"c": "3086", "k": "30860131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3143", "k": "ap", "r": 0, "o": true}
+              ],
+              "note": "MUST HAVE at least 2 Ulrich cards waiting in hand IN ADDITION to the cards you are playing. The goal here is to get 120 dynamo in one go."
+            },
+            {
+              "label": "Turn 10 - lv3",
+              "marker": "",
+              "cards": [
+                {"c": "3143", "k": "31430131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            },
+            {
+              "label": "Turn 11 - lv3",
+              "marker": "",
+              "cards": [
+                {"c": "3086", "k": "30860131", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0},
+                {"c": "3086", "k": "ap", "r": 0}
+              ],
+              "note": ""
+            }
+          ],
+          "repeat": {
+            "from": 5,
+            "to": 11,
+            "label": "Repeat"
+          }
         }
       ]
     }

@@ -249,7 +249,7 @@
     b.setAttribute('aria-label', c.name + (c.e ? ' E' + c.e : ''));
     if (c.tile) { const i = el('img'); i.src = c.tile; i.alt = ''; i.loading = 'lazy'; b.append(i); }
     else b.append(el('span', 'ph', c.name));
-    if (c.e) b.append(el('span', 'e-tag', 'E' + c.e));
+    if (c.e) b.append(el('span', 'e-tag', 'E' + c.e + (c.e_new && c.e_patch ? ' ' + c.e_patch : '')));
     if (c.cn_only) { b.classList.add('cn'); b.append(el('span', 'cn-tag', c.patch || 'CN'), el('span', 'bo')); }
     b.addEventListener('mouseenter', () => showTip(b)); b.addEventListener('focus', () => showTip(b)); b.addEventListener('click', () => showTip(b));
     b.addEventListener('mouseleave', hideTip); b.addEventListener('blur', hideTip);
