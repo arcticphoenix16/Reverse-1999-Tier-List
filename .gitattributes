@@ -1,0 +1,9 @@
+# Keep text files with LF line endings in the repo and on every machine (the build scripts and editors write LF),
+# so Git on Windows doesn't warn "LF will be replaced by CRLF" or rewrite files.
+* text=auto eol=lf
+
+# binary files: never touched
+*.png binary
+*.webp binary
+*.jpg binary
+*.gif binary
