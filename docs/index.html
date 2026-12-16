@@ -304,11 +304,11 @@
   const hasCN = Object.values(D.chars).some((c) => c.cn_only);
   let blackout = false;
   function setBlackout(on) {
-    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', !on);   // "Show CN Spoilers" is pressed when nothing is blacked out
     for (const t of tiles) if (t._c.cn_only) t.setAttribute('aria-label', on ? 'CN-only character (hidden)' : `${t._c.name}, ${t._c.stars} star ${t._c.afflatus}`);
   }
-  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button';
-  boBtn.title = 'Hide characters that are not on the Global server yet';
+  const boBtn = el('button', 'chip', 'Show CN Spoilers'); boBtn.type = 'button';
+  boBtn.title = 'Show characters, bosses and teams that are not on the Global server yet';
   // remember the visitor's choice only when they click (the site default applies until then)
   const BO_KEY = 'r1999-blackout-cn-choice';
   boBtn.onclick = () => {

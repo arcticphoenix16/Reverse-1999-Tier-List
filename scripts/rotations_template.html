@@ -211,8 +211,8 @@
   const BO_KEY = 'r1999-blackout-cn-choice';
   const hasCN = Object.values(D.chars).some((c) => c.cn_only) || (D.spoil_groups || []).length > 0;
   let blackout = false;
-  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button';
-  function setBlackout(on) { blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on); }
+  const boBtn = el('button', 'chip', 'Show CN Spoilers'); boBtn.type = 'button'; boBtn.title = 'Show characters, bosses and teams that are not on the Global server yet';
+  function setBlackout(on) { blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', !on); }   // pressed = spoilers shown
   boBtn.onclick = () => { setBlackout(!blackout); try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* ignore */ } renderTeams(); if (open) openTeam(open); };
   if (hasCN) {
     $('#controls').append(boBtn);

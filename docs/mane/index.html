@@ -349,11 +349,11 @@
   const teamBtn = el('button', 'chip', 'Show Team Composition'); teamBtn.type = 'button'; teamBtn.title = 'Show the team under each score';
   teamBtn.onclick = () => { showTeams = !showTeams; remember(); apply(); };
   $('#f-view').append(teamBtn);
-  const boBtn = el('button', 'chip', 'Black Out CN New Characters'); boBtn.type = 'button'; boBtn.title = 'Hide characters that are not on the Global server yet';
+  const boBtn = el('button', 'chip', 'Show CN Spoilers'); boBtn.type = 'button'; boBtn.title = 'Show characters, bosses and teams that are not on the Global server yet';
   boBtn.onclick = () => { setBlackout(!blackout); try { localStorage.setItem(BO_KEY, blackout ? '1' : '0'); } catch (e) { /* ignore */ } apply(); };
   if (hasCN) $('#f-view').append(boBtn);
   function setBlackout(on) {
-    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', on);
+    blackout = on; document.body.classList.toggle('blackout', on); boBtn.setAttribute('aria-pressed', !on);   // pressed = spoilers shown
     for (const m of maskedEls) m.textContent = on ? m.dataset.masked : m.dataset.real;
   }
   let q = '';

@@ -1,9 +1,9 @@
 {
   "title": "Team Rotations",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "groups": [
-    "Current (Patch 4.0) Focused Flashback",
-    "Current (Patch 4.0) General Rotations",
+    "4.0 Focused Flashback",
+    "4.0 General Rotations",
     "Future CN 4.1 Rotations",
     "Future CN 4.2 Rotations"
   ],
@@ -11,7 +11,7 @@
     {
       "id": "huntsworn-lilya",
       "name": "Pursuit",
-      "group": "Current (Patch 4.0) General Rotations",
+      "group": "4.0 General Rotations",
       "members": [
         "3155",
         "3066e1",
@@ -166,7 +166,7 @@
     {
       "id": "4-0-lg-basics",
       "name": "Lingering Glow",
-      "group": "Current (Patch 4.0) General Rotations",
+      "group": "4.0 General Rotations",
       "members": [
         "3158",
         "3134e1",
@@ -259,7 +259,7 @@
     {
       "id": "lingering-glow-fun-comp",
       "name": "Lingering Glow alternative",
-      "group": "Current (Patch 4.0) General Rotations",
+      "group": "4.0 General Rotations",
       "members": [
         "3134e1",
         "3041e2",
@@ -359,7 +359,7 @@
     {
       "id": "ff1-i-used-j-for-ff2",
       "name": "FF1: used J for another stage",
-      "group": "Current (Patch 4.0) Focused Flashback",
+      "group": "4.0 Focused Flashback",
       "members": [
         "3155",
         "3066e1",
@@ -453,7 +453,7 @@
     {
       "id": "ff2-lg-isolde-6t",
       "name": "FF2: I don't want to pull Drake",
-      "group": "Current (Patch 4.0) Focused Flashback",
+      "group": "4.0 Focused Flashback",
       "members": [
         "3134e1",
         "3081e1",
@@ -552,7 +552,7 @@
     {
       "id": "ff3-what-s-conduit",
       "name": "FF3: what's conduit?",
-      "group": "Current (Patch 4.0) Focused Flashback",
+      "group": "4.0 Focused Flashback",
       "members": [
         "3114e1",
         "3121e1",
