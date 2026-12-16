@@ -19,18 +19,20 @@ title: Reverse: 1999 P0 Tier List
 patch: 4.2
 global_patch: 4.0
 blackout_cn: yes
-updated: 2026-12-13
+updated: 2026-12-16
+
+[S+ | #ff2424 | Teams That Can 6-turn All Three FF Stages At P0R10]
+Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Rubuska E1 / J E1 / Narcissus | Personally, a very fun team to play. The ceiling is ridiculously high.\n\nHowever, the playstyle (no auto) can also be a turn-off for a lot of people.
+BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.\n\nThis rotation in particular, Lucy solves all three stages.
 
 [S | #e8573f | The Top Dogs]
 The Newest Shill: Huntsworn Lilya, 37 E1, Rhiannon / Shamane E2, Perchta | Can't go wrong with the latest limited character. The team is still waiting on a proper 4th member and it's already doing really well.
-Dancin' Shifters: Evelyn, Centurion E2, Shamane E2, Narcissus / J E1 | This team actually has the highest theoretical DPT.\n\nHowever, the playstyle (no auto) can also be a turn-off for a lot of people.
 Return To Glory: Nautika E1, Aisling, Semmelweis E1, Rubuska E1 | The new support and Rubuska's Euphoria brought Nautika back to the top.\n\nNautika able to do a ton of damage in "one" hit, making the team perform extremely well in Mane.
-BP Will Never Abandon Lucy: Lucy E1, Ulrich E1, Rhiannon / Charon, Enigma | We are in an age of afflatus guard/break. And Lucy hits all afflatus.\n\nEvery single FF so far, there is always a stage that suits Lucy. While other teams can only be sometimes useful in FF, Lucy is always useful.
-The Highest Earning Employee: Beryl E1, Drake / Isolde E1, Lorentz Butterfly, Marsha / J E1 | $$$ BP has to treat this team well $$$\n\nBut note that the Isolde variant isn't being shilled for anymore.
-Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | While the P0 single target DPT is starting to fall off compare to everyone else on the list, The Twins is full AoE damage, which makes the team very strong in a lot of content.\n\nSurprisingly though BP is still shilling for this team, so even the single target is doing alright.
+The Highest Earning Employee: Beryl E1, Drake / Isolde E1, Lorentz Butterfly, Marsha / J E1 | $$$ BP has to treat this team well $$$\n\nNote that the Isolde variant isn't being shilled for anymore.
+Self Explanatory: The Twins, Hedone, Coppélia / Rhiannon, Everecho | While the P0 single target DPT is starting to fall off compare to everyone else in this tier, The Twins is full AoE damage, which makes the team very strong in a lot of content.\n\nSurprisingly though BP is still shilling for this team, so even the relatively less-strong single target is doing alright.
 
 [S- | #ec8a3a | Just A Little Bit Off From The Top]
-The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nBP seems to have a Mineral shill streak recently. Note that I wouldn't rate this team as high without the recent shills.
+The Best Ult Team: Recoleta E1, Moldir E1, Rhiannon / Ulrich E1, Narcissus | Narcissus and Moldir breathe new life into Recoleta.\n\nBP seems to have a Mineral shill streak recently. Note that I wouldn't rate this team as high without the recent shills. Will probably drop a tier next patch.
 
 [A | #e2b84a | Solid All Around]
 Finally Fell Out Of S Tier: Liang Yue E1, Flutterpage, Rhiannon, Lopera E1 / Any Sustain | The new Mane mechanics in 4.1 and beyond are unfriendly to Liang Yue. As a result the real world Mane performance is much lower than theoretical DPT.\n\nAlso only the Lopera version can output competitive DPT with the top dogs. If you are using another sustain, performance is much lower.
