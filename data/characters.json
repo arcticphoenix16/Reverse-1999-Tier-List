@@ -913,8 +913,8 @@
       },
       {
         "e": 2,
-        "new": true,
-        "patch": "4.0"
+        "new": false,
+        "patch": null
       }
     ]
   },
@@ -1204,8 +1204,8 @@
       },
       {
         "e": 2,
-        "new": true,
-        "patch": "4.0"
+        "new": false,
+        "patch": null
       }
     ]
   },
@@ -2087,8 +2087,8 @@
     "euphorias": [
       {
         "e": 1,
-        "new": true,
-        "patch": "4.0"
+        "new": false,
+        "patch": null
       }
     ]
   },
@@ -4086,8 +4086,8 @@
     "euphorias": [
       {
         "e": 1,
-        "new": true,
-        "patch": "4.0"
+        "new": false,
+        "patch": null
       }
     ]
   },
@@ -4600,8 +4600,8 @@
       }
     ],
     "released": true,
-    "released_global": false,
-    "cn_only": true,
+    "released_global": true,
+    "cn_only": false,
     "patch": "4.0",
     "patch_inferred": false,
     "euphorias": []
@@ -4689,8 +4689,8 @@
       }
     ],
     "released": true,
-    "released_global": false,
-    "cn_only": true,
+    "released_global": true,
+    "cn_only": false,
     "patch": "4.0",
     "patch_inferred": false,
     "euphorias": []
@@ -4824,8 +4824,8 @@
       }
     ],
     "released": true,
-    "released_global": false,
-    "cn_only": true,
+    "released_global": true,
+    "cn_only": false,
     "patch": "4.0",
     "patch_inferred": true,
     "euphorias": []
@@ -4859,8 +4859,10 @@
   },
   {
     "id": 3999,
-    "name": "APPLe",
-    "aliases": [],
+    "name": "Residual Reflection",
+    "aliases": [
+      "APPLe"
+    ],
     "name_cn": "残留影像",
     "stars": 4,
     "afflatus": "Star",

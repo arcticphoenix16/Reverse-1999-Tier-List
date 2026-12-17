@@ -115,7 +115,7 @@
   "patch": "4.0",
   "era": 1,
   "special": false,
-  "on_global": false,
+  "on_global": true,
   "sprite": "v4a0_bossrush_boss1",
   "art": "assets/boss/v4a0_bossrush_boss1_02.png"
  },

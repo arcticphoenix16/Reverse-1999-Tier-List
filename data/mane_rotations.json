@@ -108,5 +108,15 @@
    "Manifestation of Thought",
    "Coveter of Eternity"
   ]
+ },
+ {
+  "patch": "4.2",
+  "activity": 14232,
+  "special": false,
+  "bosses": [
+   "Remains of the Era",
+   "Eidolon of Avarice",
+   "Coveter of Eternity"
+  ]
  }
 ]
