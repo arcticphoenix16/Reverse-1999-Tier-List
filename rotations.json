@@ -21,16 +21,16 @@
       "note": "This is a generic cookie cutter rotation for DPT calculations.\n\nDoes not work for FF. Look at a sample 6t rotation for FF purposes.",
       "sections": [
         {
-          "title": "P0 H.Lilya with P0 37 (source: 米嘉风焰NGA)",
+          "title": "P0 H.Lilya with P0 37 (source: 米嘉风焰@NGA/麒麟KT)",
           "turns": [
             {
               "label": "",
               "marker": "",
               "cards": [
-                {"c": "3155", "k": "31550111", "r": 1},
+                {"c": "3094", "k": "30940121", "r": 1},
                 {"c": "3155", "k": "31550121", "r": 1},
-                {"c": "3146", "k": "31460121", "r": 1},
-                {"c": "3146", "k": "31460111", "r": 1}
+                {"c": "3146", "k": "31460111", "r": 1},
+                {"c": "3066", "k": "30660121", "r": 1}
               ],
               "note": ""
             },
@@ -39,9 +39,9 @@
               "marker": "",
               "cards": [
                 {"c": "3146", "k": "31460131", "r": 0},
+                {"c": "3146", "k": "31460121", "r": 1},
                 {"c": "3155", "k": "31550111", "r": 1},
-                {"c": "3066", "k": "30660121", "r": 1},
-                {"c": "3066", "k": "30660111", "r": 1}
+                {"c": "3066", "k": "30660121", "r": 1}
               ],
               "note": "After turn 2, make sure you keep playing Rhiannon cards to keep up her buffs."
             },
@@ -60,11 +60,11 @@
               "label": "",
               "marker": "breakthrough_1",
               "cards": [
+                {"c": "3155", "k": "31550121", "r": 1},
                 {"c": "3155", "k": "31550111", "r": 3},
                 {"c": "3155", "k": "31550111", "r": 1},
-                {"c": "3155", "k": "31550121", "r": 1},
-                {"c": "3094", "k": "30940111", "r": 1},
-                {"c": "3066", "k": "30660111", "r": 1}
+                {"c": "3094", "k": "ap", "r": 0},
+                {"c": "3066", "k": "ap", "r": 0}
               ],
               "note": ""
             },
@@ -112,7 +112,7 @@
           }
         },
         {
-          "title": "If your 37 happens to be P1+ (source: 米嘉风焰NGA)",
+          "title": "If your 37 happens to be P1+ (source: 米嘉风焰@NGA)",
           "turns": [
             {
               "label": "",
