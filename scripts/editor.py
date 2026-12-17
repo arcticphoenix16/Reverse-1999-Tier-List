@@ -287,6 +287,7 @@ def save_rotation_state(payload: dict) -> dict:
     if errors:
         raise ValueError("; ".join(errors))
     data["updated"] = __import__("datetime").date.today().isoformat()
+    rotations.stamp_updated(data, rotations.load_rotations(), data["updated"])
     rotations.ROT_JSON.write_text(rotations.dump_rotations(data), encoding="utf-8", newline="\n")
     build = subprocess.run([sys.executable, str(HERE / "rotations.py")], capture_output=True, text=True)
     return {"ok": build.returncode == 0, "build_log": (build.stdout + build.stderr).strip(), "restart_needed": code_changed(),

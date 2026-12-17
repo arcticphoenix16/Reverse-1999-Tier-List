@@ -220,6 +220,16 @@ def dump_rotations(data: dict) -> str:
     return re.sub(r'"(@@card\d+@@)"', lambda m: flat[m.group(1)], text) + "\n"
 
 
+def stamp_updated(new: dict, old: dict, today: str) -> None:
+    """Give each team in `new` its last-changed date: kept from `old` when the team is unchanged, else `today`."""
+    def body(t):
+        return json.dumps({k: v for k, v in t.items() if k != "updated"}, sort_keys=True, ensure_ascii=False)
+    before = {t.get("id"): t for t in (old or {}).get("teams") or []}
+    for t in new.get("teams") or []:
+        prev = before.get(t.get("id"))
+        t["updated"] = prev.get("updated") or today if prev and body(prev) == body(t) else today
+
+
 def slug(text: str, taken: set) -> str:
     base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "team"
     s, n = base, 2
@@ -262,6 +272,8 @@ def clean_rotations(data: dict, catalog: dict) -> tuple[dict, list]:
         team = {"id": str(t.get("id") or "").strip(), "name": str(t.get("name") or "").strip(), "group": group,
                 "members": [str(m) if m else None for m in (t.get("members") or [])][:4], "note": str(t.get("note") or ""),
                 "sections": []}
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(t.get("updated") or "")):
+            team["updated"] = t["updated"]   # the day this team last changed (stamp_updated sets it on save)
         team["members"] += [None] * (4 - len(team["members"]))
         team["id"] = slug(team["id"] or team["name"] or "team", ids)
         for s in t.get("sections") or []:

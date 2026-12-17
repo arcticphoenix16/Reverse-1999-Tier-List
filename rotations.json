@@ -21,7 +21,7 @@
       "note": "This is a generic cookie cutter rotation for DPT calculations.\n\nDoes not work for FF. Look at a sample 6t rotation for FF purposes.",
       "sections": [
         {
-          "title": "P0 H.Lilya with P0 37 (source: 米嘉风焰@NGA/麒麟KT)",
+          "title": "P0/P1 H.Lilya with P0 37 (source: 米嘉风焰@NGA/麒麟KT)",
           "turns": [
             {
               "label": "",
@@ -58,7 +58,7 @@
             },
             {
               "label": "",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3155", "k": "31550121", "r": 1},
                 {"c": "3155", "k": "31550111", "r": 3},
@@ -112,7 +112,7 @@
           }
         },
         {
-          "title": "If your 37 happens to be P1+ (source: 米嘉风焰@NGA)",
+          "title": "If your 37 is P1+ (source: 米嘉风焰@NGA)",
           "turns": [
             {
               "label": "",
@@ -161,7 +161,8 @@
             "label": "Repeat"
           }
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "4-0-lg-basics",
@@ -254,7 +255,8 @@
             "label": "Repeat"
           }
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "lingering-glow-fun-comp",
@@ -266,10 +268,10 @@
         "3105",
         "3127"
       ],
-      "note": "Budget team, luxury performance",
+      "note": "Budget team, luxury performance.\n\nUse Unfinished Tune for merging.",
       "sections": [
         {
-          "title": "Unfinished Tune rotation (source: icehood)",
+          "title": "Super fun rotation (source: icehood)",
           "turns": [
             {
               "label": "",
@@ -354,7 +356,8 @@
             "label": "Repeat"
           }
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "ff1-i-used-j-for-ff2",
@@ -417,7 +420,7 @@
             },
             {
               "label": "",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3117", "k": "31170111", "r": 1},
                 {"c": "3117", "k": "move", "r": 0},
@@ -441,14 +444,15 @@
             },
             {
               "label": "Fight ends after second Full Pursuit",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [],
               "note": ""
             }
           ],
           "repeat": null
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "ff2-lg-isolde-6t",
@@ -463,7 +467,7 @@
       "note": "Doable with P0R10. Amp psychube(s) as necessary.\n\nPlay more Beryl cards on Turn 5 to get another ult for Turn 6.\n\nShould technically be even easier if you replace Marsha with J. Though you probably want to use J for the first stage.",
       "sections": [
         {
-          "title": "Source: me",
+          "title": "Source: u/arctia@reddit",
           "turns": [
             {
               "label": "",
@@ -547,7 +551,8 @@
           ],
           "repeat": null
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "ff3-what-s-conduit",
@@ -562,7 +567,7 @@
       "note": "Put Moldir behind Recoleta, put Rhiannon behind Moldir.\n\nDoable with P0R10. \n\nYou might not have Rhiannon's ult every round, just play it if you do have it.",
       "sections": [
         {
-          "title": "Source: me",
+          "title": "Source: u/arctia@reddit",
           "turns": [
             {
               "label": "",
@@ -669,7 +674,8 @@
           ],
           "repeat": null
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "team",
@@ -688,7 +694,8 @@
           "turns": [],
           "repeat": null
         }
-      ]
+      ],
+      "updated": "2026-12-13"
     },
     {
       "id": "4-1-pursuit",
@@ -743,7 +750,7 @@
             },
             {
               "label": "Turn 3*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3159", "k": "31590121", "r": 1},
                 {"c": "3155", "k": "31550131", "r": 0},
@@ -770,7 +777,7 @@
             },
             {
               "label": "Turn 5*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3066", "k": "30660111", "r": 1},
                 {"c": "3159", "k": "31590131", "r": 0},
@@ -823,7 +830,7 @@
             },
             {
               "label": "Turn 9*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3146", "k": "31460131", "r": 0},
                 {"c": "3159", "k": "31590121", "r": 1},
@@ -850,7 +857,7 @@
             },
             {
               "label": "Turn 10*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3159", "k": "31590121", "r": 1},
                 {"c": "3155", "k": "31550131", "r": 0},
@@ -904,7 +911,7 @@
             },
             {
               "label": "Turn 14*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3159", "k": "31590131", "r": 0},
                 {"c": "3066", "k": "30660111", "r": 1},
@@ -931,7 +938,7 @@
             },
             {
               "label": "Turn 15*",
-              "marker": "breakthrough_1",
+              "marker": "breakthrough_glow",
               "cards": [
                 {"c": "3159", "k": "31590131", "r": 0},
                 {"c": "3066", "k": "30660111", "r": 1},
@@ -945,7 +952,8 @@
           ],
           "repeat": null
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     },
     {
       "id": "4-1-lucy",
@@ -957,7 +965,7 @@
         "3146",
         "3143"
       ],
-      "note": "This rotation heavily requires you to know how to charge 120 dynamo in one turn. Just play Charon if you don't know, 133 is very simple with Charon.",
+      "note": "This rotation requires you to know how to charge 120 dynamo in one turn. You lose a lot of benefit if you don't know, and you might as well free up Rhiannon and put in Charon instead. 133 is very easy with Charon.\n\nRequire Unfinished Tune.",
       "sections": [
         {
           "title": "Source: icehood",
@@ -1092,7 +1100,8 @@
             "label": "Repeat"
           }
         }
-      ]
+      ],
+      "updated": "2026-12-16"
     }
   ],
   "group_patches": {
